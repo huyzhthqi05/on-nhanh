@@ -80,7 +80,7 @@ const majors = [
         ["Kế toán tài chính là phân hệ kế toán có những đặc điểm nào?",["Thông tin về những sự kiện đã xảy ra","Có tính pháp lệnh và phải có độ tin cậy cao","Thông tin gắn liền với phạm vi kế toán doanh nghiệp","Cả A, B và C"],3],
         ["Theo nguyên tắc cơ sở dồn tích, phát biểu nào sau đây đúng?",["Doanh thu và chi phí được ghi nhận vào lúc thực tế thu hoặc chi tiền","Báo cáo tài chính được lập trên giả định doanh nghiệp sẽ hoạt động liên tục","Việc ghi nhận doanh thu và chi phí phải phù hợp","Tất cả đều sai"],3],
         ["Để ghi chép số lượng sản phẩm do mỗi công nhân sản xuất ra, kế toán có thể sử dụng chứng từ nào?",["Hợp đồng giao khoán","Bảng chấm công làm thêm giờ","Phiếu xác nhận sản phẩm hoàn thành","Bảng chấm công"],2],
-        ["Ứng trước tiền cho người bán thuộc nhóm nào?",["Tài sản","Nợ phải trả","Vốn chủ sở hữu","Vừa tài sản, vừa vốn chủ sở hữu"],1,"Bài chấm theo phương án tô vàng. Khi trình bày báo cáo tài chính, khoản trả trước cho người bán thường được phân loại là tài sản."],
+        ["Khoản phải trả cho người bán thuộc nhóm nào?",["Tài sản","Nợ phải trả","Vốn chủ sở hữu","Vừa tài sản, vừa vốn chủ sở hữu"],1],
         ["Theo tài liệu, chứng từ kế toán ở một doanh nghiệp bao gồm những nhóm nào?",["Chứng từ tiền lương, tiền và hàng tồn kho","Chứng từ tiền lương, tiền, hàng tồn kho và tài sản cố định","Chứng từ tiền lương, tiền, hàng tồn kho, tài sản cố định và bán hàng","Phiếu thu, phiếu chi và hóa đơn GTGT"],2],
         ["Nguyên tắc kế toán nào đề cập đến những sai sót nhỏ không ảnh hưởng đến bản chất của báo cáo tài chính?",["Phù hợp","Doanh thu","Thận trọng","Trọng yếu"],3],
         ["Theo tài liệu, có bao nhiêu phương pháp tính giá hàng xuất kho?",["2","3","4","5"],1],
