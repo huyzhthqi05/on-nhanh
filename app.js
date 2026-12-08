@@ -57,12 +57,23 @@ const majors = [
     ]},
     {id:'nguyen-ly-ke-toan-1', title:'Nguyên Lý Kế Toán 1', exams:[
       {...accountingExam, essay:['Giải thích thay đổi của phương trình kế toán khi doanh nghiệp vay tiền và nhận tiền vào tài khoản ngân hàng.','Tiền gửi ngân hàng và nợ phải trả tăng cùng số tiền. Vốn chủ sở hữu giữ nguyên.']},
-      {title:'Ghi sổ kép', quiz:['Trong một bút toán, tổng số tiền ghi Nợ có quan hệ thế nào với tổng số tiền ghi Có?','Bằng nhau','Luôn lớn hơn','Luôn nhỏ hơn'], shortQuestions:[
-        ['Kế toán chỉ được phép ghi nhận doanh thu khi đã thực sự thu được tiền bán hàng. Đúng hay sai?','Sai. Doanh thu được ghi nhận khi giao dịch phát sinh và đáp ứng các điều kiện ghi nhận, trong đó có khả năng thu được lợi ích kinh tế. Thời điểm thu tiền có thể khác thời điểm ghi nhận.'],
-        ['Nợ phải trả là gì?','Là nghĩa vụ hiện tại của doanh nghiệp phải thanh toán cho các đơn vị, tổ chức hoặc cá nhân khác, chẳng hạn khoản vay hoặc khoản phải trả người bán.'],
-        ['Các khoản thuế không được hoàn lại gồm những loại thuế nào theo tài liệu?','Thuế nhập khẩu, thuế xuất khẩu và thuế giá trị gia tăng, trong trường hợp các khoản thuế đó không được hoàn lại.'],
-        ['Khi tài sản giảm 300 và nợ phải trả giảm 200, vốn chủ sở hữu thay đổi bao nhiêu?','Giảm 100. Vốn chủ sở hữu = Tài sản − Nợ phải trả, nên mức thay đổi là (−300) − (−200) = −100.']
-      ], essay:['Phân tích bút toán khi thanh toán khoản nợ nhà cung cấp bằng chuyển khoản.','Ghi Nợ khoản phải trả người bán và ghi Có tiền gửi ngân hàng cùng số tiền.']}
+      {title:'Ghi sổ kép', quizQuestions:[
+        ["“Doanh thu và thu nhập chỉ được ghi nhận khi có bằng chứng chắc chắn về khả năng thu được lợi ích kinh tế” thuộc nguyên tắc nào?",["Nguyên tắc doanh thu","Nguyên tắc nhất quán","Nguyên tắc thận trọng","Nguyên tắc phù hợp"],2],
+        ["Nội dung của nguyên tắc thận trọng là gì?",["Lập dự phòng nhưng không lập quá lớn","Không đánh giá cao hơn giá trị của tài sản và các khoản thu nhập","Không đánh giá thấp hơn giá trị của nợ phải trả và chi phí","Cả A, B và C"],3],
+        ["Kế toán quản trị là phân hệ kế toán có đặc điểm nào?",["Thông tin về những sự kiện đang và sắp xảy ra","Không mang tính pháp lệnh, có tính thích ứng và linh hoạt","Thông tin gắn liền với từng bộ phận, từng chức năng hoạt động","Cả A, B và C"],3],
+        ["Yêu cầu “dễ hiểu” đối với thông tin kế toán là gì?",["Có thể so sánh thông tin giữa các kỳ kế toán","Thông tin trình bày trong báo cáo tài chính phải rõ ràng, dễ hiểu","Thông tin phải phản ánh đúng các nghiệp vụ xảy ra","Phải phản ánh ngay khi nghiệp vụ kinh tế phát sinh"],1],
+        ["Để ghi chép số lượng sản phẩm do mỗi công nhân sản xuất ra, kế toán có thể sử dụng chứng từ nào?",["Hợp đồng giao khoán","Bảng chấm công làm thêm giờ","Phiếu xác nhận sản phẩm hoàn thành","Bảng chấm công"],2],
+        ["Các khoản đem đi cầm cố, ký quỹ, ký cược ngắn hạn thuộc nhóm nào?",["Tài sản","Nợ phải trả","Vốn chủ sở hữu","Tài sản và nợ phải trả"],0],
+        ["Trong hóa đơn giá trị gia tăng, yếu tố nào là bắt buộc?",["Số lượng, thành tiền hàng mua","Ngày, tháng, năm","Phương thức thanh toán","Cả A và B"],3],
+        ["Nguyên tắc kế toán nào đề cập đến những sai sót nhỏ không ảnh hưởng đến bản chất của báo cáo tài chính?",["Phù hợp","Doanh thu","Thận trọng","Trọng yếu"],3],
+        ["Có bao nhiêu phương pháp tính giá hàng xuất kho theo tài liệu?",["2","3","4","5"],1],
+        ["Yếu tố nào sau đây không phải là yếu tố bắt buộc của một hóa đơn bán hàng?",["Ngày, tháng, năm","Tên, địa chỉ người bán và người mua","Phương thức bán hàng","Tên, số lượng, giá trị hàng"],2],
+        ["Những yếu tố cơ bản của một chứng từ kế toán là gì?",["Tên chứng từ, số hiệu chứng từ, nội dung nghiệp vụ phát sinh","Tên chứng từ, số hiệu chứng từ, nội dung nghiệp vụ phát sinh, ngày tháng năm lập chứng từ","Tên chứng từ, số hiệu chứng từ, nội dung nghiệp vụ phát sinh, ngày tháng năm lập chứng từ, chỉ tiêu về số lượng và giá trị","Tên chứng từ, số hiệu chứng từ, nội dung nghiệp vụ phát sinh, ngày tháng năm lập chứng từ, chỉ tiêu về số lượng và giá trị, chữ ký và con dấu của cá nhân, tổ chức liên quan"],3],
+        ["Khi kiểm tra nội dung chứng từ, cần kiểm tra những gì?",["Việc tính toán số liệu trên chứng từ","Tính hợp pháp của nghiệp vụ kinh tế phản ánh trên chứng từ","Quy mô nghiệp vụ có đúng mức phê chuẩn hay không","Cả A, B và C"],3],
+        ["Để sao chụp nghiệp vụ thu tiền, kế toán cần sử dụng chứng từ nào theo tài liệu?",["Phiếu thu","Biên lai thu tiền","Hóa đơn thu tiền","Cả A, B và C"],3],
+        ["Nguyên tắc nào yêu cầu ghi nhận tài sản, công nợ, chi phí và doanh thu theo thời điểm phát sinh, bất kể thời điểm thực tế thu hoặc chi tiền?",["Cơ sở dồn tích","Doanh thu","Thận trọng","Giá gốc"],0],
+        ["Theo tài liệu, kế toán có bao nhiêu đối tượng nghiên cứu?",["2","3","4","5"],2]
+      ], short:['Khi mua hàng hóa nhập kho bằng tiền mặt theo phương pháp kê khai thường xuyên, bỏ qua thuế, ghi Có tài khoản nào?','Ghi Có tài khoản Tiền mặt.'], essay:['Phân tích bút toán khi thanh toán khoản nợ nhà cung cấp bằng chuyển khoản.','Ghi Nợ khoản phải trả người bán và ghi Có tiền gửi ngân hàng cùng số tiền.']}
     ]},
     {id:'kinh-te-vi-mo', title:'Căn Bản Kinh Tế Vĩ Mô', exams:[
       {title:'Tổng sản phẩm trong nước', quiz:['Theo phương pháp chi tiêu, thành phần nào của GDP phản ánh xuất khẩu trừ nhập khẩu?','Xuất khẩu ròng','Đầu tư','Tiêu dùng hộ gia đình'], short:['Tiêu dùng là 500, đầu tư là 100, chi tiêu chính phủ là 120 và xuất khẩu ròng là −20. GDP là bao nhiêu?','700, tính bằng 500 + 100 + 120 − 20.'], essay:['Giải thích vì sao GDP danh nghĩa có thể tăng dù sản lượng không đổi.','GDP danh nghĩa được tính theo giá hiện hành. Mức giá tăng có thể làm GDP danh nghĩa tăng dù sản lượng giữ nguyên.']},
@@ -144,7 +155,8 @@ function exam(major, subject, format, topic) {
   if (submission===null) {
     const fields=questions.map(([prompt,answers],q)=>{
       const name='answer-'+q;
-      const options=answers.map((_, index)=>(index+answers.length-topicIndex%answers.length)%answers.length);
+      const offset=topic.quizQuestions?0:topicIndex%answers.length;
+      const options=answers.map((_, index)=>(index+answers.length-offset)%answers.length);
       const inputs=quiz
         ? options.map((index,letter)=>'<label class="option"><input required type="radio" name="'+name+'" value="'+index+'"> '+String.fromCharCode(65+letter)+'. '+answers[index]+'</label>').join('')
         : '<label for="'+name+'">Câu trả lời của bạn</label><textarea required maxlength="'+Math.floor(9000/questions.length)+'" name="'+name+'" id="'+name+'" rows="'+(format.id==='essay'?7:3)+'"></textarea>';
