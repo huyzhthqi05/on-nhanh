@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/attempts/{attemptId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function validAttempt() {
+        let data = request.resource.data;
+        return data.keys().hasOnly(['examKey', 'answer', 'correct', 'submittedAt'])
+          && data.keys().hasAll(['examKey', 'answer', 'correct', 'submittedAt'])
+          && data.examKey is string && data.examKey.size() <= 120
+          && (data.answer == null || (data.answer is string && data.answer.size() <= 10000))
+          && (data.correct == null || data.correct is bool)
+          && (data.submittedAt == null || (data.submittedAt is int && data.submittedAt >= 0));
+      }
+      allow read: if isOwner();
+      allow create: if isOwner() && validAttempt();
+      allow update: if isOwner() && attemptId == 'import-' + request.resource.data.examKey
+        && request.resource.data == resource.data;
+    }
+  }
+}

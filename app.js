@@ -1,0 +1,450 @@
+const icons = {
+  cap:'<path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5m4-2v6"/>',
+  home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  book:'<path d="M12 6C9 3 5 4 3 5v14c3-2 7-2 9 0 2-2 6-2 9 0V5c-2-1-6-2-9 1v13"/>',
+  cards:'<rect x="5" y="6" width="15" height="14" rx="2"/><path d="M16 3H5a3 3 0 0 0-3 3v10m7-5h7m-7 4h4"/>',
+  quiz:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2m-6 9 2 2 4-4"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+  chart:'<path d="M3 3v18h18M8 16v-4m5 4V8m5 8V5"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+  spark:'<path d="M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10Z"/>',
+  arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  math:'<path d="M5 7h6M8 4v6m6 7h6m-6 3h6M5 15l5 5m0-5-5 5m9-13h6"/>',
+  pen:'<path d="m4 16-1 5 5-1L21 7l-4-4L4 16zm10-10 4 4"/>',
+  language:'<path d="M3 5h13M9 3v2m4 0c-1 6-5 10-10 12m3-9c1 3 3 5 7 7m1 6 4-10 4 10m-7-3h6"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+'</svg>';
+document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
+
+const majors = [
+  {name:'Logistics & Quản lý chuỗi cung ứng', icon:'book', colors:['#efe7ff','#7444dc'], topics:[
+    {id:'kinh-te-van-tai', title:'Kinh Tế Vận Tải', exams:[
+      {title:'Chi phí vận tải', quiz:['Khoản nào thường biến đổi theo quãng đường xe chạy?','Chi phí nhiên liệu','Tiền thuê văn phòng','Phí đăng ký xe hằng năm'], short:['Chi phí chuyến là 2 triệu đồng và tải thực tế là 5 tấn. Chi phí trên mỗi tấn là bao nhiêu?','400.000 đồng/tấn.'], essay:['Phân tích ảnh hưởng của chiều về xe rỗng đến chi phí vận tải.','Xe vẫn phát sinh chi phí ở chiều về. Phân tích chi phí cả vòng xe và khả năng tìm hàng chiều về.']},
+      {title:'Năng suất vận tải', quiz:['Đơn vị nào đo khối lượng luân chuyển hàng hóa?','Tấn-km','Tấn','Km'], short:['Xe chở 8 tấn đi 150 km. Khối lượng luân chuyển là bao nhiêu?','1.200 tấn-km.'], essay:['So sánh phương án đi một chuyến đầy tải với hai chuyến ít tải hơn.','So sánh chi phí, thời hạn giao hàng và mức sử dụng tải trọng.']}
+    ]},
+    {id:'nguyen-ly-ke-toan-1', title:'Nguyên Lý Kế Toán 1', exams:[
+      {title:'Phương trình kế toán', quiz:['Phương trình kế toán cơ bản là gì?','Tài sản = Nợ phải trả + Vốn chủ sở hữu','Tài sản = Doanh thu − Chi phí','Vốn chủ sở hữu = Tài sản + Nợ phải trả'], short:['Tài sản là 120 triệu đồng, nợ phải trả là 45 triệu đồng. Vốn chủ sở hữu là bao nhiêu?','75 triệu đồng.'], essay:['Giải thích thay đổi của phương trình kế toán khi doanh nghiệp vay tiền và nhận tiền vào tài khoản ngân hàng.','Tiền gửi ngân hàng và nợ phải trả tăng cùng số tiền. Vốn chủ sở hữu giữ nguyên.']},
+      {title:'Ghi sổ kép', quiz:['Trong một bút toán, tổng số tiền ghi Nợ có quan hệ thế nào với tổng số tiền ghi Có?','Bằng nhau','Luôn lớn hơn','Luôn nhỏ hơn'], short:['Khi mua hàng hóa nhập kho bằng tiền mặt theo phương pháp kê khai thường xuyên, bỏ qua thuế, ghi Có tài khoản nào?','Ghi Có tài khoản Tiền mặt.'], essay:['Phân tích bút toán khi thanh toán khoản nợ nhà cung cấp bằng chuyển khoản.','Ghi Nợ khoản phải trả người bán và ghi Có tiền gửi ngân hàng cùng số tiền.']}
+    ]},
+    {id:'kinh-te-vi-mo', title:'Căn Bản Kinh Tế Vĩ Mô', exams:[
+      {title:'Tổng sản phẩm trong nước', quiz:['Theo phương pháp chi tiêu, thành phần nào của GDP phản ánh xuất khẩu trừ nhập khẩu?','Xuất khẩu ròng','Đầu tư','Tiêu dùng hộ gia đình'], short:['Tiêu dùng là 500, đầu tư là 100, chi tiêu chính phủ là 120 và xuất khẩu ròng là −20. GDP là bao nhiêu?','700, tính bằng 500 + 100 + 120 − 20.'], essay:['Giải thích vì sao GDP danh nghĩa có thể tăng dù sản lượng không đổi.','GDP danh nghĩa được tính theo giá hiện hành. Mức giá tăng có thể làm GDP danh nghĩa tăng dù sản lượng giữ nguyên.']},
+      {title:'Lạm phát', quiz:['Lạm phát mô tả hiện tượng nào?','Mức giá chung tăng theo thời gian','Giá của một mặt hàng tăng một lần','Sản lượng tăng liên tục'], short:['Chỉ số giá tiêu dùng tăng từ 100 lên 105. Tỷ lệ lạm phát là bao nhiêu?','5%, tính bằng (105 − 100) ÷ 100 × 100%.'], essay:['Phân biệt lạm phát do cầu kéo và do chi phí đẩy, mỗi loại cho một ví dụ.','Cầu kéo xuất hiện khi tổng cầu tăng mạnh. Chi phí đẩy xuất hiện khi chi phí đầu vào tăng, chẳng hạn giá nhiên liệu tăng.']}
+    ]},
+    {id:'gioi-thieu-logistics', title:'Giới Thiệu Logistics & Quản lý Chuỗi cung Ứng', exams:[
+      {title:'Dòng hàng trong chuỗi cung ứng', quiz:['Hoạt động nào thuộc logistics đầu ra?','Giao thành phẩm cho khách hàng','Mua nguyên liệu để sản xuất','Tuyển dụng nhân viên'], short:['Nêu ba dòng chính trong chuỗi cung ứng.','Dòng hàng hóa, dòng thông tin và dòng tài chính.'], essay:['Mô tả hành trình của một đơn hàng từ lúc đặt đến khi giao.','Trình bày các bước tiếp nhận đơn, kiểm tra tồn kho, lấy hàng, đóng gói, vận chuyển và xác nhận giao hàng.']},
+      {title:'Mức độ phục vụ khách hàng', quiz:['OTIF cho biết điều gì?','Tỷ lệ đơn giao đúng hạn và đủ số lượng','Tỷ lệ hàng tồn hư hỏng','Mức chi phí lưu kho'], short:['Trong 100 đơn, 94 đơn giao đúng hạn và đủ số lượng. OTIF là bao nhiêu?','94%.'], essay:['Đề xuất cách cải thiện tỷ lệ giao đúng hạn và đủ số lượng.','Kiểm tra nguyên nhân thiếu hàng và giao trễ, cải thiện dự báo, cập nhật tồn kho và theo dõi năng lực vận tải.']}
+    ]}
+  ]}
+];
+const durationMinutes = 30;
+const modes = [
+  {id:'quiz', label:'Trắc nghiệm', icon:'quiz'},
+  {id:'short', label:'Trả lời ngắn', icon:'pen'},
+  {id:'essay', label:'Tự luận', icon:'book'}
+];
+const pages = [['home','Tổng quan','home'],['majors','Ngành học','book'],['account','Tài khoản','user']];
+const view = document.querySelector('#view');
+const nav = document.querySelector('#nav');
+const date = new Intl.DateTimeFormat('vi-VN',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+document.querySelector('#date').innerHTML = icon('calendar') + date;
+const accountsKey = 'on-nhanh-accounts-v1';
+const sessionKey = 'on-nhanh-session-v1';
+function readStorage(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+const cloudConfig = window.onNhanhFirebaseConfig;
+let cloud;
+let cloudReady = false;
+let stopWatching;
+let cloudRows = [];
+let account = cloudConfig ? null : readStorage(accountsKey,[]).find(item=>item.email===readStorage(sessionKey,null)) ?? null;
+let accountView = 'menu';
+const resultsKey = () => account ? 'on-nhanh-exams-v1:'+account.email : 'on-nhanh-exams-v1';
+let results = cloudConfig ? {} : readStorage(resultsKey(), {});
+let page = 'home';
+let majorIndex = null;
+let subjectIndex = null;
+let mode = null;
+let started = false;
+let topicIndex = null;
+let submission = null;
+let showDetails = false;
+const examsFor = (major, subject) => majors[major].topics[subject].exams;
+const totalFor = major => major.topics.reduce((sum, subject) => sum + subject.exams.length * modes.length, 0);
+const total = majors.reduce((sum, major) => sum + totalFor(major), 0);
+const key = (major, subject, format, examIndex) =>
+  [majors[major].topics[subject].id, format, examIndex].join(':');
+const countFor = (major, index) => major.topics.reduce((sum, _, subject) =>
+  sum + modes.reduce((count, format) => count + examsFor(index, subject).filter((_, examIndex) =>
+    Object.hasOwn(results, key(index, subject, format.id, examIndex))).length, 0), 0);
+const button = (label, action, style='primary') => '<button type="button" class="'+style+'" data-action="'+action+'">'+label+'</button>';
+const tile = (symbol, colors=['#efe7ff','#7444dc']) => '<span class="tile-icon" style="--bg:'+colors[0]+';--fg:'+colors[1]+'">'+icon(symbol)+'</span>';
+const intro = (title, detail) => '<div class="intro"><h1 tabindex="-1">'+title+'</h1><p>'+detail+'</p></div>';
+const card = (title, description, footer, action, symbol, colors) =>
+  '<button type="button" class="card" data-action="'+action+'">'+tile(symbol,colors)+'<h3>'+title+'</h3><p>'+description+'</p><footer><span>'+footer+'</span>'+icon('arrow')+'</footer></button>';
+const majorCards = () => '<div class="cards">'+majors.map((major,index) =>
+  card(major.name,major.topics.map(topic=>topic.title).join(' · '),totalFor(major)+' đề','major:'+index,major.icon,major.colors)).join('')+'</div>';
+const stats = done => '<div class="stats'+(account?'':' guest-stats')+'">'+[
+  ['book','Ngành học',majors.length],
+  ['quiz','Đề ôn tập',total],
+  ['chart','Đề đã nộp',done+'/'+total]
+].slice(0,account?3:2).map(([symbol,label,value])=>'<div class="stat">'+tile(symbol)+'<div><small>'+label+'</small><b>'+value+'</b></div></div>').join('')+'</div>';
+const meter = value => '<div class="meter" role="progressbar" aria-label="Tỉ lệ đề đã nộp" aria-valuenow="'+value+'"><span style="width:'+value+'%"></span></div>';
+nav.innerHTML = pages.map(([id,label,symbol])=>button(icon(symbol)+label,id,'nav-button')).join('');
+
+function exam(major, subject, format, topic) {
+  const [prompt, ...answers] = topic[format.id];
+  const title = 'Đề '+(topicIndex+1)+' · '+topic.title;
+  const multipleChoice = format.id === 'quiz';
+  const order = topicIndex % answers.length;
+  const options = answers.map((_, index) => (index + answers.length - order) % answers.length);
+  const fields = multipleChoice
+    ? options.map(index=>'<label class="option"><input required type="radio" name="answer" value="'+index+'"> '+answers[index]+'</label>').join('')
+    : '<label for="answer">Câu trả lời của bạn</label><textarea required maxlength="10000" name="answer" id="answer" rows="'+(format.id==='essay'?7:3)+'"></textarea>';
+  const heading = intro(title,major.name+' · '+subject.title+' · '+format.label);
+  if (submission===null) {
+    return heading+'<form id="exam" class="panel activity"><fieldset><legend>'+prompt+'</legend>'+fields+'</fieldset><button class="primary" type="submit">Nộp bài</button></form>';
+  }
+  const status = !submission ? 'Chưa trả lời' : multipleChoice
+    ? (submission==='0'?'Chính xác':'Chưa đúng') : 'Đã trả lời';
+  const summary = multipleChoice ? 'Điểm trắc nghiệm '+(submission==='0'?'1/1':'0/1') : 'Bài làm đã kết thúc.';
+  const details = showDetails ? '<section class="result-details" aria-labelledby="detail-title"><h3 id="detail-title" tabindex="-1">Kết quả chi tiết</h3><p><b>Câu 1.</b> '+prompt+'</p><p><b>'+status+'</b></p>'+
+    '<p>Bài làm của bạn</p><p id="submitted-answer" class="written-answer"></p><p><b>'+
+    (multipleChoice?'Đáp án đúng':'Gợi ý tự đối chiếu')+'</b></p><p>'+answers[0]+'</p></section>' : '';
+  return heading+'<section class="panel activity"><h2 tabindex="-1">Kết quả bài làm</h2><p>'+summary+'</p>'+
+    '<div class="actions result-actions">'+button('Làm lại','redo','secondary')+
+    button('Xem kết quả','details')+button('Trở về','mode:'+mode,'secondary')+'</div>'+syncLabel()+details+'</section>';
+
+}
+
+function localPasswordKey(password, salt) {
+  const bytes = new TextEncoder().encode(password);
+  return crypto.subtle.importKey('raw',bytes,'PBKDF2',false,['deriveBits']).then(secret=>
+    crypto.subtle.deriveBits({name:'PBKDF2',salt:new Uint8Array(salt),iterations:600000,hash:'SHA-256'},secret,256)
+  ).then(bits=>Array.from(new Uint8Array(bits)));
+}
+
+function authScreen() {
+  return button('← Tổng quan','home','link')+
+    intro('Đăng nhập',cloudConfig?'Dùng tài khoản được cấp để xem tiến độ trên các thiết bị.':'Đăng nhập bằng tài khoản đã lưu trong trình duyệt này.')+
+    '<p class="auth-notice" role="status">Vui lòng đăng nhập để truy cập các mục học tập và xem tiến độ.</p>'+
+    '<form id="auth" class="panel activity auth-form">'+
+    '<label>Email<input name="email" type="email" required maxlength="254" autocomplete="username"></label>'+
+    '<label>Mật khẩu<input name="password" type="password" required maxlength="128" autocomplete="current-password"></label>'+
+    '<p class="auth-error" role="alert"></p><button class="primary" type="submit">Đăng nhập</button></form>';
+}
+
+function renderAccount(done) {
+  const back=button('← Tài khoản','account','link');
+  if (accountView==='login') {
+    view.innerHTML=authScreen();
+  } else if (accountView==='profile') {
+    view.innerHTML=back+intro('Hồ sơ','Thông tin tài khoản của bạn.')+
+      '<section class="panel activity"><dl class="account-info"><dt>Họ và tên</dt><dd id="account-name"></dd><dt>Email</dt><dd id="account-email"></dd></dl></section>';
+    view.querySelector('#account-name').textContent=account.name;
+    view.querySelector('#account-email').textContent=account.email;
+  } else if (accountView==='progress') {
+    const importButton = cloud && legacyProgress().length ? button('Nhập tiến độ từ trình duyệt này','import-progress','secondary') : '';
+    view.innerHTML = back+intro('Tiến độ học tập','Xem số đề đã nộp theo từng ngành.')+syncLabel()+importButton+stats(done)+'<section class="panel"><h2>Kết quả theo ngành</h2>'+majors.map((major,index)=>{
+      const count=countFor(major,index);
+      return '<div class="progress-row"><div><b>'+major.name+'</b><span>'+count+'/'+totalFor(major)+' đề</span></div>'+meter(Math.round(count/totalFor(major)*100))+'</div>';
+    }).join('')+'</section>';
+    if (cloudConfig && cloudRows.length) {
+      view.insertAdjacentHTML('beforeend','<section class="panel activity"><h2>Lịch sử làm bài</h2><ul id="attempt-history"></ul></section>');
+      const list=view.querySelector('#attempt-history');
+      const labels=new Map(majors.flatMap((major, majorIndex)=>major.topics.flatMap((subject, subjectIndex)=>
+        modes.flatMap(format=>subject.exams.map((_, index)=>[
+          key(majorIndex,subjectIndex,format.id,index),subject.title+' · '+format.label+' · Đề '+(index+1)
+        ]))
+      )));
+      for (const row of [...cloudRows].sort((a,b)=>b.submittedAt-a.submittedAt)) {
+        const item=document.createElement('li');
+        const status=row.correct===null?'Đã nộp':row.correct?'Đúng':'Sai';
+        item.textContent=[labels.get(row.examKey) ?? row.examKey,status,
+          row.submittedAt ? new Date(row.submittedAt).toLocaleString('vi-VN') : 'Tiến độ đã nhập'].join(' · ');
+        list.append(item);
+      }
+    }
+  } else {
+    view.innerHTML=intro('Tài khoản','Quản lý hồ sơ và tiến độ học tập.')+
+      '<div class="cards">'+card('Hồ sơ','Xem tên và email đăng ký','Xem hồ sơ','account:profile','user')+
+      card('Đăng xuất','Kết thúc phiên đăng nhập trên trình duyệt này','Đăng xuất','logout','user')+
+      card('Tiến độ','Theo dõi số đề đã nộp theo ngành','Xem tiến độ','account:progress','chart')+'</div>';
+  }
+}
+
+async function submitAuth(form) {
+  const data=new FormData(form);
+  const email=data.get('email').trim().toLowerCase();
+  const password=data.get('password');
+  const error=form.querySelector('.auth-error');
+  const submit=form.querySelector('[type="submit"]');
+  if (submit.disabled) return;
+  error.textContent='';
+  submit.disabled=true;
+  try {
+    if (cloudConfig) {
+      if (!cloudReady) {
+        error.textContent='Chưa kết nối được Firebase. Vui lòng thử tải lại trang.';
+        return;
+      }
+      const credential=await cloud.login(email,password);
+      applyCloudAccount(credential.user ?? credential);
+      return;
+    }
+    const candidate=readStorage(accountsKey,[]).find(item=>item.email===email);
+    if (!candidate || (await localPasswordKey(password,candidate.salt)).some((byte,index)=>byte!==candidate.verifier[index])) {
+      error.textContent='Email hoặc mật khẩu chưa đúng.';
+      return;
+    }
+    if (!form.isConnected) return;
+    localStorage.setItem(sessionKey,JSON.stringify(email));
+    account=candidate;
+    results=readStorage(resultsKey(),{});
+    accountView='menu';
+    render();
+    view.querySelector('h1').focus();
+  } catch {
+    error.textContent=cloudConfig
+      ? 'Không thể đăng nhập. Hãy kiểm tra email, mật khẩu và kết nối mạng.'
+      : 'Không thể lưu hoặc mở tài khoản trên trình duyệt này.';
+  } finally {
+    submit.disabled=false;
+  }
+}
+
+function render() {
+  document.querySelector('#crumb').textContent = pages.find(item=>item[0]===page)[1];
+  for (const item of nav.querySelectorAll('button')) {
+    if (item.dataset.action===page) item.setAttribute('aria-current','page');
+    else item.removeAttribute('aria-current');
+  }
+  document.querySelector('.profile b').textContent=account?.name ?? 'Bạn học';
+  document.querySelector('.avatar').textContent=account?.name.slice(0,1).toUpperCase() ?? 'B';
+  const done = majors.reduce((sum, major, index)=>sum+countFor(major,index),0);
+  if (page==='home') {
+    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn ngành học và làm đề theo hình thức bạn muốn ôn.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
+  } else if (page==='account') {
+    if (!account) accountView='login';
+    renderAccount(done);
+  } else if (majorIndex===null) {
+    view.innerHTML = intro('Ngành học','Chọn ngành bạn muốn ôn tập.')+majorCards();
+  } else {
+    const major=majors[majorIndex];
+    const subject=major.topics[subjectIndex];
+    const format=modes.find(item=>item.id===mode);
+    if (!subject) {
+      view.innerHTML = button('← Ngành học','majors','link')+intro(major.name,'Chọn môn học bạn muốn ôn tập.')+
+        '<div class="cards">'+major.topics.map((item,index)=>card(item.title,'',examsFor(majorIndex,index).length*modes.length+' đề',
+          'subject:'+index,'book',major.colors)).join('')+'</div>';
+    } else if (!format) {
+      view.innerHTML = button('← '+major.name,'major:'+majorIndex,'link')+intro(subject.title,'Chọn hình thức làm bài.')+
+        '<div class="cards">'+modes.map(item=>card(item.label,{
+          quiz:'Chọn đáp án đúng',short:'Viết câu trả lời ngắn',essay:'Trình bày và giải thích câu trả lời'
+        }[item.id],examsFor(majorIndex,subjectIndex).length+' đề','mode:'+item.id,item.icon,major.colors)).join('')+'</div>';
+    } else if (!started) {
+      const exams=examsFor(majorIndex,subjectIndex);
+      view.innerHTML = button('← '+subject.title,'subject:'+subjectIndex,'link')+intro(format.label,'Chọn đề bạn muốn làm.')+
+        '<div class="cards">'+exams.map((topic,index)=>card('Đề '+(index+1),topic.title,
+          Object.hasOwn(results,key(majorIndex,subjectIndex,mode,index))?'Đã nộp':'1 câu hỏi','topic:'+index,format.icon,major.colors)).join('')+'</div>';
+      if (topicIndex!==null) {
+        view.insertAdjacentHTML('beforeend','<dialog class="panel exam-notice" aria-labelledby="exam-notice-title"><h2 id="exam-notice-title">Đề '+(topicIndex+1)+'</h2><p>'+exams[topicIndex].title+'</p><dl><div><dt>Số lượng câu hỏi</dt><dd>1 câu</dd></div><div><dt>Thời gian</dt><dd>'+durationMinutes+' phút</dd></div></dl><div class="actions">'+button('Quay lại','mode:'+mode,'secondary')+button('Bắt đầu làm bài','start')+'</div></dialog>');
+        const dialog=view.querySelector('dialog');
+        const trigger=view.querySelector('[data-action="topic:'+topicIndex+'"]');
+        trigger.focus();
+        dialog.addEventListener('close',()=>{
+          if(dialog.isConnected) topicIndex=null;
+        });
+        dialog.showModal();
+      }
+    } else {
+      const topic=examsFor(majorIndex,subjectIndex)[topicIndex];
+      view.innerHTML = (submission===null ? button('← Danh sách đề','mode:'+mode,'link') : '')+
+        exam(major,subject,format,topic);
+      const response=view.querySelector('#submitted-answer');
+      if (response) response.textContent=submission ? (mode==='quiz' ? topic.quiz[Number(submission)+1] : submission) : 'Bỏ trống';
+    }
+  }
+}
+
+function warnBeforeUnload(event) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+
+function completeExam(form) {
+  submission=String(new FormData(form).get('answer') ?? '').trim();
+  const examKey=key(majorIndex,subjectIndex,mode,topicIndex);
+  const correct=mode==='quiz'?submission==='0':null;
+  results[examKey]={correct};
+  if (cloud && account?.uid) {
+    syncStatus='Chờ đồng bộ';
+    cloud.save(account.uid,{examKey,answer:submission,correct,submittedAt:Date.now()}).catch(()=>{
+      updateSyncStatus('Chưa lưu được kết quả lên Firebase.');
+    });
+  } else {
+    try { localStorage.setItem(resultsKey(),JSON.stringify(results)); } catch {}
+  }
+  window.removeEventListener('beforeunload',warnBeforeUnload);
+  render();
+  view.querySelector('.activity h2').focus();
+}
+
+function confirmExit() {
+  view.insertAdjacentHTML('beforeend','<dialog class="panel exam-notice" aria-labelledby="exit-title"><h2 id="exit-title">Kết thúc bài làm?</h2><p>Nếu đồng ý, các câu đã trả lời sẽ được nộp và bạn sẽ chuyển đến kết quả bài làm.</p><div class="actions">'+
+    '<button type="button" class="secondary" data-action="continue" autofocus>Tiếp tục làm</button>'+button('Đồng ý','finish')+'</div></dialog>');
+  const dialog=view.querySelector('dialog');
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  dialog.showModal();
+}
+
+document.addEventListener('click',event=>{
+  const control=event.target.closest('button[data-action]');
+  if (!control) return;
+  const [action,arg]=control.dataset.action.split(':');
+  const form=view.querySelector('#exam');
+  if (form) {
+    if (action==='continue') view.querySelector('dialog')?.close();
+    else if (action==='finish') completeExam(form);
+    else if (!view.querySelector('dialog[open]')) confirmExit();
+    return;
+  }
+  if (action==='details') {
+    showDetails=true;
+    render();
+    view.querySelector('#detail-title').focus();
+    return;
+  }
+  if (action==='import-progress' && cloud && account?.uid) {
+    control.disabled=true;
+    updateSyncStatus('Chờ đồng bộ tiến độ đã nhập');
+    cloud.importProgress(account.uid,legacyProgress()).catch(()=>{
+      control.disabled=false;
+      updateSyncStatus('Không thể nhập tiến độ.');
+    });
+    return;
+  }
+  if (!account && action!=='home') {
+    page='account';
+    accountView='login';
+  } else if (action==='logout') {
+    if (cloud) {
+      control.disabled=true;
+      cloud.logout().catch(()=>{control.disabled=false;});
+      return;
+    }
+    localStorage.removeItem(sessionKey);
+    account=null;
+    results=readStorage(resultsKey(),{});
+    accountView='login';
+  } else if (pages.some(item=>item[0]===action)) {
+    if (action==='account') accountView=arg ?? 'menu';
+    page=action;
+    majorIndex=subjectIndex=mode=topicIndex=null;
+  } else if(action==='major') {
+    page='majors';
+    majorIndex=Number(arg);
+    subjectIndex=mode=topicIndex=null;
+  } else if(action==='subject') {
+    subjectIndex=Number(arg);
+    mode=topicIndex=null;
+  } else if(action==='mode') {
+    mode=arg;
+    topicIndex=null;
+  } else if(action==='topic') {
+    topicIndex=Number(arg);
+  }
+  started=action==='start' || action==='redo';
+  submission=null;
+  showDetails=false;
+  if (started) window.addEventListener('beforeunload',warnBeforeUnload);
+  render();
+  window.scrollTo(0,0);
+  if (action!=='topic') view.querySelector('h1')?.focus({preventScroll:true});
+});
+
+view.addEventListener('submit',event=>{
+  if (event.target.id==='auth') {
+    event.preventDefault();
+    void submitAuth(event.target);
+    return;
+  }
+  if (event.target.id!=='exam') return;
+  event.preventDefault();
+  const input=new FormData(event.target).get('answer');
+  if (!input?.trim()) {
+    event.target.querySelector('textarea')?.focus();
+    return;
+  }
+  completeExam(event.target);
+});
+render();
+
+function syncLabel() {
+  return cloudConfig ? '<p id="sync-status" role="status">'+syncStatus+'</p>' : '';
+}
+
+function updateSyncStatus(message) {
+  syncStatus=message;
+  const label=view.querySelector('#sync-status');
+  if (label) label.textContent=message;
+}
+
+function legacyProgress() {
+  const local=readStorage('on-nhanh-exams-v1:'+account.email.toLowerCase(),{});
+  return majors.flatMap((major, majorIndex)=>major.topics.flatMap((subject, subjectIndex)=>
+    modes.flatMap(format=>subject.exams.flatMap((_, examIndex)=>{
+      const examKey=key(majorIndex,subjectIndex,format.id,examIndex);
+      return Object.hasOwn(local,examKey) ? [{
+        examKey,answer:null,correct:typeof local[examKey]?.correct==='boolean'?local[examKey].correct:null,submittedAt:null
+      }] : [];
+    }))
+  ));
+}
+
+function applyCloudAccount(user) {
+  const uid=user?.uid ?? null;
+  const sameAccount=(account?.uid ?? null)===uid;
+  account=user ? {uid,email:user.email,name:user.displayName || user.email} : null;
+  if (!sameAccount) {
+    stopWatching?.();
+    cloudRows=[];
+    results={};
+    accountView=user?'menu':'login';
+    syncStatus=user?'Đang tải tiến độ':'';
+    if (!user) {
+      started=false;
+      submission=null;
+      topicIndex=null;
+      window.removeEventListener('beforeunload',warnBeforeUnload);
+      page='account';
+    }
+    if (user) {
+      stopWatching=cloud.watch(uid,(rows,metadata)=>{
+        if (account?.uid!==uid) return;
+        cloudRows=rows;
+        results=Object.fromEntries(cloudRows.map(row=>[row.examKey,row]));
+        updateSyncStatus(metadata.hasPendingWrites?'Chờ đồng bộ':metadata.fromCache?'Đang xem dữ liệu đã lưu trên thiết bị':'Đã đồng bộ');
+        if (page==='home' || (page==='account' && accountView==='progress')) render();
+      },()=>{
+        if (account?.uid===uid) updateSyncStatus('Không thể tải tiến độ từ Firebase.');
+      });
+    }
+  }
+  if (user || !sameAccount) {
+    if (!view.querySelector('#exam')) render();
+  }
+}
+
+if (cloudConfig) {
+  import('./firebase-sync.js').then(({connect})=>{
+    cloud=connect(cloudConfig);
+    cloud.session(user=>{
+      cloudReady=true;
+      applyCloudAccount(user);
+    });
+  }).catch(()=>{
+    updateSyncStatus('Không thể khởi động Firebase.');
+  });
+}
