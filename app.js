@@ -45,7 +45,9 @@ const accountingExam = {
     ['Bổ sung vốn đầu tư của chủ sở hữu từ nguồn vốn đầu tư xây dựng cơ bản 160.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 441: 160.000.000 đồng. Có TK 411: 160.000.000 đồng.',"Theo hệ thống tài khoản trong đề, TK 441 giảm và vốn đầu tư của chủ sở hữu ở TK 411 tăng."],
     ['Chi tiền mặt trả lương cho cán bộ công nhân viên 100.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 334: 100.000.000 đồng. Có TK 111: 100.000.000 đồng.',"Thanh toán lương đã ghi nhận làm giảm khoản phải trả người lao động và giảm tiền mặt."],
     ['Mua nguyên vật liệu nhập kho, giá gồm thuế GTGT 10% là 38.500.000 đồng, thanh toán bằng chuyển khoản. Doanh nghiệp tính thuế GTGT theo phương pháp trực tiếp. Định khoản nghiệp vụ.', 'Nợ TK 152: 38.500.000 đồng. Có TK 112: 38.500.000 đồng.',"Giá gồm thuế GTGT theo đề được tính vào giá nhập kho; chuyển khoản làm giảm tiền gửi ngân hàng."],
-    ['Chuyển tiền gửi ngân hàng trả nợ vay ngắn hạn 150.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 341: 150.000.000 đồng. Có TK 112: 150.000.000 đồng.',"Khoản vay giảm bên Nợ TK 341. Tiền gửi giảm bên Có TK 112."]
+    ['Chuyển tiền gửi ngân hàng trả nợ vay ngắn hạn 150.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 341: 150.000.000 đồng. Có TK 112: 150.000.000 đồng.',"Khoản vay giảm bên Nợ TK 341. Tiền gửi giảm bên Có TK 112."],
+    ["Chi tiền mặt nộp các khoản phải nộp Nhà nước 15.000.000 đồng. Định khoản nghiệp vụ.","Nợ TK 333: 15.000.000 đồng. Có TK 111: 15.000.000 đồng.","Khoản đã ghi nhận phải nộp Nhà nước giảm nên ghi Nợ TK 333. Tiền mặt xuất quỹ giảm nên ghi Có TK 111."],
+    ["Vay ngắn hạn 120.000.000 đồng để trả nợ người bán. Định khoản nghiệp vụ.","Nếu ngân hàng giải ngân trực tiếp cho người bán: Nợ TK 331 và Có TK 341, cùng 120.000.000 đồng.","Nợ người bán giảm và nợ vay tăng. Nếu giải ngân vào tài khoản doanh nghiệp trước, ghi Nợ TK 112 / Có TK 341 khi nhận tiền, rồi Nợ TK 331 / Có TK 112 khi chuyển trả người bán. Mỗi bút toán là 120.000.000 đồng."]
   ]
 };
 
@@ -156,7 +158,7 @@ const majors = [
       ]}
     ]},
     {id:'nguyen-ly-ke-toan-1', title:'Nguyên Lý Kế Toán 1', exams:[
-      {...accountingExam, essay:['Giải thích thay đổi của phương trình kế toán khi doanh nghiệp vay tiền và nhận tiền vào tài khoản ngân hàng.','Tiền gửi ngân hàng và nợ phải trả tăng cùng số tiền. Vốn chủ sở hữu giữ nguyên.',"Ví dụ vay 100 triệu đồng và nhận qua ngân hàng, ghi Nợ TK 112 và Có TK 341 cùng 100 triệu đồng. Hai vế phương trình kế toán tăng bằng nhau."]},
+      {...accountingExam, essay:["Doanh nghiệp mua và nhập kho 8.000 đơn vị nguyên vật liệu M, đơn giá chưa thuế GTGT 16.000 đồng/đơn vị, và 3.000 đơn vị nguyên vật liệu N, đơn giá chưa thuế 11.000 đồng/đơn vị. Thuế suất GTGT của cả hai loại là 10%.\nChi phí vận chuyển chung là 16.500.000 đồng chưa thuế GTGT 10%, phân bổ theo số lượng vận chuyển.\nTính tổng giá nhập kho và đơn giá nhập kho của mỗi loại trong hai trường hợp: thuế GTGT đầu vào được khấu trừ và thuế GTGT đầu vào không được khấu trừ theo giả định của đề.","Được khấu trừ: M = 140.000.000 đồng, đơn giá 17.500 đồng; N = 37.500.000 đồng, đơn giá 12.500 đồng.\nKhông được khấu trừ: M = 154.000.000 đồng, đơn giá 19.250 đồng; N = 41.250.000 đồng, đơn giá 13.750 đồng.","1. Giá mua chưa thuế của M = 8.000 × 16.000 = 128.000.000 đồng. Giá mua của N = 3.000 × 11.000 = 33.000.000 đồng.\n2. Tổng số lượng là 11.000 đơn vị. Chi phí vận chuyển chưa thuế mỗi đơn vị = 16.500.000 ÷ 11.000 = 1.500 đồng. Phân bổ cho M 12.000.000 đồng, cho N 4.500.000 đồng.\n3. Nếu thuế GTGT được khấu trừ, cộng giá mua và vận chuyển chưa thuế: M = 128.000.000 + 12.000.000 = 140.000.000 đồng; N = 33.000.000 + 4.500.000 = 37.500.000 đồng.\n4. Nếu thuế GTGT không được khấu trừ, tính cả thuế 10% trên giá mua và vận chuyển: M = 140.000.000 × 1,10 = 154.000.000 đồng; N = 37.500.000 × 1,10 = 41.250.000 đồng. Đơn giá bằng tổng giá nhập kho chia số lượng từng loại."]},
       {title:'Ghi sổ kép', quizQuestions:[
         ["“Doanh thu và thu nhập chỉ được ghi nhận khi có bằng chứng chắc chắn về khả năng thu được lợi ích kinh tế” thuộc nguyên tắc nào?", ["Nguyên tắc doanh thu", "Nguyên tắc nhất quán", "Nguyên tắc thận trọng", "Nguyên tắc phù hợp"], 2, "Nguyên tắc thận trọng đòi hỏi căn cứ đủ chắc chắn khi ghi nhận doanh thu và thu nhập để tránh ghi nhận lợi ích kinh tế quá sớm."],
         ["Nội dung của nguyên tắc thận trọng là gì?", ["Lập dự phòng nhưng không lập quá lớn", "Không đánh giá cao hơn giá trị của tài sản và các khoản thu nhập", "Không đánh giá thấp hơn giá trị của nợ phải trả và chi phí", "Cả A, B và C"], 3, "Thận trọng yêu cầu dự phòng ở mức hợp lý, tránh ghi cao tài sản và thu nhập, đồng thời tránh ghi thấp nợ phải trả và chi phí."],
@@ -400,7 +402,7 @@ function renderStudyTopic(major, subject, format, topic) {
       const label=format.id==='essay'?'Bài giải gợi ý':'Đáp án mẫu';
       return '<article class="review-card"><header class="review-head"><span class="review-number">Câu '+number+'</span></header>'+
         '<h4>'+prompt.split('\n').join('<br>')+'</h4><details class="review-explanation"><summary>Xem đáp án và giải thích <span class="review-sr">câu '+number+'</span></summary>'+
-        '<div><p><strong>'+label+'</strong><br>'+answers[answer]+'</p>'+
+        '<div><p><strong>'+label+'</strong><br>'+answers[answer].split('\n').join('<br>')+'</p>'+
         (note?'<p><strong>Giải thích</strong></p>'+note.split('\n').map(step=>'<p>'+step+'</p>').join(''):'')+'</div></details></article>';
     }).join('')+'</section>';
 }
