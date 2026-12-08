@@ -57,7 +57,12 @@ const majors = [
     ]},
     {id:'nguyen-ly-ke-toan-1', title:'Nguyên Lý Kế Toán 1', exams:[
       {...accountingExam, essay:['Giải thích thay đổi của phương trình kế toán khi doanh nghiệp vay tiền và nhận tiền vào tài khoản ngân hàng.','Tiền gửi ngân hàng và nợ phải trả tăng cùng số tiền. Vốn chủ sở hữu giữ nguyên.']},
-      {title:'Ghi sổ kép', quiz:['Trong một bút toán, tổng số tiền ghi Nợ có quan hệ thế nào với tổng số tiền ghi Có?','Bằng nhau','Luôn lớn hơn','Luôn nhỏ hơn'], short:['Khi mua hàng hóa nhập kho bằng tiền mặt theo phương pháp kê khai thường xuyên, bỏ qua thuế, ghi Có tài khoản nào?','Ghi Có tài khoản Tiền mặt.'], essay:['Phân tích bút toán khi thanh toán khoản nợ nhà cung cấp bằng chuyển khoản.','Ghi Nợ khoản phải trả người bán và ghi Có tiền gửi ngân hàng cùng số tiền.']}
+      {title:'Ghi sổ kép', quiz:['Trong một bút toán, tổng số tiền ghi Nợ có quan hệ thế nào với tổng số tiền ghi Có?','Bằng nhau','Luôn lớn hơn','Luôn nhỏ hơn'], shortQuestions:[
+        ['Kế toán chỉ được phép ghi nhận doanh thu khi đã thực sự thu được tiền bán hàng. Đúng hay sai?','Sai. Doanh thu được ghi nhận khi giao dịch phát sinh và đáp ứng các điều kiện ghi nhận, trong đó có khả năng thu được lợi ích kinh tế. Thời điểm thu tiền có thể khác thời điểm ghi nhận.'],
+        ['Nợ phải trả là gì?','Là nghĩa vụ hiện tại của doanh nghiệp phải thanh toán cho các đơn vị, tổ chức hoặc cá nhân khác, chẳng hạn khoản vay hoặc khoản phải trả người bán.'],
+        ['Các khoản thuế không được hoàn lại gồm những loại thuế nào theo tài liệu?','Thuế nhập khẩu, thuế xuất khẩu và thuế giá trị gia tăng, trong trường hợp các khoản thuế đó không được hoàn lại.'],
+        ['Khi tài sản giảm 300 và nợ phải trả giảm 200, vốn chủ sở hữu thay đổi bao nhiêu?','Giảm 100. Vốn chủ sở hữu = Tài sản − Nợ phải trả, nên mức thay đổi là (−300) − (−200) = −100.']
+      ], essay:['Phân tích bút toán khi thanh toán khoản nợ nhà cung cấp bằng chuyển khoản.','Ghi Nợ khoản phải trả người bán và ghi Có tiền gửi ngân hàng cùng số tiền.']}
     ]},
     {id:'kinh-te-vi-mo', title:'Căn Bản Kinh Tế Vĩ Mô', exams:[
       {title:'Tổng sản phẩm trong nước', quiz:['Theo phương pháp chi tiêu, thành phần nào của GDP phản ánh xuất khẩu trừ nhập khẩu?','Xuất khẩu ròng','Đầu tư','Tiêu dùng hộ gia đình'], short:['Tiêu dùng là 500, đầu tư là 100, chi tiêu chính phủ là 120 và xuất khẩu ròng là −20. GDP là bao nhiêu?','700, tính bằng 500 + 100 + 120 − 20.'], essay:['Giải thích vì sao GDP danh nghĩa có thể tăng dù sản lượng không đổi.','GDP danh nghĩa được tính theo giá hiện hành. Mức giá tăng có thể làm GDP danh nghĩa tăng dù sản lượng giữ nguyên.']},
