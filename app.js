@@ -17,6 +17,38 @@ const icons = {
 const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+'</svg>';
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 
+const accountingExam = {
+  title:'Phương trình kế toán, chứng từ và định khoản',
+  quizQuestions:[
+    ['Tổng tài sản của doanh nghiệp được xác định bằng:', ['Nguồn vốn chủ sở hữu − Nợ phải trả','Nguồn vốn kinh doanh − Nợ phải trả','Nguồn vốn chủ sở hữu + Nợ phải trả','Nguồn vốn kinh doanh + Nợ phải trả'],2],
+    ['Nợ phải trả của doanh nghiệp được xác định bằng:', ['Tổng tài sản + Tổng nguồn vốn chủ sở hữu','Tổng tài sản − Tổng nguồn vốn chủ sở hữu','Tổng tài sản − Nguồn vốn kinh doanh','Tổng tài sản + Nguồn vốn kinh doanh'],1],
+    ['Để nghiên cứu các đối tượng của mình, kế toán sử dụng bao nhiêu phương pháp?', ['3','4','5','6'],1],
+    ['Khách hàng trả nợ cho doanh nghiệp bằng chuyển khoản 20 triệu đồng. Nghiệp vụ này sẽ làm cho:', ['Tổng tài sản không thay đổi','Tài sản tăng 20 triệu đồng, nợ phải trả tăng 20 triệu đồng','Tài sản tăng 20 triệu đồng, nợ phải trả giảm 20 triệu đồng','Tài sản tăng 20 triệu đồng, nguồn vốn kinh doanh tăng 20 triệu đồng'],0],
+    ['Định khoản trên chứng từ kế toán là:', ['Yếu tố bổ sung','Yếu tố cơ bản','Có thể là yếu tố cơ bản hoặc yếu tố bổ sung','Không thể là yếu tố cơ bản hoặc yếu tố bổ sung'],0],
+    ['Theo công dụng, chứng từ kế toán được phân thành:', ['Chứng từ mệnh lệnh, chứng từ thủ tục kế toán, chứng từ liên hợp','Chứng từ mệnh lệnh, chứng từ thủ tục kế toán','Chứng từ mệnh lệnh, chứng từ thủ tục kế toán, chứng từ liên hợp, chứng từ thực hiện','Chứng từ mệnh lệnh, chứng từ liên hợp'],2],
+    ['Mua hàng hóa nhập kho, tổng giá thanh toán 220.000.000 đồng, chưa trả tiền cho người bán. Nghiệp vụ thuộc quan hệ đối ứng loại nào?', ['Loại 1','Loại 2','Loại 3','Loại 4'],2],
+    ['Tạm ứng cho nhân viên thu mua đi công tác bằng tiền mặt 3.000.000 đồng. Nghiệp vụ thuộc quan hệ đối ứng loại nào?', ['Loại 1','Loại 2','Loại 3','Loại 4'],0],
+    ['Rút 100.000.000 đồng tiền gửi ngân hàng về nhập quỹ tiền mặt. Nghiệp vụ thuộc quan hệ đối ứng loại nào?', ['Loại 1','Loại 2','Loại 3','Loại 4'],0],
+    ['Chuyển 200.000.000 đồng tiền gửi ngân hàng để trả nợ người bán. Nghiệp vụ thuộc quan hệ đối ứng loại nào?', ['Loại 1','Loại 2','Loại 3','Loại 4'],3],
+    ['Chi tiền mặt trả lương cho người lao động 100.000.000 đồng. Nghiệp vụ thuộc quan hệ đối ứng loại nào?', ['Loại 1','Loại 2','Loại 3','Loại 4'],3],
+    ['Mua nguyên vật liệu nhập kho trị giá 330.000.000 đồng, đã thanh toán bằng tiền gửi ngân hàng. Nghiệp vụ thuộc quan hệ đối ứng loại nào?', ['Loại 1','Loại 2','Loại 3','Loại 4'],0],
+    ['Chi tiền mặt trả lương cho người lao động. Kế toán ghi nhận:', ['Nợ TK 334 / Có TK 112','Nợ TK 336 / Có TK 111','Nợ TK 334 / Có TK 111','Nợ TK 111 / Có TK 334'],2],
+    ['Hàng hóa gửi đi bán tháng trước không bán được, đem về nhập kho. Kế toán ghi nhận:', ['Nợ TK 156 / Có TK 154','Nợ TK 157 / Có TK 156','Nợ TK 156 / Có TK 157','Nợ TK 151 / Có TK 156'],2],
+    ['Công ty B mua 1.000 kg vật liệu với giá hóa đơn 121.000.000 đồng, gồm thuế GTGT 10%. Chi phí vận chuyển, bốc dỡ đã chi bằng tiền mặt là 3.000.000 đồng, chưa bao gồm thuế GTGT đầu vào được khấu trừ. Công ty tính thuế theo phương pháp khấu trừ. Tổng giá trị vật liệu nhập kho là bao nhiêu?', ['121.000.000 đồng','124.000.000 đồng','110.000.000 đồng','113.000.000 đồng'],3],
+    ['Mua lô nguyên vật liệu A giá chưa thuế GTGT 100.000.000 đồng, thuế suất 10%. Người bán chiết khấu thương mại 5% trên giá chưa thuế. Chi phí vận chuyển về nhập kho là 2.000.000 đồng. Công ty tính thuế theo phương pháp khấu trừ. Tổng giá trị vật liệu nhập kho là bao nhiêu?', ['107.000.000 đồng','97.000.000 đồng','102.000.000 đồng','95.000.000 đồng'],1],
+    ['Vật liệu tồn đầu tháng 1 là 1.000 kg, đơn giá 10. Ngày 5/1 nhập 300 kg, đơn giá 12. Ngày 20/1 xuất 500 kg. Theo phương pháp nhập trước, xuất trước, tổng giá trị xuất kho ngày 20/1 là bao nhiêu?', ['5.300','5.200','5.000','5.400'],2],
+    ['Số dư bên Có của TK 214 – Hao mòn TSCĐ được trình bày trên Báo cáo tình hình tài chính bằng cách:', ['Ghi âm bên phần tài sản','Ghi âm bên phần nguồn vốn','Ghi bình thường bên phần tài sản','Ghi bình thường bên phần nguồn vốn'],0],
+    ['Số liệu trên Báo cáo tình hình tài chính phản ánh:', ['Doanh thu và chi phí','Tài sản và nguồn vốn','Tài sản, nguồn vốn, doanh thu và chi phí','Tài sản, doanh thu'],2,'Chấm theo phương án tô vàng trong ảnh. Theo cách hiểu thông thường, Báo cáo tình hình tài chính phản ánh tài sản và nguồn vốn.'],
+    ['Tạm ứng cho giám đốc đi công tác Hà Nội bằng tiền mặt 10 triệu đồng. Nghiệp vụ này sẽ làm cho:', ['Tổng tài sản không thay đổi','Tài sản giảm 10 triệu đồng, nợ phải trả giảm 10 triệu đồng','Tài sản tăng 10 triệu đồng, nguồn vốn chủ sở hữu tăng 10 triệu đồng','Tài sản giảm 10 triệu đồng, nguồn vốn chủ sở hữu giảm 10 triệu đồng'],0]
+  ],
+  shortQuestions:[
+    ['Bổ sung vốn đầu tư của chủ sở hữu từ nguồn vốn đầu tư xây dựng cơ bản 160.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 441: 160.000.000 đồng. Có TK 411: 160.000.000 đồng.'],
+    ['Chi tiền mặt trả lương cho cán bộ công nhân viên 100.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 334: 100.000.000 đồng. Có TK 111: 100.000.000 đồng.'],
+    ['Mua nguyên vật liệu nhập kho, giá gồm thuế GTGT 10% là 38.500.000 đồng, thanh toán bằng chuyển khoản. Doanh nghiệp tính thuế GTGT theo phương pháp trực tiếp. Định khoản nghiệp vụ.', 'Nợ TK 152: 38.500.000 đồng. Có TK 112: 38.500.000 đồng.'],
+    ['Chuyển tiền gửi ngân hàng trả nợ vay ngắn hạn 150.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 341: 150.000.000 đồng. Có TK 112: 150.000.000 đồng.']
+  ]
+};
+
 const majors = [
   {name:'Logistics & Quản lý chuỗi cung ứng', icon:'book', colors:['#efe7ff','#7444dc'], topics:[
     {id:'kinh-te-van-tai', title:'Kinh Tế Vận Tải', exams:[
@@ -24,7 +56,7 @@ const majors = [
       {title:'Năng suất vận tải', quiz:['Đơn vị nào đo khối lượng luân chuyển hàng hóa?','Tấn-km','Tấn','Km'], short:['Xe chở 8 tấn đi 150 km. Khối lượng luân chuyển là bao nhiêu?','1.200 tấn-km.'], essay:['So sánh phương án đi một chuyến đầy tải với hai chuyến ít tải hơn.','So sánh chi phí, thời hạn giao hàng và mức sử dụng tải trọng.']}
     ]},
     {id:'nguyen-ly-ke-toan-1', title:'Nguyên Lý Kế Toán 1', exams:[
-      {title:'Đề 1', quiz:['Phương trình kế toán cơ bản là gì?','Tài sản = Nợ phải trả + Vốn chủ sở hữu','Tài sản = Doanh thu − Chi phí','Vốn chủ sở hữu = Tài sản + Nợ phải trả'], short:['Tài sản là 120 triệu đồng, nợ phải trả là 45 triệu đồng. Vốn chủ sở hữu là bao nhiêu?','75 triệu đồng.'], essay:['Giải thích thay đổi của phương trình kế toán khi doanh nghiệp vay tiền và nhận tiền vào tài khoản ngân hàng.','Tiền gửi ngân hàng và nợ phải trả tăng cùng số tiền. Vốn chủ sở hữu giữ nguyên.']},
+      {...accountingExam, essay:['Giải thích thay đổi của phương trình kế toán khi doanh nghiệp vay tiền và nhận tiền vào tài khoản ngân hàng.','Tiền gửi ngân hàng và nợ phải trả tăng cùng số tiền. Vốn chủ sở hữu giữ nguyên.']},
       {title:'Ghi sổ kép', quiz:['Trong một bút toán, tổng số tiền ghi Nợ có quan hệ thế nào với tổng số tiền ghi Có?','Bằng nhau','Luôn lớn hơn','Luôn nhỏ hơn'], short:['Khi mua hàng hóa nhập kho bằng tiền mặt theo phương pháp kê khai thường xuyên, bỏ qua thuế, ghi Có tài khoản nào?','Ghi Có tài khoản Tiền mặt.'], essay:['Phân tích bút toán khi thanh toán khoản nợ nhà cung cấp bằng chuyển khoản.','Ghi Nợ khoản phải trả người bán và ghi Có tiền gửi ngân hàng cùng số tiền.']}
     ]},
     {id:'kinh-te-vi-mo', title:'Căn Bản Kinh Tế Vĩ Mô', exams:[
@@ -93,29 +125,41 @@ const stats = done => '<div class="stats'+(account?'':' guest-stats')+'">'+[
 const meter = value => '<div class="meter" role="progressbar" aria-label="Tỉ lệ đề đã nộp" aria-valuenow="'+value+'"><span style="width:'+value+'%"></span></div>';
 nav.innerHTML = pages.map(([id,label,symbol])=>button(icon(symbol)+label,id,'nav-button')).join('');
 
+function questionsFor(topic, format) {
+  if (format==='quiz' && topic.quizQuestions) return topic.quizQuestions;
+  if (format==='short' && topic.shortQuestions) return topic.shortQuestions.map(([prompt,answer])=>[prompt,[answer],0]);
+  const [prompt,...answers]=topic[format];
+  return [[prompt,answers,0]];
+}
+
 function exam(major, subject, format, topic) {
-  const [prompt, ...answers] = topic[format.id];
-  const title = 'Đề '+(topicIndex+1)+' · '+topic.title;
-  const multipleChoice = format.id === 'quiz';
-  const order = topicIndex % answers.length;
-  const options = answers.map((_, index) => (index + answers.length - order) % answers.length);
-  const fields = multipleChoice
-    ? options.map(index=>'<label class="option"><input required type="radio" name="answer" value="'+index+'"> '+answers[index]+'</label>').join('')
-    : '<label for="answer">Câu trả lời của bạn</label><textarea required maxlength="10000" name="answer" id="answer" rows="'+(format.id==='essay'?7:3)+'"></textarea>';
-  const heading = intro(title,major.name+' · '+subject.title+' · '+format.label);
+  const questions=questionsFor(topic,format.id);
+  const quiz=format.id==='quiz';
+  const heading=intro('Đề '+(topicIndex+1)+' · '+topic.title,major.name+' · '+subject.title+' · '+format.label);
   if (submission===null) {
-    return heading+'<form id="exam" class="panel activity"><fieldset><legend>'+prompt+'</legend>'+fields+'</fieldset><button class="primary" type="submit">Nộp bài</button></form>';
+    const fields=questions.map(([prompt,answers],q)=>{
+      const name='answer-'+q;
+      const options=answers.map((_, index)=>(index+answers.length-topicIndex%answers.length)%answers.length);
+      const inputs=quiz
+        ? options.map((index,letter)=>'<label class="option"><input required type="radio" name="'+name+'" value="'+index+'"> '+String.fromCharCode(65+letter)+'. '+answers[index]+'</label>').join('')
+        : '<label for="'+name+'">Câu trả lời của bạn</label><textarea required maxlength="'+Math.floor(9000/questions.length)+'" name="'+name+'" id="'+name+'" rows="'+(format.id==='essay'?7:3)+'"></textarea>';
+      return '<fieldset><legend>Câu '+(q+1)+'. '+prompt+'</legend>'+inputs+'</fieldset>';
+    }).join('');
+    return heading+'<form id="exam" class="panel activity">'+fields+'<button class="primary" type="submit">Nộp bài</button></form>';
   }
-  const status = !submission ? 'Chưa trả lời' : multipleChoice
-    ? (submission==='0'?'Chính xác':'Chưa đúng') : 'Đã trả lời';
-  const summary = multipleChoice ? 'Điểm trắc nghiệm '+(submission==='0'?'1/1':'0/1') : 'Bài làm đã kết thúc.';
-  const details = showDetails ? '<section class="result-details" aria-labelledby="detail-title"><h3 id="detail-title" tabindex="-1">Kết quả chi tiết</h3><p><b>Câu 1.</b> '+prompt+'</p><p><b>'+status+'</b></p>'+
-    '<p>Bài làm của bạn</p><p id="submitted-answer" class="written-answer"></p><p><b>'+
-    (multipleChoice?'Đáp án đúng':'Gợi ý tự đối chiếu')+'</b></p><p>'+answers[0]+'</p></section>' : '';
+  const correct=questions.filter(([, , answer],q)=>submission[q]===String(answer)).length;
+  const summary=quiz ? 'Đúng '+correct+'/'+questions.length+' câu' +
+    (topic.quizQuestions ? ' · '+(correct*0.2).toLocaleString('vi-VN',{maximumFractionDigits:1})+'/4 điểm' : '') : 'Bài làm đã kết thúc.';
+  const details=showDetails ? '<section class="result-details" aria-labelledby="detail-title"><h3 id="detail-title" tabindex="-1">Kết quả chi tiết</h3>'+
+    questions.map(([prompt,answers,answer,note],q)=>{
+      const status=!submission[q]?'Chưa trả lời':quiz?(submission[q]===String(answer)?'Chính xác':'Chưa đúng'):'Đã trả lời';
+      return '<article><h4>Câu '+(q+1)+'. '+prompt+'</h4><p><b>'+status+'</b></p><p>Bài làm của bạn</p>'+
+        '<p class="written-answer" data-answer="'+q+'"></p><p><b>'+(quiz?'Đáp án đúng':'Gợi ý tự đối chiếu')+
+        '</b></p><p>'+answers[answer]+'</p>'+(note?'<p>'+note+'</p>':'')+'</article>';
+    }).join('')+'</section>' : '';
   return heading+'<section class="panel activity"><h2 tabindex="-1">Kết quả bài làm</h2><p>'+summary+'</p>'+
     '<div class="actions result-actions">'+button('Làm lại','redo','secondary')+
     button('Xem kết quả','details')+button('Trở về','mode:'+mode,'secondary')+'</div>'+syncLabel()+details+'</section>';
-
 }
 
 function localPasswordKey(password, salt) {
@@ -247,9 +291,9 @@ function render() {
       const exams=examsFor(majorIndex,subjectIndex);
       view.innerHTML = button('← '+subject.title,'subject:'+subjectIndex,'link')+intro(format.label,'Chọn đề bạn muốn làm.')+
         '<div class="cards">'+exams.map((topic,index)=>card('Đề '+(index+1),topic.title,
-          Object.hasOwn(results,key(majorIndex,subjectIndex,mode,index))?'Đã nộp':'1 câu hỏi','topic:'+index,format.icon,major.colors)).join('')+'</div>';
+          Object.hasOwn(results,key(majorIndex,subjectIndex,mode,index))?'Đã nộp':questionsFor(topic,mode).length+' câu hỏi','topic:'+index,format.icon,major.colors)).join('')+'</div>';
       if (topicIndex!==null) {
-        view.insertAdjacentHTML('beforeend','<dialog class="panel exam-notice" aria-labelledby="exam-notice-title"><h2 id="exam-notice-title">Đề '+(topicIndex+1)+'</h2><p>'+exams[topicIndex].title+'</p><dl><div><dt>Số lượng câu hỏi</dt><dd>1 câu</dd></div><div><dt>Thời gian</dt><dd>'+durationMinutes+' phút</dd></div></dl><div class="actions">'+button('Quay lại','mode:'+mode,'secondary')+button('Bắt đầu làm bài','start')+'</div></dialog>');
+        view.insertAdjacentHTML('beforeend','<dialog class="panel exam-notice" aria-labelledby="exam-notice-title"><h2 id="exam-notice-title">Đề '+(topicIndex+1)+'</h2><p>'+exams[topicIndex].title+'</p><dl><div><dt>Số lượng câu hỏi</dt><dd>'+questionsFor(exams[topicIndex],mode).length+' câu</dd></div><div><dt>Thời gian</dt><dd>'+durationMinutes+' phút</dd></div></dl><div class="actions">'+button('Quay lại','mode:'+mode,'secondary')+button('Bắt đầu làm bài','start')+'</div></dialog>');
         const dialog=view.querySelector('dialog');
         const trigger=view.querySelector('[data-action="topic:'+topicIndex+'"]');
         trigger.focus();
@@ -262,8 +306,11 @@ function render() {
       const topic=examsFor(majorIndex,subjectIndex)[topicIndex];
       view.innerHTML = (submission===null ? button('← Danh sách đề','mode:'+mode,'link') : '')+
         exam(major,subject,format,topic);
-      const response=view.querySelector('#submitted-answer');
-      if (response) response.textContent=submission ? (mode==='quiz' ? topic.quiz[Number(submission)+1] : submission) : 'Bỏ trống';
+      for (const response of view.querySelectorAll('[data-answer]')) {
+        const index=Number(response.dataset.answer);
+        const answer=submission[index];
+        response.textContent=answer ? (mode==='quiz' ? questionsFor(topic,mode)[index][1][Number(answer)] : answer) : 'Bỏ trống';
+      }
     }
   }
 }
@@ -274,13 +321,15 @@ function warnBeforeUnload(event) {
 }
 
 function completeExam(form) {
-  submission=String(new FormData(form).get('answer') ?? '').trim();
+  const questions=questionsFor(examsFor(majorIndex,subjectIndex)[topicIndex],mode);
+  const data=new FormData(form);
+  submission=questions.map((_,index)=>String(data.get('answer-'+index) ?? '').trim());
   const examKey=key(majorIndex,subjectIndex,mode,topicIndex);
-  const correct=mode==='quiz'?submission==='0':null;
+  const correct=mode==='quiz'?questions.every(([, , answer],index)=>submission[index]===String(answer)):null;
   results[examKey]={correct};
   if (cloud && account?.uid) {
     syncStatus='Chờ đồng bộ';
-    cloud.save(account.uid,{examKey,answer:submission,correct,submittedAt:Date.now()}).catch(()=>{
+    cloud.save(account.uid,{examKey,answer:submission.length===1?submission[0]:submission.join("\n\n"),correct,submittedAt:Date.now()}).catch(()=>{
       updateSyncStatus('Chưa lưu được kết quả lên Firebase.');
     });
   } else {
@@ -372,9 +421,9 @@ view.addEventListener('submit',event=>{
   }
   if (event.target.id!=='exam') return;
   event.preventDefault();
-  const input=new FormData(event.target).get('answer');
-  if (!input?.trim()) {
-    event.target.querySelector('textarea')?.focus();
+  const blank=[...event.target.querySelectorAll('textarea')].find(field=>!field.value.trim());
+  if (blank) {
+    blank.focus();
     return;
   }
   completeExam(event.target);
