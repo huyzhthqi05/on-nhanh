@@ -525,7 +525,9 @@ function render() {
   document.querySelector('.avatar').textContent=account?.name.slice(0,1).toUpperCase() ?? 'B';
   const done = majors.reduce((sum, major, index)=>sum+countFor(major,index),0);
   if (page==='home') {
-    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn ngành học và làm đề theo hình thức bạn muốn ôn.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+contactAnnouncement+stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
+    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn ngành học và làm đề theo hình thức bạn muốn ôn.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+contactAnnouncement+
+      '<section class="panel contact-announcement" aria-labelledby="source-title"><div><h2 id="source-title">Lưu ý!</h2><p>Dữ liệu được tham khảo trên <a href="https://studocu.vn/" target="_blank" rel="noopener noreferrer">studocu.vn</a>.</p></div></section>'+
+      stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
   } else if (page==='account') {
     if (!account) accountView='login';
     renderAccount(done);
