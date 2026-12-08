@@ -73,7 +73,24 @@ const majors = [
         ["Để sao chụp nghiệp vụ thu tiền, kế toán cần sử dụng chứng từ nào theo tài liệu?",["Phiếu thu","Biên lai thu tiền","Hóa đơn thu tiền","Cả A, B và C"],3],
         ["Nguyên tắc nào yêu cầu ghi nhận tài sản, công nợ, chi phí và doanh thu theo thời điểm phát sinh, bất kể thời điểm thực tế thu hoặc chi tiền?",["Cơ sở dồn tích","Doanh thu","Thận trọng","Giá gốc"],0],
         ["Theo tài liệu, kế toán có bao nhiêu đối tượng nghiên cứu?",["2","3","4","5"],2]
-      ], short:['Khi mua hàng hóa nhập kho bằng tiền mặt theo phương pháp kê khai thường xuyên, bỏ qua thuế, ghi Có tài khoản nào?','Ghi Có tài khoản Tiền mặt.'], essay:['Phân tích bút toán khi thanh toán khoản nợ nhà cung cấp bằng chuyển khoản.','Ghi Nợ khoản phải trả người bán và ghi Có tiền gửi ngân hàng cùng số tiền.']}
+      ], short:['Khi mua hàng hóa nhập kho bằng tiền mặt theo phương pháp kê khai thường xuyên, bỏ qua thuế, ghi Có tài khoản nào?','Ghi Có tài khoản Tiền mặt.'], essay:['Phân tích bút toán khi thanh toán khoản nợ nhà cung cấp bằng chuyển khoản.','Ghi Nợ khoản phải trả người bán và ghi Có tiền gửi ngân hàng cùng số tiền.']},
+      {title:'Nguyên tắc và chứng từ kế toán', quizQuestions:[
+        ["Khi ghi nhận một khoản doanh thu, phải ghi nhận khoản chi phí tương ứng đã tạo ra doanh thu đó. Đây là nguyên tắc nào?",["Doanh thu","Nhất quán","Trọng yếu","Phù hợp"],3],
+        ["Những yếu tố cơ bản của một chứng từ kế toán là gì?",["Tên, số hiệu chứng từ và nội dung nghiệp vụ phát sinh","Tên, số hiệu chứng từ, nội dung nghiệp vụ phát sinh và ngày lập chứng từ","Tên, số hiệu chứng từ, nội dung nghiệp vụ phát sinh, ngày lập chứng từ và chỉ tiêu về số lượng, giá trị","Tên, số hiệu chứng từ, nội dung nghiệp vụ phát sinh, ngày lập chứng từ, chỉ tiêu về số lượng, giá trị, chữ ký và con dấu của cá nhân, tổ chức liên quan"],3],
+        ["Kế toán tài chính là phân hệ kế toán có những đặc điểm nào?",["Thông tin về những sự kiện đã xảy ra","Có tính pháp lệnh và phải có độ tin cậy cao","Thông tin gắn liền với phạm vi kế toán doanh nghiệp","Cả A, B và C"],3],
+        ["Theo nguyên tắc cơ sở dồn tích, phát biểu nào sau đây đúng?",["Doanh thu và chi phí được ghi nhận vào lúc thực tế thu hoặc chi tiền","Báo cáo tài chính được lập trên giả định doanh nghiệp sẽ hoạt động liên tục","Việc ghi nhận doanh thu và chi phí phải phù hợp","Tất cả đều sai"],3],
+        ["Để ghi chép số lượng sản phẩm do mỗi công nhân sản xuất ra, kế toán có thể sử dụng chứng từ nào?",["Hợp đồng giao khoán","Bảng chấm công làm thêm giờ","Phiếu xác nhận sản phẩm hoàn thành","Bảng chấm công"],2],
+        ["Ứng trước tiền cho người bán thuộc nhóm nào?",["Tài sản","Nợ phải trả","Vốn chủ sở hữu","Vừa tài sản, vừa vốn chủ sở hữu"],1,"Bài chấm theo phương án tô vàng. Khi trình bày báo cáo tài chính, khoản trả trước cho người bán thường được phân loại là tài sản."],
+        ["Theo tài liệu, chứng từ kế toán ở một doanh nghiệp bao gồm những nhóm nào?",["Chứng từ tiền lương, tiền và hàng tồn kho","Chứng từ tiền lương, tiền, hàng tồn kho và tài sản cố định","Chứng từ tiền lương, tiền, hàng tồn kho, tài sản cố định và bán hàng","Phiếu thu, phiếu chi và hóa đơn GTGT"],2],
+        ["Nguyên tắc kế toán nào đề cập đến những sai sót nhỏ không ảnh hưởng đến bản chất của báo cáo tài chính?",["Phù hợp","Doanh thu","Thận trọng","Trọng yếu"],3],
+        ["Theo tài liệu, có bao nhiêu phương pháp tính giá hàng xuất kho?",["2","3","4","5"],1],
+        ["Theo tài liệu, kế toán có bao nhiêu đối tượng nghiên cứu?",["2","3","4","5"],2],
+        ["Quy định nào sau đây đúng về việc lập chứng từ kế toán?",["Chỉ được phép lập một lần cho mỗi nghiệp vụ phát sinh","Có thể lập lại nếu bị mất hoặc thất lạc","Lập khi có yêu cầu của các bên liên quan trong nghiệp vụ","Lập khi cần thiết"],0],
+        ["Khi kiểm tra nội dung chứng từ, cần kiểm tra những gì?",["Việc tính toán số liệu trên chứng từ","Tính hợp pháp của nghiệp vụ kinh tế phản ánh trên chứng từ","Quy mô nghiệp vụ có đúng mức phê chuẩn hay không","Cả A, B và C"],3],
+        ["Đơn vị bán mặt hàng chịu thuế GTGT và tính thuế theo phương pháp khấu trừ sẽ lập chứng từ nào khi bán hàng?",["Hóa đơn GTGT","Hóa đơn bán hàng thông thường","Hóa đơn bán lẻ","Cả A, B và C"],0],
+        ["Nguyên tắc nào yêu cầu căn cứ vào giá thực tế tại thời điểm phát sinh khi tính toán tài sản, công nợ, chi phí và doanh thu, bất kể giá thị trường?",["Cơ sở dồn tích","Doanh thu","Thận trọng","Giá gốc"],3],
+        ["Để sao chụp nghiệp vụ giao nhận tài sản cố định, kế toán sử dụng chứng từ nào theo tài liệu?",["Biên bản bàn giao tài sản cố định","Biên bản giao nhận tài sản cố định","Thẻ tài sản cố định","Cả A, B và C"],3]
+      ]}
     ]},
     {id:'kinh-te-vi-mo', title:'Căn Bản Kinh Tế Vĩ Mô', exams:[
       {title:'Tổng sản phẩm trong nước', quiz:['Theo phương pháp chi tiêu, thành phần nào của GDP phản ánh xuất khẩu trừ nhập khẩu?','Xuất khẩu ròng','Đầu tư','Tiêu dùng hộ gia đình'], short:['Tiêu dùng là 500, đầu tư là 100, chi tiêu chính phủ là 120 và xuất khẩu ròng là −20. GDP là bao nhiêu?','700, tính bằng 500 + 100 + 120 − 20.'], essay:['Giải thích vì sao GDP danh nghĩa có thể tăng dù sản lượng không đổi.','GDP danh nghĩa được tính theo giá hiện hành. Mức giá tăng có thể làm GDP danh nghĩa tăng dù sản lượng giữ nguyên.']},
@@ -119,13 +136,15 @@ let topicIndex = null;
 let submission = null;
 let showDetails = false;
 const examsFor = (major, subject) => majors[major].topics[subject].exams;
-const totalFor = major => major.topics.reduce((sum, subject) => sum + subject.exams.length * modes.length, 0);
+const hasFormat = (exam, format) => Boolean(exam[format] || exam[format+'Questions']);
+const subjectTotal = subject => subject.exams.reduce((sum,exam)=>sum+modes.filter(format=>hasFormat(exam,format.id)).length,0);
+const totalFor = major => major.topics.reduce((sum, subject) => sum + subjectTotal(subject), 0);
 const total = majors.reduce((sum, major) => sum + totalFor(major), 0);
 const key = (major, subject, format, examIndex) =>
   [majors[major].topics[subject].id, format, examIndex].join(':');
 const countFor = (major, index) => major.topics.reduce((sum, _, subject) =>
-  sum + modes.reduce((count, format) => count + examsFor(index, subject).filter((_, examIndex) =>
-    Object.hasOwn(results, key(index, subject, format.id, examIndex))).length, 0), 0);
+  sum + modes.reduce((count, format) => count + examsFor(index, subject).filter((exam, examIndex) =>
+    hasFormat(exam,format.id) && Object.hasOwn(results, key(index, subject, format.id, examIndex))).length, 0), 0);
 const button = (label, action, style='primary') => '<button type="button" class="'+style+'" data-action="'+action+'">'+label+'</button>';
 const tile = (symbol, colors=['#efe7ff','#7444dc']) => '<span class="tile-icon" style="--bg:'+colors[0]+';--fg:'+colors[1]+'">'+icon(symbol)+'</span>';
 const intro = (title, detail) => '<div class="intro"><h1 tabindex="-1">'+title+'</h1><p>'+detail+'</p></div>';
@@ -297,18 +316,18 @@ function render() {
     const format=modes.find(item=>item.id===mode);
     if (!subject) {
       view.innerHTML = button('← Ngành học','majors','link')+intro(major.name,'Chọn môn học bạn muốn ôn tập.')+
-        '<div class="cards">'+major.topics.map((item,index)=>card(item.title,'',examsFor(majorIndex,index).length*modes.length+' đề',
+        '<div class="cards">'+major.topics.map((item,index)=>card(item.title,'',subjectTotal(item)+' đề',
           'subject:'+index,'book',major.colors)).join('')+'</div>';
     } else if (!format) {
       view.innerHTML = button('← '+major.name,'major:'+majorIndex,'link')+intro(subject.title,'Chọn hình thức làm bài.')+
         '<div class="cards">'+modes.map(item=>card(item.label,{
           quiz:'Chọn đáp án đúng',short:'Viết câu trả lời ngắn',essay:'Trình bày và giải thích câu trả lời'
-        }[item.id],examsFor(majorIndex,subjectIndex).length+' đề','mode:'+item.id,item.icon,major.colors)).join('')+'</div>';
+        }[item.id],subject.exams.filter(exam=>hasFormat(exam,item.id)).length+' đề','mode:'+item.id,item.icon,major.colors)).join('')+'</div>';
     } else if (!started) {
       const exams=examsFor(majorIndex,subjectIndex);
       view.innerHTML = button('← '+subject.title,'subject:'+subjectIndex,'link')+intro(format.label,'Chọn đề bạn muốn làm.')+
-        '<div class="cards">'+exams.map((topic,index)=>card('Đề '+(index+1),topic.title,
-          Object.hasOwn(results,key(majorIndex,subjectIndex,mode,index))?'Đã nộp':questionsFor(topic,mode).length+' câu hỏi','topic:'+index,format.icon,major.colors)).join('')+'</div>';
+        '<div class="cards">'+exams.map((topic,index)=>hasFormat(topic,mode)?card('Đề '+(index+1),topic.title,
+          Object.hasOwn(results,key(majorIndex,subjectIndex,mode,index))?'Đã nộp':questionsFor(topic,mode).length+' câu hỏi','topic:'+index,format.icon,major.colors):'').join('')+'</div>';
       if (topicIndex!==null) {
         view.insertAdjacentHTML('beforeend','<dialog class="panel exam-notice" aria-labelledby="exam-notice-title"><h2 id="exam-notice-title">Đề '+(topicIndex+1)+'</h2><p>'+exams[topicIndex].title+'</p><dl><div><dt>Số lượng câu hỏi</dt><dd>'+questionsFor(exams[topicIndex],mode).length+' câu</dd></div><div><dt>Thời gian</dt><dd>'+durationMinutes+' phút</dd></div></dl><div class="actions">'+button('Quay lại','mode:'+mode,'secondary')+button('Bắt đầu làm bài','start')+'</div></dialog>');
         const dialog=view.querySelector('dialog');
