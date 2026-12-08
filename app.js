@@ -363,6 +363,9 @@ const countFor = (major,index) => major.topics.reduce((sum,subject,subjectIndex)
 const button = (label, action, style='primary') => '<button type="button" class="'+style+'" data-action="'+action+'">'+label+'</button>';
 const tile = (symbol, colors=['#efe7ff','#7444dc']) => '<span class="tile-icon" style="--bg:'+colors[0]+';--fg:'+colors[1]+'">'+icon(symbol)+'</span>';
 const intro = (title, detail) => '<div class="intro"><h1 tabindex="-1">'+title+'</h1><p>'+detail+'</p></div>';
+const accountingPerspective = subject => subject.id==='nguyen-ly-ke-toan-1'
+  ? '<p class="auth-notice">Khi làm bài, hãy đứng trên góc độ của doanh nghiệp được nêu trong đề và ghi nhận nghiệp vụ trên sổ kế toán của doanh nghiệp đó.</p>'
+  : '';
 const card = (title, description, footer, action, symbol, colors) =>
   '<button type="button" class="card" data-action="'+action+'">'+tile(symbol,colors)+'<h3>'+title+'</h3><p>'+description+'</p><footer><span>'+footer+'</span>'+icon('arrow')+'</footer></button>';
 const majorCards = () => '<div class="cards">'+majors.map((major,index) =>
@@ -395,7 +398,7 @@ function optionLabel(topic, answers, index) {
 
 function renderStudyTopic(major, subject, format, topic) {
   const questions=questionsFor(topic,format.id);
-  return intro('Đề '+(topicIndex+1)+' · '+topic.title,major.name+' · '+subject.title+' · '+format.label)+
+  return intro('Đề '+(topicIndex+1)+' · '+topic.title,major.name+' · '+subject.title+' · '+format.label)+accountingPerspective(subject)+
     '<section class="panel activity" aria-labelledby="study-questions"><h2 id="study-questions">'+questions.length+' câu hỏi</h2>'+
     questions.map(([prompt,answers,answer,note],index)=>{
       const number=index+1;
@@ -409,7 +412,7 @@ function renderStudyTopic(major, subject, format, topic) {
 
 function exam(major, subject, format, topic) {
   const questions=questionsFor(topic,'quiz');
-  const heading=intro('Đề '+(topicIndex+1)+' · '+topic.title,major.name+' · '+subject.title+' · '+format.label);
+  const heading=intro('Đề '+(topicIndex+1)+' · '+topic.title,major.name+' · '+subject.title+' · '+format.label)+accountingPerspective(subject);
   if (submission===null) {
     const fields=questions.map(([prompt,answers],q)=>{
       const name='answer-'+q;
@@ -578,7 +581,7 @@ function render() {
         '<div class="cards">'+major.topics.map((item,index)=>card(item.title,'',subjectTotal(item)+' đề',
           'subject:'+index,'book',major.colors)).join('')+'</div>';
     } else if (!format) {
-      view.innerHTML = button('← '+major.name,'major:'+majorIndex,'link')+intro(subject.title,'Chọn hình thức ôn tập.')+
+      view.innerHTML = button('← '+major.name,'major:'+majorIndex,'link')+intro(subject.title,'Chọn hình thức ôn tập.')+accountingPerspective(subject)+
         '<div class="cards">'+modes.map(item=>card(item.label,{
           quiz:'Làm bài và xem điểm',short:'Xem câu hỏi và đáp án mẫu',essay:'Xem câu hỏi và hướng dẫn giải'
         }[item.id],subject.exams.filter(exam=>hasFormat(exam,item.id)).length+' đề','mode:'+item.id,item.icon,major.colors)).join('')+'</div>';
