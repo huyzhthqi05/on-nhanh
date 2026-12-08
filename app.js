@@ -42,10 +42,10 @@ const accountingExam = {
     ['Tạm ứng cho giám đốc đi công tác Hà Nội bằng tiền mặt 10 triệu đồng. Nghiệp vụ này sẽ làm cho:', ['Tổng tài sản không thay đổi','Tài sản giảm 10 triệu đồng, nợ phải trả giảm 10 triệu đồng','Tài sản tăng 10 triệu đồng, nguồn vốn chủ sở hữu tăng 10 triệu đồng','Tài sản giảm 10 triệu đồng, nguồn vốn chủ sở hữu giảm 10 triệu đồng'],0,"Tạm ứng làm tăng khoản phải thu tạm ứng và giảm tiền mặt cùng 10 triệu đồng. Tổng tài sản giữ nguyên."]
   ],
   shortQuestions:[
-    ['Bổ sung vốn đầu tư của chủ sở hữu từ nguồn vốn đầu tư xây dựng cơ bản 160.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 441: 160.000.000 đồng. Có TK 411: 160.000.000 đồng.'],
-    ['Chi tiền mặt trả lương cho cán bộ công nhân viên 100.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 334: 100.000.000 đồng. Có TK 111: 100.000.000 đồng.'],
-    ['Mua nguyên vật liệu nhập kho, giá gồm thuế GTGT 10% là 38.500.000 đồng, thanh toán bằng chuyển khoản. Doanh nghiệp tính thuế GTGT theo phương pháp trực tiếp. Định khoản nghiệp vụ.', 'Nợ TK 152: 38.500.000 đồng. Có TK 112: 38.500.000 đồng.'],
-    ['Chuyển tiền gửi ngân hàng trả nợ vay ngắn hạn 150.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 341: 150.000.000 đồng. Có TK 112: 150.000.000 đồng.']
+    ['Bổ sung vốn đầu tư của chủ sở hữu từ nguồn vốn đầu tư xây dựng cơ bản 160.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 441: 160.000.000 đồng. Có TK 411: 160.000.000 đồng.',"Theo hệ thống tài khoản trong đề, TK 441 giảm và vốn đầu tư của chủ sở hữu ở TK 411 tăng."],
+    ['Chi tiền mặt trả lương cho cán bộ công nhân viên 100.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 334: 100.000.000 đồng. Có TK 111: 100.000.000 đồng.',"Thanh toán lương đã ghi nhận làm giảm khoản phải trả người lao động và giảm tiền mặt."],
+    ['Mua nguyên vật liệu nhập kho, giá gồm thuế GTGT 10% là 38.500.000 đồng, thanh toán bằng chuyển khoản. Doanh nghiệp tính thuế GTGT theo phương pháp trực tiếp. Định khoản nghiệp vụ.', 'Nợ TK 152: 38.500.000 đồng. Có TK 112: 38.500.000 đồng.',"Giá gồm thuế GTGT theo đề được tính vào giá nhập kho; chuyển khoản làm giảm tiền gửi ngân hàng."],
+    ['Chuyển tiền gửi ngân hàng trả nợ vay ngắn hạn 150.000.000 đồng. Định khoản nghiệp vụ.', 'Nợ TK 341: 150.000.000 đồng. Có TK 112: 150.000.000 đồng.',"Khoản vay giảm bên Nợ TK 341. Tiền gửi giảm bên Có TK 112."]
   ]
 };
 
@@ -80,7 +80,7 @@ const majors = [
         ["Mục tiêu trực tiếp của dự báo nhu cầu vận chuyển là gì?", ["Giảm chi phí tức thì", "Ước lượng nhu cầu vận tải trong tương lai", "Tăng ngay khả năng cung cấp vận tải", "Tối ưu ngay nguồn lực"], 1, "Dự báo cung cấp ước lượng tương lai để lập kế hoạch phương tiện, năng lực và nguồn lực."],
         ["Nếu đo mức bất bình hành bằng nhu cầu cao điểm so với bình quân, công thức là gì?", ["Qmax ÷ Qtb ≥ 1", "Qmin ÷ Qtb ≤ 1", "Qtb ÷ Qmax ≤ 1", "Qtb ÷ Qmin ≥ 1"], 0, "Nhu cầu lớn nhất không thấp hơn mức bình quân. Tỷ số Qmax ÷ Qtb đo độ cao của đỉnh nhu cầu."],
         ["Ô tô chở khách thường được phân loại theo tiêu chí nào trong tài liệu?", ["Tải trọng hàng", "Số lượng động cơ", "Sức chứa, chẳng hạn số chỗ", "Tốc độ di chuyển"], 2, "Số chỗ phản ánh năng lực chuyên chở hành khách và thường được dùng để phân nhóm xe."]
-      ], short:['Chi phí chuyến là 2 triệu đồng và tải thực tế là 5 tấn. Chi phí trên mỗi tấn là bao nhiêu?','400.000 đồng/tấn.'], essay:['Phân tích ảnh hưởng của chiều về xe rỗng đến chi phí vận tải.','Xe vẫn phát sinh chi phí ở chiều về. Phân tích chi phí cả vòng xe và khả năng tìm hàng chiều về.']},
+      ], short:['Chi phí chuyến là 2 triệu đồng và tải thực tế là 5 tấn. Chi phí trên mỗi tấn là bao nhiêu?','400.000 đồng/tấn.',"Lấy tổng chi phí chuyến chia cho tải thực tế: 2.000.000 ÷ 5 = 400.000 đồng/tấn."], essay:['Phân tích ảnh hưởng của chiều về xe rỗng đến chi phí vận tải.','Xe vẫn phát sinh chi phí ở chiều về. Phân tích chi phí cả vòng xe và khả năng tìm hàng chiều về.',"Tính nhiên liệu, nhân công và hao mòn cho cả hai chiều. Xe về rỗng vẫn tốn chi phí nhưng không tạo doanh thu vận chuyển ở chiều đó."]},
       {title:"Phương tiện và năng suất khai thác", quizQuestions:[
         ["Theo cách phân loại trong tài liệu, xe tải trọng rất nhỏ chở hàng có tải trọng bao nhiêu?", ["Dưới 0,75 tấn", "Từ 0,75 đến 2 tấn", "Từ 2 đến 5 tấn", "Trên 10 tấn"], 0, "Mốc dưới 0,75 tấn là quy ước của bộ tài liệu này; cách phân loại có thể khác ở hệ thống khác."],
         ["Thành phần nào không thuộc cấu trúc cơ bản của đoàn tàu hỏa thông thường?", ["Đầu máy", "Toa xe", "Hệ thống xếp dỡ tự động", "Bánh xe chạy trên ray"], 2, "Hệ thống xếp dỡ có thể là thiết bị tại ga hoặc bãi hàng, không phải thành phần cơ bản của đoàn tàu."],
@@ -108,7 +108,7 @@ const majors = [
         ["Sản lượng khai thác phương tiện trong năm có thể phụ thuộc vào yếu tố nào?", ["Mức lợi dụng trọng tải", "Mức lợi dụng quãng đường", "Mức thay hàng trên các chặng", "Cả A, B và C"], 3, "Tải thực chở, chiều chạy có hàng và việc xếp dỡ thay lô đều ảnh hưởng sản lượng đạt được."],
         ["Trong bài toán vận tải hàng hóa này, sản lượng vận chuyển Q thường được đo bằng đơn vị nào?", ["Tấn", "Kilômét", "Tấn·km", "Hành khách"], 0, "Q đo lượng hàng đã chở. Tấn·km đo luân chuyển, tức lượng hàng nhân cự ly."],
         ["Năng suất khai thác phương tiện phản ánh điều gì?", ["Kết quả vận tải tạo ra trên một đơn vị nguồn lực hoặc thời gian", "Chỉ số chuyến đi trong năm", "Chỉ tỷ lệ thời gian chạy và đỗ", "Chỉ tổng khối lượng hàng vận chuyển"], 0, "Năng suất đặt sản lượng trong quan hệ với nguồn lực sử dụng, chẳng hạn tấn·km trên một xe-ngày."]
-      ], short:['Xe chở 8 tấn đi 150 km. Khối lượng luân chuyển là bao nhiêu?','1.200 tấn-km.'], essay:['So sánh phương án đi một chuyến đầy tải với hai chuyến ít tải hơn.','So sánh chi phí, thời hạn giao hàng và mức sử dụng tải trọng.']},
+      ], short:['Xe chở 8 tấn đi 150 km. Khối lượng luân chuyển là bao nhiêu?','1.200 tấn-km.',"Khối lượng luân chuyển bằng khối lượng nhân cự ly: 8 × 150 = 1.200 tấn·km."], essay:['So sánh phương án đi một chuyến đầy tải với hai chuyến ít tải hơn.','So sánh chi phí, thời hạn giao hàng và mức sử dụng tải trọng.',"Một chuyến đầy tải thường giảm số lượt chạy. Hai chuyến có thể phù hợp nếu cần giao theo hai mốc thời gian. So sánh chi phí mỗi tấn cùng khả năng giao đúng hạn."]},
       {title:"Chi phí, giá cước và lợi nhuận", quizQuestions:[
         ["Giá thành vận chuyển đơn vị là gì?", ["Chỉ chi phí trực tiếp chở hàng", "Tổng chi phí vận chuyển tính cho một đơn vị sản lượng tương ứng", "Chỉ chi phí nhiên liệu", "Chỉ chi phí quản lý"], 1, "Phân bổ các khoản chi phí liên quan lên một đơn vị như tấn, hành khách hoặc tấn·km tùy chỉ tiêu."],
         ["Nội dung nào không phải là công dụng trực tiếp của chỉ tiêu giá thành vận chuyển?", ["Tham khảo khi xác định giá cước", "Đánh giá hiệu quả kinh doanh", "Làm căn cứ pháp lý trực tiếp để tính thuế cho doanh nghiệp", "Hỗ trợ so sánh các phương án điều động"], 2, "Giá thành hỗ trợ phân tích chi phí. Căn cứ tính thuế được xác định theo quy định của từng sắc thuế."],
@@ -139,7 +139,7 @@ const majors = [
       ]}
     ]},
     {id:'nguyen-ly-ke-toan-1', title:'Nguyên Lý Kế Toán 1', exams:[
-      {...accountingExam, essay:['Giải thích thay đổi của phương trình kế toán khi doanh nghiệp vay tiền và nhận tiền vào tài khoản ngân hàng.','Tiền gửi ngân hàng và nợ phải trả tăng cùng số tiền. Vốn chủ sở hữu giữ nguyên.']},
+      {...accountingExam, essay:['Giải thích thay đổi của phương trình kế toán khi doanh nghiệp vay tiền và nhận tiền vào tài khoản ngân hàng.','Tiền gửi ngân hàng và nợ phải trả tăng cùng số tiền. Vốn chủ sở hữu giữ nguyên.',"Ví dụ vay 100 triệu đồng và nhận qua ngân hàng, ghi Nợ TK 112 và Có TK 341 cùng 100 triệu đồng. Hai vế phương trình kế toán tăng bằng nhau."]},
       {title:'Ghi sổ kép', quizQuestions:[
         ["“Doanh thu và thu nhập chỉ được ghi nhận khi có bằng chứng chắc chắn về khả năng thu được lợi ích kinh tế” thuộc nguyên tắc nào?", ["Nguyên tắc doanh thu", "Nguyên tắc nhất quán", "Nguyên tắc thận trọng", "Nguyên tắc phù hợp"], 2, "Nguyên tắc thận trọng đòi hỏi căn cứ đủ chắc chắn khi ghi nhận doanh thu và thu nhập để tránh ghi nhận lợi ích kinh tế quá sớm."],
         ["Nội dung của nguyên tắc thận trọng là gì?", ["Lập dự phòng nhưng không lập quá lớn", "Không đánh giá cao hơn giá trị của tài sản và các khoản thu nhập", "Không đánh giá thấp hơn giá trị của nợ phải trả và chi phí", "Cả A, B và C"], 3, "Thận trọng yêu cầu dự phòng ở mức hợp lý, tránh ghi cao tài sản và thu nhập, đồng thời tránh ghi thấp nợ phải trả và chi phí."],
@@ -156,7 +156,7 @@ const majors = [
         ["Để sao chụp nghiệp vụ thu tiền, kế toán cần sử dụng chứng từ nào theo tài liệu?", ["Phiếu thu", "Biên lai thu tiền", "Hóa đơn thu tiền", "Cả A, B và C"], 3, "Tài liệu chọn cả ba chứng từ. Trong thực tế, chọn chứng từ phù hợp với nghiệp vụ; chẳng hạn thu tiền mặt tại quỹ thường dùng phiếu thu."],
         ["Nguyên tắc nào yêu cầu ghi nhận tài sản, công nợ, chi phí và doanh thu theo thời điểm phát sinh, bất kể thời điểm thực tế thu hoặc chi tiền?", ["Cơ sở dồn tích", "Doanh thu", "Thận trọng", "Giá gốc"], 0, "Cơ sở dồn tích ghi nhận khi nghiệp vụ phát sinh và đáp ứng điều kiện ghi nhận, dù tiền được thu hoặc chi ở thời điểm khác."],
         ["Theo tài liệu, kế toán có bao nhiêu đối tượng nghiên cứu?", ["2", "3", "4", "5"], 2, "Đề dùng cách phân nhóm của tài liệu và chọn 4. Cần đối chiếu danh mục phân nhóm trong giáo trình vì câu hỏi không nêu tiêu chí phân loại."]
-      ], short:['Khi mua hàng hóa nhập kho bằng tiền mặt theo phương pháp kê khai thường xuyên, bỏ qua thuế, ghi Có tài khoản nào?','Ghi Có tài khoản Tiền mặt.'], essay:['Phân tích bút toán khi thanh toán khoản nợ nhà cung cấp bằng chuyển khoản.','Ghi Nợ khoản phải trả người bán và ghi Có tiền gửi ngân hàng cùng số tiền.']},
+      ], short:['Khi mua hàng hóa nhập kho bằng tiền mặt theo phương pháp kê khai thường xuyên, bỏ qua thuế, ghi Có tài khoản nào?','Ghi Có tài khoản Tiền mặt.',"Thanh toán làm tiền mặt giảm nên ghi Có TK 111. Hàng hóa nhập kho tăng nên ghi Nợ TK 156."], essay:['Phân tích bút toán khi thanh toán khoản nợ nhà cung cấp bằng chuyển khoản.','Ghi Nợ khoản phải trả người bán và ghi Có tiền gửi ngân hàng cùng số tiền.',"Nợ TK 331 để giảm nghĩa vụ với người bán. Có TK 112 để giảm tiền gửi ngân hàng."]},
       {title:'Nguyên tắc và chứng từ kế toán', quizQuestions:[
         ["Khi ghi nhận một khoản doanh thu, phải ghi nhận khoản chi phí tương ứng đã tạo ra doanh thu đó. Đây là nguyên tắc nào?", ["Doanh thu", "Nhất quán", "Trọng yếu", "Phù hợp"], 3, "Nguyên tắc phù hợp yêu cầu ghi nhận chi phí liên quan đến doanh thu trong cùng kỳ để xác định kết quả kinh doanh."],
         ["Những yếu tố cơ bản của một chứng từ kế toán là gì?", ["Tên, số hiệu chứng từ và nội dung nghiệp vụ phát sinh", "Tên, số hiệu chứng từ, nội dung nghiệp vụ phát sinh và ngày lập chứng từ", "Tên, số hiệu chứng từ, nội dung nghiệp vụ phát sinh, ngày lập chứng từ và chỉ tiêu về số lượng, giá trị", "Tên, số hiệu chứng từ, nội dung nghiệp vụ phát sinh, ngày lập chứng từ, chỉ tiêu về số lượng, giá trị, chữ ký và con dấu của cá nhân, tổ chức liên quan"], 3, "D liệt kê nhiều thành phần nhất trong các lựa chọn. Yêu cầu về con dấu phụ thuộc loại chứng từ và quy định áp dụng."],
@@ -286,12 +286,12 @@ const majors = [
       ]}
     ]},
     {id:'kinh-te-vi-mo', title:'Căn Bản Kinh Tế Vĩ Mô', exams:[
-      {title:'Tổng sản phẩm trong nước', quizExplanation:"GDP theo chi tiêu gồm tiêu dùng, đầu tư, chi tiêu chính phủ và xuất khẩu ròng. Xuất khẩu ròng bằng xuất khẩu trừ nhập khẩu.", quiz:['Theo phương pháp chi tiêu, thành phần nào của GDP phản ánh xuất khẩu trừ nhập khẩu?','Xuất khẩu ròng','Đầu tư','Tiêu dùng hộ gia đình'], short:['Tiêu dùng là 500, đầu tư là 100, chi tiêu chính phủ là 120 và xuất khẩu ròng là −20. GDP là bao nhiêu?','700, tính bằng 500 + 100 + 120 − 20.'], essay:['Giải thích vì sao GDP danh nghĩa có thể tăng dù sản lượng không đổi.','GDP danh nghĩa được tính theo giá hiện hành. Mức giá tăng có thể làm GDP danh nghĩa tăng dù sản lượng giữ nguyên.']},
-      {title:'Lạm phát', quizExplanation:"Lạm phát là sự tăng của mức giá chung theo thời gian. Giá tăng ở một mặt hàng riêng lẻ chưa đủ để kết luận có lạm phát.", quiz:['Lạm phát mô tả hiện tượng nào?','Mức giá chung tăng theo thời gian','Giá của một mặt hàng tăng một lần','Sản lượng tăng liên tục'], short:['Chỉ số giá tiêu dùng tăng từ 100 lên 105. Tỷ lệ lạm phát là bao nhiêu?','5%, tính bằng (105 − 100) ÷ 100 × 100%.'], essay:['Phân biệt lạm phát do cầu kéo và do chi phí đẩy, mỗi loại cho một ví dụ.','Cầu kéo xuất hiện khi tổng cầu tăng mạnh. Chi phí đẩy xuất hiện khi chi phí đầu vào tăng, chẳng hạn giá nhiên liệu tăng.']}
+      {title:'Tổng sản phẩm trong nước', quizExplanation:"GDP theo chi tiêu gồm tiêu dùng, đầu tư, chi tiêu chính phủ và xuất khẩu ròng. Xuất khẩu ròng bằng xuất khẩu trừ nhập khẩu.", quiz:['Theo phương pháp chi tiêu, thành phần nào của GDP phản ánh xuất khẩu trừ nhập khẩu?','Xuất khẩu ròng','Đầu tư','Tiêu dùng hộ gia đình'], short:['Tiêu dùng là 500, đầu tư là 100, chi tiêu chính phủ là 120 và xuất khẩu ròng là −20. GDP là bao nhiêu?','700, tính bằng 500 + 100 + 120 − 20.',"Theo phương pháp chi tiêu, GDP = C + I + G + NX. Xuất khẩu ròng âm 20 nên được trừ."], essay:['Giải thích vì sao GDP danh nghĩa có thể tăng dù sản lượng không đổi.','GDP danh nghĩa được tính theo giá hiện hành. Mức giá tăng có thể làm GDP danh nghĩa tăng dù sản lượng giữ nguyên.',"Cùng sản xuất 100 đơn vị, nếu giá tăng từ 10 lên 12 thì GDP danh nghĩa tăng từ 1.000 lên 1.200. Tính theo cùng giá gốc, sản lượng thực giữ nguyên."]},
+      {title:'Lạm phát', quizExplanation:"Lạm phát là sự tăng của mức giá chung theo thời gian. Giá tăng ở một mặt hàng riêng lẻ chưa đủ để kết luận có lạm phát.", quiz:['Lạm phát mô tả hiện tượng nào?','Mức giá chung tăng theo thời gian','Giá của một mặt hàng tăng một lần','Sản lượng tăng liên tục'], short:['Chỉ số giá tiêu dùng tăng từ 100 lên 105. Tỷ lệ lạm phát là bao nhiêu?','5%, tính bằng (105 − 100) ÷ 100 × 100%.',"Chia mức tăng 5 điểm chỉ số cho CPI kỳ gốc là 100."], essay:['Phân biệt lạm phát do cầu kéo và do chi phí đẩy, mỗi loại cho một ví dụ.','Cầu kéo xuất hiện khi tổng cầu tăng mạnh. Chi phí đẩy xuất hiện khi chi phí đầu vào tăng, chẳng hạn giá nhiên liệu tăng.',"Cầu kéo xảy ra khi chi tiêu tăng nhanh hơn năng lực sản xuất. Chi phí đẩy xảy ra khi chi phí đầu vào tăng khiến doanh nghiệp phải điều chỉnh giá bán."]}
     ]},
     {id:'gioi-thieu-logistics', title:'Giới Thiệu Logistics & Quản lý Chuỗi cung Ứng', exams:[
-      {title:'Dòng hàng trong chuỗi cung ứng', quizExplanation:"Logistics đầu ra đưa thành phẩm đến người mua, bao gồm lưu kho, xử lý đơn và vận chuyển. Mua nguyên liệu thuộc đầu vào.", quiz:['Hoạt động nào thuộc logistics đầu ra?','Giao thành phẩm cho khách hàng','Mua nguyên liệu để sản xuất','Tuyển dụng nhân viên'], short:['Nêu ba dòng chính trong chuỗi cung ứng.','Dòng hàng hóa, dòng thông tin và dòng tài chính.'], essay:['Mô tả hành trình của một đơn hàng từ lúc đặt đến khi giao.','Trình bày các bước tiếp nhận đơn, kiểm tra tồn kho, lấy hàng, đóng gói, vận chuyển và xác nhận giao hàng.']},
-      {title:'Mức độ phục vụ khách hàng', quizExplanation:"OTIF là On Time In Full. Một đơn chỉ được tính đạt khi vừa giao đúng hạn vừa giao đủ lượng.", quiz:['OTIF cho biết điều gì?','Tỷ lệ đơn giao đúng hạn và đủ số lượng','Tỷ lệ hàng tồn hư hỏng','Mức chi phí lưu kho'], short:['Trong 100 đơn, 94 đơn giao đúng hạn và đủ số lượng. OTIF là bao nhiêu?','94%.'], essay:['Đề xuất cách cải thiện tỷ lệ giao đúng hạn và đủ số lượng.','Kiểm tra nguyên nhân thiếu hàng và giao trễ, cải thiện dự báo, cập nhật tồn kho và theo dõi năng lực vận tải.']}
+      {title:'Dòng hàng trong chuỗi cung ứng', quizExplanation:"Logistics đầu ra đưa thành phẩm đến người mua, bao gồm lưu kho, xử lý đơn và vận chuyển. Mua nguyên liệu thuộc đầu vào.", quiz:['Hoạt động nào thuộc logistics đầu ra?','Giao thành phẩm cho khách hàng','Mua nguyên liệu để sản xuất','Tuyển dụng nhân viên'], short:['Nêu ba dòng chính trong chuỗi cung ứng.','Dòng hàng hóa, dòng thông tin và dòng tài chính.',"Hàng hóa là luồng vật chất; đơn hàng và dự báo thuộc luồng thông tin; thanh toán và công nợ thuộc luồng tài chính."], essay:['Mô tả hành trình của một đơn hàng từ lúc đặt đến khi giao.','Trình bày các bước tiếp nhận đơn, kiểm tra tồn kho, lấy hàng, đóng gói, vận chuyển và xác nhận giao hàng.',"Kiểm tra tồn kho giúp xác nhận khả năng giao. Đóng gói và kiểm đếm trước khi bàn giao giúp tránh thiếu hàng. Xác nhận giao hàng dùng để cập nhật đơn và xử lý chênh lệch."]},
+      {title:'Mức độ phục vụ khách hàng', quizExplanation:"OTIF là On Time In Full. Một đơn chỉ được tính đạt khi vừa giao đúng hạn vừa giao đủ lượng.", quiz:['OTIF cho biết điều gì?','Tỷ lệ đơn giao đúng hạn và đủ số lượng','Tỷ lệ hàng tồn hư hỏng','Mức chi phí lưu kho'], short:['Trong 100 đơn, 94 đơn giao đúng hạn và đủ số lượng. OTIF là bao nhiêu?','94%.',"OTIF = số đơn vừa đúng hạn vừa đủ hàng ÷ tổng số đơn × 100%, tức 94 ÷ 100 × 100%."], essay:['Đề xuất cách cải thiện tỷ lệ giao đúng hạn và đủ số lượng.','Kiểm tra nguyên nhân thiếu hàng và giao trễ, cải thiện dự báo, cập nhật tồn kho và theo dõi năng lực vận tải.',"Tách nguyên nhân thiếu hàng khỏi nguyên nhân giao trễ. Kiểm tra dự báo và tồn kho để giảm thiếu hàng, theo dõi lịch xuất kho và năng lực giao để giảm giao trễ."]}
     ]}
   ]}
 ];
@@ -335,9 +335,12 @@ const totalFor = major => major.topics.reduce((sum, subject) => sum + subjectTot
 const total = majors.reduce((sum, major) => sum + totalFor(major), 0);
 const key = (major, subject, format, examIndex) =>
   [majors[major].topics[subject].id, format, examIndex].join(':');
-const countFor = (major, index) => major.topics.reduce((sum, _, subject) =>
-  sum + modes.reduce((count, format) => count + examsFor(index, subject).filter((exam, examIndex) =>
-    hasFormat(exam,format.id) && Object.hasOwn(results, key(index, subject, format.id, examIndex))).length, 0), 0);
+const quizTotalFor = major => major.topics.reduce((sum,subject)=>
+  sum+subject.exams.filter(exam=>hasFormat(exam,'quiz')).length,0);
+const quizTotal = majors.reduce((sum,major)=>sum+quizTotalFor(major),0);
+const countFor = (major,index) => major.topics.reduce((sum,subject,subjectIndex)=>
+  sum+subject.exams.filter((exam,examIndex)=>hasFormat(exam,'quiz') &&
+    Object.hasOwn(results,key(index,subjectIndex,'quiz',examIndex))).length,0);
 const button = (label, action, style='primary') => '<button type="button" class="'+style+'" data-action="'+action+'">'+label+'</button>';
 const tile = (symbol, colors=['#efe7ff','#7444dc']) => '<span class="tile-icon" style="--bg:'+colors[0]+';--fg:'+colors[1]+'">'+icon(symbol)+'</span>';
 const intro = (title, detail) => '<div class="intro"><h1 tabindex="-1">'+title+'</h1><p>'+detail+'</p></div>';
@@ -348,14 +351,18 @@ const majorCards = () => '<div class="cards">'+majors.map((major,index) =>
 const stats = done => '<div class="stats'+(account?'':' guest-stats')+'">'+[
   ['book','Ngành học',majors.length],
   ['quiz','Đề ôn tập',total],
-  ['chart','Đề đã nộp',done+'/'+total]
+  ['chart','Đề trắc nghiệm đã nộp',done+'/'+quizTotal]
 ].slice(0,account?3:2).map(([symbol,label,value])=>'<div class="stat">'+tile(symbol)+'<div><small>'+label+'</small><b>'+value+'</b></div></div>').join('')+'</div>';
 const meter = value => '<div class="meter" role="progressbar" aria-label="Tỉ lệ đề đã nộp" aria-valuenow="'+value+'"><span style="width:'+value+'%"></span></div>';
 nav.innerHTML = pages.map(([id,label,symbol])=>button(icon(symbol)+label,id,'nav-button')).join('');
 
 function questionsFor(topic, format) {
   if (format==='quiz' && topic.quizQuestions) return topic.quizQuestions;
-  if (format==='short' && topic.shortQuestions) return topic.shortQuestions.map(([prompt,answer])=>[prompt,[answer],0]);
+  if (format==='short' && topic.shortQuestions) return topic.shortQuestions.map(([prompt,answer,note])=>[prompt,[answer],0,note]);
+  if (format!=='quiz') {
+    const [prompt,answer,note]=topic[format];
+    return [[prompt,[answer],0,note]];
+  }
   const [prompt,...answers]=topic[format];
   return [[prompt,answers,0,topic.quizExplanation]];
 }
@@ -366,40 +373,48 @@ function optionLabel(topic, answers, index) {
   return String.fromCharCode(65+position)+'. '+answers[index];
 }
 
-function exam(major, subject, format, topic) {
+function renderStudyTopic(major, subject, format, topic) {
   const questions=questionsFor(topic,format.id);
-  const quiz=format.id==='quiz';
+  return intro('Đề '+(topicIndex+1)+' · '+topic.title,major.name+' · '+subject.title+' · '+format.label)+
+    '<section class="panel activity" aria-labelledby="study-questions"><h2 id="study-questions">'+questions.length+' câu hỏi</h2>'+
+    questions.map(([prompt,answers,answer,note],index)=>{
+      const number=index+1;
+      const label=format.id==='essay'?'Bài giải gợi ý':'Đáp án mẫu';
+      return '<article class="review-card"><header class="review-head"><span class="review-number">Câu '+number+'</span></header>'+
+        '<h4>'+prompt+'</h4><details class="review-explanation"><summary>Xem đáp án và giải thích <span class="review-sr">câu '+number+'</span></summary>'+
+        '<div><p><strong>'+label+'</strong><br>'+answers[answer]+'</p>'+
+        (note?'<p><strong>Giải thích</strong><br>'+note+'</p>':'')+'</div></details></article>';
+    }).join('')+'</section>';
+}
+
+function exam(major, subject, format, topic) {
+  const questions=questionsFor(topic,'quiz');
   const heading=intro('Đề '+(topicIndex+1)+' · '+topic.title,major.name+' · '+subject.title+' · '+format.label);
   if (submission===null) {
     const fields=questions.map(([prompt,answers],q)=>{
       const name='answer-'+q;
       const offset=topic.quizQuestions?0:topicIndex%answers.length;
       const options=answers.map((_, index)=>(index+answers.length-offset)%answers.length);
-      const inputs=quiz
-        ? options.map(index=>'<label class="option"><input type="radio" name="'+name+'" value="'+index+'"> '+optionLabel(topic,answers,index)+'</label>').join('')
-        : '<label for="'+name+'">Câu trả lời của bạn</label><textarea maxlength="'+Math.floor(9000/questions.length)+'" name="'+name+'" id="'+name+'" rows="'+(format.id==='essay'?7:3)+'"></textarea>';
+      const inputs=options.map(index=>'<label class="option"><input type="radio" name="'+name+'" value="'+index+'"> '+optionLabel(topic,answers,index)+'</label>').join('');
       return '<fieldset><legend>Câu '+(q+1)+'. '+prompt+'</legend>'+inputs+'</fieldset>';
     }).join('');
     return heading+'<form id="exam" class="panel activity">'+fields+'<button class="primary" type="submit">Nộp bài</button></form>';
   }
   const correct=questions.filter(([, , answer],q)=>submission[q]===String(answer)).length;
-  const summary=quiz ? 'Đúng '+correct+'/'+questions.length+' câu' +
-    ' · '+(10*correct/questions.length).toLocaleString('vi-VN',{maximumFractionDigits:2})+'/10 điểm' : 'Bài làm đã kết thúc.';
+  const summary='Đúng '+correct+'/'+questions.length+' câu · '+
+    (10*correct/questions.length).toLocaleString('vi-VN',{maximumFractionDigits:2})+'/10 điểm';
   const details=showDetails ? '<section class="result-details" aria-labelledby="detail-title"><h3 id="detail-title" tabindex="-1">Kết quả chi tiết</h3>'+
     questions.map(([prompt,answers,answer,note],q)=>{
       const selected=submission[q];
-      const state=!selected?'blank':!quiz?'written':selected===String(answer)?'correct':'incorrect';
-      const status={blank:'Bỏ trống',written:'Đã trả lời',correct:'Đúng',incorrect:'Sai'}[state];
-      const explanation=quiz
-        ? (note || 'Đối chiếu với đáp án đúng ở trên.')
-        : answers[answer];
-      const answerLabel=quiz?'Đáp án đúng':'Đáp án mẫu';
+      const state=!selected?'blank':selected===String(answer)?'correct':'incorrect';
+      const status={blank:'Bỏ trống',correct:'Đúng',incorrect:'Sai'}[state];
+      const explanation=note || 'Đối chiếu với đáp án đúng ở trên.';
       return '<article class="review-card review-'+state+'"><header class="review-head"><span class="review-number">Câu '+(q+1)+'</span>'+
         '<span class="review-status">'+status+'</span></header><h4>'+prompt+'</h4>'+
         '<dl class="review-answers"><div><dt>Bạn trả lời</dt><dd class="review-answer" data-answer="'+q+'"></dd></div>'+
-        (quiz?'<div><dt>'+answerLabel+'</dt><dd>'+optionLabel(topic,answers,answer)+'</dd></div>':'')+'</dl>'+
+        '<div><dt>Đáp án đúng</dt><dd>'+optionLabel(topic,answers,answer)+'</dd></div>'+'</dl>'+
         '<details class="review-explanation"><summary>Giải thích chi tiết <span class="review-sr">câu '+(q+1)+'</span></summary>'+
-        '<div><p>'+(quiz?'':('<strong>'+answerLabel+'</strong><br>'))+explanation+'</p></div></details></article>';
+        '<div><p>'+explanation+'</p></div></details></article>';
     }).join('')+'</section>' : '';
   return heading+'<section class="panel activity"><h2 tabindex="-1">Kết quả bài làm</h2><p>'+summary+'</p>'+
     '<div class="actions result-actions">'+button('Làm lại','redo','secondary')+
@@ -434,9 +449,10 @@ function renderAccount(done) {
     view.querySelector('#account-email').textContent=account.email;
   } else if (accountView==='progress') {
     const importButton = cloud && legacyProgress().length ? button('Nhập tiến độ từ trình duyệt này','import-progress','secondary') : '';
-    view.innerHTML = back+intro('Tiến độ học tập','Xem số đề đã nộp theo từng ngành.')+syncLabel()+importButton+stats(done)+'<section class="panel"><h2>Kết quả theo ngành</h2>'+majors.map((major,index)=>{
+    view.innerHTML = back+intro('Tiến độ học tập','Xem số đề trắc nghiệm đã nộp theo từng ngành.')+syncLabel()+importButton+stats(done)+'<section class="panel"><h2>Kết quả theo ngành</h2>'+majors.map((major,index)=>{
       const count=countFor(major,index);
-      return '<div class="progress-row"><div><b>'+major.name+'</b><span>'+count+'/'+totalFor(major)+' đề</span></div>'+meter(Math.round(count/totalFor(major)*100))+'</div>';
+      const available=quizTotalFor(major);
+      return '<div class="progress-row"><div><b>'+major.name+'</b><span>'+count+'/'+available+' đề trắc nghiệm</span></div>'+meter(available?Math.round(count/available*100):0)+'</div>';
     }).join('')+'</section>';
     if (cloudConfig && cloudRows.length) {
       view.insertAdjacentHTML('beforeend','<section class="panel activity"><h2>Lịch sử làm bài</h2><ul id="attempt-history"></ul></section>');
@@ -525,7 +541,7 @@ function render() {
   document.querySelector('.avatar').textContent=account?.name.slice(0,1).toUpperCase() ?? 'B';
   const done = majors.reduce((sum, major, index)=>sum+countFor(major,index),0);
   if (page==='home') {
-    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn ngành học và làm đề theo hình thức bạn muốn ôn.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+contactAnnouncement+
+    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn môn để làm trắc nghiệm hoặc xem lời giải.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+contactAnnouncement+
       '<section class="panel contact-announcement" aria-labelledby="source-title"><div><h2 id="source-title">Lưu ý!</h2><p>Dữ liệu được tham khảo trên <a href="https://studocu.vn/" target="_blank" rel="noopener noreferrer">studocu.vn</a>.</p></div></section>'+
       stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
   } else if (page==='account') {
@@ -542,15 +558,18 @@ function render() {
         '<div class="cards">'+major.topics.map((item,index)=>card(item.title,'',subjectTotal(item)+' đề',
           'subject:'+index,'book',major.colors)).join('')+'</div>';
     } else if (!format) {
-      view.innerHTML = button('← '+major.name,'major:'+majorIndex,'link')+intro(subject.title,'Chọn hình thức làm bài.')+
+      view.innerHTML = button('← '+major.name,'major:'+majorIndex,'link')+intro(subject.title,'Chọn hình thức ôn tập.')+
         '<div class="cards">'+modes.map(item=>card(item.label,{
-          quiz:'Chọn đáp án đúng',short:'Viết câu trả lời ngắn',essay:'Trình bày và giải thích câu trả lời'
+          quiz:'Làm bài và xem điểm',short:'Xem câu hỏi và đáp án mẫu',essay:'Xem câu hỏi và hướng dẫn giải'
         }[item.id],subject.exams.filter(exam=>hasFormat(exam,item.id)).length+' đề','mode:'+item.id,item.icon,major.colors)).join('')+'</div>';
+    } else if (mode!=='quiz' && topicIndex!==null) {
+      view.innerHTML=button('← Danh sách đề','mode:'+mode,'link')+
+        renderStudyTopic(major,subject,format,subject.exams[topicIndex]);
     } else if (!started) {
       const exams=examsFor(majorIndex,subjectIndex);
-      view.innerHTML = button('← '+subject.title,'subject:'+subjectIndex,'link')+intro(format.label,'Chọn đề bạn muốn làm.')+
+      view.innerHTML = button('← '+subject.title,'subject:'+subjectIndex,'link')+intro(format.label,mode==='quiz'?'Chọn đề bạn muốn làm.':'Chọn đề để xem câu hỏi và lời giải.')+
         '<div class="cards">'+exams.map((topic,index)=>hasFormat(topic,mode)?card('Đề '+(index+1),topic.title,
-          Object.hasOwn(results,key(majorIndex,subjectIndex,mode,index))?'Đã nộp':questionsFor(topic,mode).length+' câu hỏi','topic:'+index,format.icon,major.colors):'').join('')+'</div>';
+          mode==='quiz' && Object.hasOwn(results,key(majorIndex,subjectIndex,mode,index))?'Đã nộp':questionsFor(topic,mode).length+' câu hỏi','topic:'+index,format.icon,major.colors):'').join('')+'</div>';
       if (topicIndex!==null) {
         view.insertAdjacentHTML('beforeend','<dialog class="panel exam-notice" aria-labelledby="exam-notice-title"><h2 id="exam-notice-title">Đề '+(topicIndex+1)+'</h2><p>'+exams[topicIndex].title+'</p><dl><div><dt>Số lượng câu hỏi</dt><dd>'+questionsFor(exams[topicIndex],mode).length+' câu</dd></div><div><dt>Thời gian</dt><dd>'+durationMinutes+' phút</dd></div></dl><div class="actions">'+button('Quay lại','mode:'+mode,'secondary')+button('Bắt đầu làm bài','start')+'</div></dialog>');
         const dialog=view.querySelector('dialog');
@@ -568,7 +587,7 @@ function render() {
       for (const response of view.querySelectorAll('[data-answer]')) {
         const index=Number(response.dataset.answer);
         const answer=submission[index];
-        response.textContent=answer ? (mode==='quiz' ? optionLabel(topic,questionsFor(topic,mode)[index][1],Number(answer)) : answer) : 'Bỏ trống';
+        response.textContent=answer ? optionLabel(topic,questionsFor(topic,'quiz')[index][1],Number(answer)) : 'Bỏ trống';
       }
     }
   }
@@ -584,7 +603,7 @@ function completeExam(form) {
   const data=new FormData(form);
   submission=questions.map((_,index)=>String(data.get('answer-'+index) ?? '').trim());
   const examKey=key(majorIndex,subjectIndex,mode,topicIndex);
-  const correct=mode==='quiz'?questions.every(([, , answer],index)=>submission[index]===String(answer)):null;
+  const correct=questions.every(([, , answer],index)=>submission[index]===String(answer));
   results[examKey]={correct};
   if (cloud && account?.uid) {
     syncStatus='Chờ đồng bộ';
@@ -677,7 +696,7 @@ document.addEventListener('click',event=>{
   if (started) window.addEventListener('beforeunload',warnBeforeUnload);
   render();
   window.scrollTo(0,0);
-  if (action!=='topic') view.querySelector('h1')?.focus({preventScroll:true});
+  if (action!=='topic' || mode!=='quiz') view.querySelector('h1')?.focus({preventScroll:true});
 });
 
 view.addEventListener('submit',event=>{
