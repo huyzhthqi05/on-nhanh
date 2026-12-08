@@ -271,8 +271,8 @@ function exam(major, subject, format, topic) {
       const offset=topic.quizQuestions?0:topicIndex%answers.length;
       const options=answers.map((_, index)=>(index+answers.length-offset)%answers.length);
       const inputs=quiz
-        ? options.map(index=>'<label class="option"><input required type="radio" name="'+name+'" value="'+index+'"> '+optionLabel(topic,answers,index)+'</label>').join('')
-        : '<label for="'+name+'">Câu trả lời của bạn</label><textarea required maxlength="'+Math.floor(9000/questions.length)+'" name="'+name+'" id="'+name+'" rows="'+(format.id==='essay'?7:3)+'"></textarea>';
+        ? options.map(index=>'<label class="option"><input type="radio" name="'+name+'" value="'+index+'"> '+optionLabel(topic,answers,index)+'</label>').join('')
+        : '<label for="'+name+'">Câu trả lời của bạn</label><textarea maxlength="'+Math.floor(9000/questions.length)+'" name="'+name+'" id="'+name+'" rows="'+(format.id==='essay'?7:3)+'"></textarea>';
       return '<fieldset><legend>Câu '+(q+1)+'. '+prompt+'</legend>'+inputs+'</fieldset>';
     }).join('');
     return heading+'<form id="exam" class="panel activity">'+fields+'<button class="primary" type="submit">Nộp bài</button></form>';
@@ -479,11 +479,19 @@ function completeExam(form) {
   view.querySelector('.activity h2').focus();
 }
 
-function confirmExit() {
-  view.insertAdjacentHTML('beforeend','<dialog class="panel exam-notice" aria-labelledby="exit-title"><h2 id="exit-title">Kết thúc bài làm?</h2><p>Nếu đồng ý, các câu đã trả lời sẽ được nộp và bạn sẽ chuyển đến kết quả bài làm.</p><div class="actions">'+
-    '<button type="button" class="secondary" data-action="continue" autofocus>Tiếp tục làm</button>'+button('Đồng ý','finish')+'</div></dialog>');
+function confirmExamSubmission(blankQuestions=[]) {
+  const missing=blankQuestions.length>0;
+  const title=missing?'Bạn còn câu chưa trả lời':'Kết thúc bài làm?';
+  const message=missing
+    ? 'Bạn đang bỏ trống câu '+blankQuestions.join(', ')+'. Bạn có muốn tiếp tục nộp bài không?'
+    : 'Nếu đồng ý, các câu đã trả lời sẽ được nộp và bạn sẽ chuyển đến kết quả bài làm.';
+  view.insertAdjacentHTML('beforeend','<dialog class="panel exam-notice" aria-labelledby="exit-title" aria-describedby="exit-message"><h2 id="exit-title">'+title+'</h2><p id="exit-message">'+message+'</p><div class="actions">'+
+    '<button type="button" class="secondary" data-action="continue" autofocus>Tiếp tục làm</button>'+button(missing?'Vẫn nộp bài':'Đồng ý','finish')+'</div></dialog>');
   const dialog=view.querySelector('dialog');
-  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if (missing) view.querySelector('#exam [name="answer-'+(blankQuestions[0]-1)+'"]')?.focus();
+  },{once:true});
   dialog.showModal();
 }
 
@@ -495,7 +503,7 @@ document.addEventListener('click',event=>{
   if (form) {
     if (action==='continue') view.querySelector('dialog')?.close();
     else if (action==='finish') completeExam(form);
-    else if (!view.querySelector('dialog[open]')) confirmExit();
+    else if (!view.querySelector('dialog[open]')) confirmExamSubmission();
     return;
   }
   if (action==='details') {
@@ -560,12 +568,13 @@ view.addEventListener('submit',event=>{
   }
   if (event.target.id!=='exam') return;
   event.preventDefault();
-  const blank=[...event.target.querySelectorAll('textarea')].find(field=>!field.value.trim());
-  if (blank) {
-    blank.focus();
-    return;
-  }
-  completeExam(event.target);
+  if (view.querySelector('dialog[open]')) return;
+  const data=new FormData(event.target);
+  const count=questionsFor(examsFor(majorIndex,subjectIndex)[topicIndex],mode).length;
+  const blankQuestions=Array.from({length:count},(_,index)=>index+1)
+    .filter(number=>!String(data.get('answer-'+(number-1)) ?? '').trim());
+  if (blankQuestions.length) confirmExamSubmission(blankQuestions);
+  else completeExam(event.target);
 });
 render();
 
