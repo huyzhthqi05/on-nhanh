@@ -419,6 +419,19 @@ async function submitAuth(form) {
   }
 }
 
+const contactAnnouncement = `
+  <section class="panel contact-announcement" aria-labelledby="contact-title">
+    <div>
+      <h2 id="contact-title">Chia sẻ tài liệu và Ôn Nhanh</h2>
+      <p>Bạn có tài liệu? Bạn muốn chia sẻ web học tập này cho những người bạn khác? Hãy liên hệ với mình.</p>
+    </div>
+    <div class="contact-links">
+      <a href="https://discord.gg/VYpjSKfcQq" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.instagram.com/hyzh.th/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://t.me/hyzhth" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
+  </section>`;
+
 function render() {
   document.querySelector('#crumb').textContent = pages.find(item=>item[0]===page)[1];
   for (const item of nav.querySelectorAll('button')) {
@@ -429,7 +442,7 @@ function render() {
   document.querySelector('.avatar').textContent=account?.name.slice(0,1).toUpperCase() ?? 'B';
   const done = majors.reduce((sum, major, index)=>sum+countFor(major,index),0);
   if (page==='home') {
-    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn ngành học và làm đề theo hình thức bạn muốn ôn.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
+    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn ngành học và làm đề theo hình thức bạn muốn ôn.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+contactAnnouncement+stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
   } else if (page==='account') {
     if (!account) accountView='login';
     renderAccount(done);
