@@ -149,7 +149,7 @@ function exam(major, subject, format, topic) {
   }
   const correct=questions.filter(([, , answer],q)=>submission[q]===String(answer)).length;
   const summary=quiz ? 'Đúng '+correct+'/'+questions.length+' câu' +
-    (topic.quizQuestions ? ' · '+(correct*0.2).toLocaleString('vi-VN',{maximumFractionDigits:1})+'/4 điểm' : '') : 'Bài làm đã kết thúc.';
+    ' · '+(10*correct/questions.length).toLocaleString('vi-VN',{maximumFractionDigits:2})+'/10 điểm' : 'Bài làm đã kết thúc.';
   const details=showDetails ? '<section class="result-details" aria-labelledby="detail-title"><h3 id="detail-title" tabindex="-1">Kết quả chi tiết</h3>'+
     questions.map(([prompt,answers,answer,note],q)=>{
       const status=!submission[q]?'Chưa trả lời':quiz?(submission[q]===String(answer)?'Chính xác':'Chưa đúng'):'Đã trả lời';
