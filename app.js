@@ -594,6 +594,42 @@ function optionLabel(topic, answers, index) {
   return String.fromCharCode(65+position)+'. '+answers[index];
 }
 
+const subjectGuides = {
+  'kinh-te-van-tai': [
+    ['Sản lượng và giá cước', 'Khối lượng luân chuyển = tổng (khối lượng hàng × cự ly từng chặng). Nếu đơn giá tính theo tấn·km, cước vận chuyển = khối lượng luân chuyển tính cước × đơn giá.'],
+    ['Doanh thu và giá thành', 'Doanh thu thuần = cước và các khoản thu bổ sung − giảm trừ. Giá thành chuyến = chi phí biến đổi + chi phí cố định phân bổ. Giá thành đơn vị = tổng chi phí ÷ sản lượng tương ứng.'],
+    ['Lãi góp và lợi nhuận', 'Lãi góp = doanh thu thuần − chi phí biến đổi. Lợi nhuận theo mô hình của đề = lãi góp − chi phí cố định.'],
+    ['ROS, ROI và tỷ suất trên chi phí', 'ROS = lợi nhuận ÷ doanh thu thuần × 100%. Tỷ suất lợi nhuận trên chi phí = lợi nhuận ÷ tổng chi phí × 100%. ROI năm hóa đơn giản = lợi nhuận tháng × 12 ÷ vốn đầu tư bình quân × 100%, nếu lợi nhuận tháng ổn định.'],
+    ['Cách làm', 'Đổi về cùng đơn vị và cùng kỳ. Khi so sánh hai phương án, tính lại các biến thay đổi trước rồi mới tính lợi nhuận và tỷ suất.']
+  ],
+  'nguyen-ly-ke-toan-1': [
+    ['Phương trình kế toán', 'Tài sản = Nợ phải trả + Vốn chủ sở hữu. Xác định khoản mục nào tăng hoặc giảm từ góc độ doanh nghiệp trong đề.'],
+    ['Định khoản', 'Tài khoản tài sản thường tăng bên Nợ, giảm bên Có. Nợ phải trả và vốn chủ sở hữu thường tăng bên Có, giảm bên Nợ. Kiểm tra tổng Nợ bằng tổng Có và lưu ý các tài khoản điều chỉnh hoặc công nợ ứng trước.'],
+    ['Giá nhập kho', 'Giá gốc = giá mua − khoản giảm giá hoặc chiết khấu thương mại + chi phí thu mua trực tiếp + thuế không được hoàn lại. Tách riêng thuế GTGT đầu vào được khấu trừ.'],
+    ['Giá xuất kho', 'FIFO lấy từ lô nhập sớm nhất còn tồn. Bình quân cả kỳ = tổng giá trị hàng có thể xuất ÷ tổng số lượng hàng có thể xuất trong kỳ. Nếu bình quân sau mỗi lần nhập, tính lại đơn giá từ lượng và giá trị tồn ngay sau lần nhập đó.'],
+    ['Cách làm', 'Ghi rõ đơn vị tiền của đề. Với bài tồn kho, theo dõi số lượng và giá trị sau từng lần nhập, xuất rồi đối chiếu tồn cuối kỳ.']
+  ],
+  'kinh-te-vi-mo': [
+    ['GDP theo chi tiêu', 'GDP = C + I + G + (X − M), lần lượt gồm tiêu dùng, đầu tư, chi tiêu chính phủ cho hàng hóa và dịch vụ, và xuất khẩu ròng.'],
+    ['GDP danh nghĩa và thực', 'GDP danh nghĩa dùng giá hiện hành. GDP thực dùng giá năm gốc. Chỉ số điều chỉnh GDP = GDP danh nghĩa ÷ GDP thực × 100 khi hai chỉ tiêu dùng cùng quy ước năm gốc.'],
+    ['Lạm phát', 'Tỷ lệ lạm phát theo CPI = (CPI kỳ này − CPI kỳ trước) ÷ CPI kỳ trước × 100%. So sánh hai kỳ tương ứng.'],
+    ['Cách làm', 'Xác định đề hỏi mức giá, tốc độ thay đổi giá hay sản lượng. Khi tính GDP, kiểm tra hàng hóa và dịch vụ có được sản xuất trong nước trong kỳ hay không và tránh tính trùng đầu vào trung gian.']
+  ],
+  'gioi-thieu-logistics': [
+    ['Lượng đặt hàng kinh tế', 'EOQ = √(2DS ÷ H), với D là nhu cầu năm, S là chi phí mỗi lần đặt, H là chi phí lưu kho một đơn vị mỗi năm. Nếu đề cho tỷ lệ lưu kho năm, H = đơn giá × tỷ lệ lưu kho.'],
+    ['Điểm đặt hàng lại', 'Khi nhu cầu bình quân ổn định, điểm đặt hàng lại = nhu cầu bình quân mỗi ngày × thời gian chờ tính bằng ngày + tồn kho an toàn nếu có.'],
+    ['Mức độ phục vụ', 'OTIF = số đơn vừa đúng hạn vừa đủ lượng ÷ tổng số đơn được đánh giá × 100%.'],
+    ['Cách làm', 'Với câu lý thuyết, xác định dòng hàng, thông tin hoặc tài chính, sau đó xác định công đoạn và bên chịu trách nhiệm. Với bài tính, kiểm tra chi phí tính theo lần đặt hay theo đơn vị, rồi quy đổi về cùng kỳ.']
+  ]
+};
+
+function renderSubjectGuide(subject, number) {
+  const guide = subjectGuides[subject.id];
+  if (!guide) return '';
+  return '<details class="review-explanation"><summary>Xem công thức và hướng dẫn <span class="review-sr">câu '+number+'</span></summary>'+
+    '<div>'+guide.map(([title, text])=>'<p><strong>'+title+'</strong><br>'+text+'</p>').join('')+'</div></details>';
+}
+
 function renderStudyTopic(major, subject, format, topic) {
   const questions=questionsFor(topic,format.id);
   return intro('Đề '+examNumber(subject.exams,format.id,topicIndex)+' · '+topic.title,major.name+' · '+subject.title+' · '+format.label)+accountingPerspective(subject)+
@@ -605,7 +641,7 @@ function renderStudyTopic(major, subject, format, topic) {
       return '<article class="review-card"><header class="review-head"><span class="review-number">Câu '+number+'</span></header>'+
         '<h4>'+prompt.split('\n').join('<br>')+'</h4><details class="review-explanation"><summary>Xem đáp án và giải thích <span class="review-sr">câu '+number+'</span></summary>'+
         '<div><p><strong>'+label+'</strong><br>'+answers[answer].split('\n').join('<br>')+'</p>'+
-        (note?'<p><strong>Giải thích</strong></p>'+note.split('\n').map(step=>'<p>'+step+'</p>').join(''):'')+'</div></details></article>';
+        (note?'<p><strong>Giải thích</strong></p>'+note.split('\n').map(step=>'<p>'+step+'</p>').join(''):'')+'</div></details>'+renderSubjectGuide(subject,number)+'</article>';
     }).join('')+'</section>';
 }
 
@@ -636,7 +672,7 @@ function exam(major, subject, format, topic) {
         '<dl class="review-answers"><div><dt>Bạn trả lời</dt><dd class="review-answer" data-answer="'+q+'"></dd></div>'+
         '<div><dt>Đáp án đúng</dt><dd>'+optionLabel(topic,answers,answer)+'</dd></div>'+'</dl>'+
         '<details class="review-explanation"><summary>Giải thích chi tiết <span class="review-sr">câu '+(q+1)+'</span></summary>'+
-        '<div><p>'+explanation+'</p></div></details></article>';
+        '<div><p>'+explanation+'</p></div></details>'+renderSubjectGuide(subject,q+1)+'</article>';
     }).join('')+'</section>' : '';
   return heading+'<section class="panel activity"><h2 tabindex="-1">Kết quả bài làm</h2><p>'+summary+'</p>'+
     '<div class="actions result-actions">'+button('Làm lại','redo','secondary')+
