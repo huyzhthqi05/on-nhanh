@@ -548,8 +548,8 @@ const majors = [
       }
     ]},
     {id:'gioi-thieu-logistics', title:'Giới Thiệu Logistics & Quản lý Chuỗi cung Ứng', exams:[
-      {title:'Dòng hàng trong chuỗi cung ứng', short:['Nêu ba dòng chính trong chuỗi cung ứng.','Dòng hàng hóa, dòng thông tin và dòng tài chính.',"Hàng hóa là luồng vật chất; đơn hàng và dự báo thuộc luồng thông tin; thanh toán và công nợ thuộc luồng tài chính."], essay:['Mô tả hành trình của một đơn hàng từ lúc đặt đến khi giao.','Trình bày các bước tiếp nhận đơn, kiểm tra tồn kho, lấy hàng, đóng gói, vận chuyển và xác nhận giao hàng.',"Kiểm tra tồn kho giúp xác nhận khả năng giao. Đóng gói và kiểm đếm trước khi bàn giao giúp tránh thiếu hàng. Xác nhận giao hàng dùng để cập nhật đơn và xử lý chênh lệch."]},
-      {title:'Mức độ phục vụ khách hàng', short:['Trong 100 đơn, 94 đơn giao đúng hạn và đủ số lượng. OTIF là bao nhiêu?','94%.',"OTIF = số đơn vừa đúng hạn vừa đủ hàng ÷ tổng số đơn × 100%, tức 94 ÷ 100 × 100%."], essay:['Đề xuất cách cải thiện tỷ lệ giao đúng hạn và đủ số lượng.','Kiểm tra nguyên nhân thiếu hàng và giao trễ, cải thiện dự báo, cập nhật tồn kho và theo dõi năng lực vận tải.',"Tách nguyên nhân thiếu hàng khỏi nguyên nhân giao trễ. Kiểm tra dự báo và tồn kho để giảm thiếu hàng, theo dõi lịch xuất kho và năng lực giao để giảm giao trễ."]},
+      {title:'Dòng hàng trong chuỗi cung ứng', sampleOnly:true, short:['Nêu ba dòng chính trong chuỗi cung ứng.','Dòng hàng hóa, dòng thông tin và dòng tài chính.',"Hàng hóa là luồng vật chất; đơn hàng và dự báo thuộc luồng thông tin; thanh toán và công nợ thuộc luồng tài chính."], essay:['Mô tả hành trình của một đơn hàng từ lúc đặt đến khi giao.','Trình bày các bước tiếp nhận đơn, kiểm tra tồn kho, lấy hàng, đóng gói, vận chuyển và xác nhận giao hàng.',"Kiểm tra tồn kho giúp xác nhận khả năng giao. Đóng gói và kiểm đếm trước khi bàn giao giúp tránh thiếu hàng. Xác nhận giao hàng dùng để cập nhật đơn và xử lý chênh lệch."]},
+      {title:'Mức độ phục vụ khách hàng', sampleOnly:true, short:['Trong 100 đơn, 94 đơn giao đúng hạn và đủ số lượng. OTIF là bao nhiêu?','94%.',"OTIF = số đơn vừa đúng hạn vừa đủ hàng ÷ tổng số đơn × 100%, tức 94 ÷ 100 × 100%."], essay:['Đề xuất cách cải thiện tỷ lệ giao đúng hạn và đủ số lượng.','Kiểm tra nguyên nhân thiếu hàng và giao trễ, cải thiện dự báo, cập nhật tồn kho và theo dõi năng lực vận tải.',"Tách nguyên nhân thiếu hàng khỏi nguyên nhân giao trễ. Kiểm tra dự báo và tồn kho để giảm thiếu hàng, theo dõi lịch xuất kho và năng lực giao để giảm giao trễ."]},
       {title:"Ôn tập Logistics · Câu 1–30", quizQuestions:[
         ["… bao gồm việc thiết kế và quản lý các hệ thống để kiểm soát dòng nguyên liệu và tồn kho thành phẩm nhằm hỗ trợ chiến lược của đơn vị kinh doanh.",["Quản lý logistics","Quản lý vật liệu","Hóa đơn Vật liệu","Quản lý phân phối"],0,"Mô tả quản lý hệ thống dòng nguyên liệu và thành phẩm để hỗ trợ chiến lược kinh doanh là quản lý logistics."],
         ["Thuật ngữ \"Logistics\" có nguồn gốc từ ngôn ngữ nào?",["Hy Lạp (logistikos)","La Tinh","Pháp","Anh"],0,"Gốc xa là từ Hy Lạp logistikos. Tiếng Pháp là nguồn vay mượn gần của thuật ngữ logistics trong tiếng Anh."],
@@ -755,6 +755,25 @@ function questionsFor(topic, format) {
   }
   const [prompt,...answers]=topic[format];
   return [[prompt,answers,0,topic.quizExplanation]];
+}
+
+function subjectUpdates() {
+  const rows = majors.flatMap(major=>major.topics.map(subject=>{
+    const counts = modes.map(({id})=>{
+      const count = subject.exams.reduce((sum, topic)=>
+        sum + (!topic.sampleOnly && hasFormat(topic,id) ? questionsFor(topic,id).length : 0),0);
+      const hasSamples = subject.exams.some(topic=>topic.sampleOnly && hasFormat(topic,id));
+      const label = count ? count+' câu' : 'Chưa cập nhật'+(hasSamples ? '<br><small>Có câu mẫu</small>' : '');
+      return '<td>'+label+'</td>';
+    });
+    return '<tr><th scope="row">'+subject.title+'</th>'+counts.join('')+'</tr>';
+  }));
+  return '<section class="panel study-updates" aria-labelledby="study-updates-title">'+
+    '<h2 id="study-updates-title">Cập nhật các môn học</h2>'+
+    '<div class="study-updates-scroll" role="region" aria-labelledby="study-updates-title" tabindex="0">'+
+    '<table><thead><tr><th scope="col">Môn học</th>'+
+    modes.map(({label})=>'<th scope="col">'+label+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.join('')+'</tbody></table></div></section>';
 }
 
 function optionLabel(topic, answers, index) {
@@ -970,7 +989,7 @@ function render() {
   if (page==='home') {
     view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn môn để làm trắc nghiệm hoặc xem lời giải.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+contactAnnouncement+
       '<section class="panel contact-announcement" aria-labelledby="source-title"><div><h2 id="source-title">Lưu ý!</h2><p>Dữ liệu được tham khảo trên <a href="https://studocu.vn/" target="_blank" rel="noopener noreferrer">studocu.vn</a>.</p></div></section>'+
-      stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
+      subjectUpdates()+stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
   } else if (page==='account') {
     if (!account) accountView='login';
     renderAccount(done);
