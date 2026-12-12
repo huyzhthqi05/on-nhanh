@@ -1302,7 +1302,7 @@ function showUpdateNotice() {
     '<li><strong>Kinh tế vận tải</strong>: Đã thêm 2 đề tự luận do giảng viên Nguyễn Thị Hạnh đưa ra.</li>'+
     '<li><strong>Giới Thiệu Logistics và Quản lý Chuỗi cung ứng</strong>: Đã thêm 118 câu trắc nghiệm trên Sakai của thầy Lê Minh Vĩ.</li>'+
     '<li><strong>Căn bản Kinh tế Vĩ mô</strong> có trắc nghiệm và trả lời ngắn Đề 5, cùng bài tự luận về thị trường tiền tệ ở Đề 4.</li>'+
-    '<li><strong>Trang Tổng quan</strong> có bảng số câu và tình trạng cập nhật của từng môn.</li>'+
+    '<li><strong>Đổi mật khẩu</strong>: Sau khi đăng nhập, vào mục Tài khoản → Đổi mật khẩu để cập nhật mật khẩu.</li>'+
     '</ul><form method="dialog" class="actions"><button class="primary" type="submit" autofocus>Đóng</button></form>';
   notice.addEventListener('close',()=>notice.remove(),{once:true});
   document.body.append(notice);
