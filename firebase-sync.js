@@ -1,6 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {
-  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
+  EmailAuthProvider, reauthenticateWithCredential, updatePassword
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
@@ -18,6 +19,18 @@ export function connect(config) {
     session: callback => onAuthStateChanged(auth, callback),
     login: (email, password) => signInWithEmailAndPassword(auth, email, password),
     logout: () => signOut(auth),
+    async changePassword(uid, currentPassword, newPassword) {
+      const user = auth.currentUser;
+      if (!user?.email || user.uid !== uid) {
+        throw Object.assign(new Error('The signed-in account changed.'), {code:'auth/user-mismatch'});
+      }
+      const credential = EmailAuthProvider.credential(user.email, currentPassword);
+      await reauthenticateWithCredential(user, credential);
+      if (auth.currentUser?.uid !== uid) {
+        throw Object.assign(new Error('The signed-in account changed.'), {code:'auth/user-mismatch'});
+      }
+      await updatePassword(user, newPassword);
+    },
     watch: (uid, callback, error) => onSnapshot(attempts(uid), {includeMetadataChanges:true}, snapshot => {
       callback(snapshot.docs.map(item => item.data()), snapshot.metadata);
     }, error),

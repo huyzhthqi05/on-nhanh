@@ -951,6 +951,14 @@ function renderAccount(done) {
       '<section class="panel activity"><dl class="account-info"><dt>Họ và tên</dt><dd id="account-name"></dd><dt>Email</dt><dd id="account-email"></dd></dl></section>';
     view.querySelector('#account-name').textContent=account.name;
     view.querySelector('#account-email').textContent=account.email;
+  } else if (accountView==='password') {
+    view.innerHTML=back+intro('Đổi mật khẩu','Nhập mật khẩu hiện tại và mật khẩu mới.')+
+      '<form id="password-change" class="panel activity auth-form">'+
+      '<label>Mật khẩu hiện tại<input name="current" type="password" autocomplete="current-password" maxlength="128" required></label>'+
+      '<label>Mật khẩu mới<input name="next" type="password" autocomplete="new-password" minlength="6" maxlength="128" required></label>'+
+      '<label>Nhập lại mật khẩu mới<input name="confirm" type="password" autocomplete="new-password" minlength="6" maxlength="128" required></label>'+
+      '<p>Mật khẩu mới cần ít nhất 6 ký tự.</p><p class="auth-error" role="alert"></p><p role="status"></p>'+
+      '<button class="primary" type="submit">Lưu mật khẩu mới</button></form>';
   } else if (accountView==='progress') {
     const importButton = cloud && legacyProgress().length ? button('Nhập tiến độ từ trình duyệt này','import-progress','secondary') : '';
     view.innerHTML = back+intro('Tiến độ học tập','Xem số đề trắc nghiệm đã nộp theo từng ngành.')+syncLabel()+importButton+stats(done)+'<section class="panel"><h2>Kết quả theo ngành</h2>'+majors.map((major,index)=>{
@@ -977,6 +985,7 @@ function renderAccount(done) {
   } else {
     view.innerHTML=intro('Tài khoản','Quản lý hồ sơ và tiến độ học tập.')+
       '<div class="cards">'+card('Hồ sơ','Xem tên và email đăng ký','Xem hồ sơ','account:profile','user')+
+      card('Đổi mật khẩu','Cập nhật mật khẩu đăng nhập','Đổi mật khẩu','account:password','user')+
       card('Đăng xuất','Kết thúc phiên đăng nhập trên trình duyệt này','Đăng xuất','logout','user')+
       card('Tiến độ','Theo dõi số đề đã nộp theo ngành','Xem tiến độ','account:progress','chart')+'</div>';
   }
@@ -1017,6 +1026,66 @@ async function submitAuth(form) {
     error.textContent=cloudConfig
       ? 'Không thể đăng nhập. Hãy kiểm tra email, mật khẩu và kết nối mạng.'
       : 'Không thể lưu hoặc mở tài khoản trên trình duyệt này.';
+  } finally {
+    submit.disabled=false;
+  }
+}
+
+async function submitPasswordChange(form) {
+  const submit=form.querySelector('[type="submit"]');
+  if (submit.disabled || !account) return;
+  const error=form.querySelector('.auth-error');
+  const status=form.querySelector('[role="status"]');
+  const data=new FormData(form);
+  const current=data.get('current');
+  const next=data.get('next');
+  error.textContent=status.textContent='';
+  if (next!==data.get('confirm')) {
+    error.textContent='Mật khẩu xác nhận chưa khớp.';
+    return;
+  }
+  if (next===current) {
+    error.textContent='Hãy chọn mật khẩu mới khác mật khẩu hiện tại.';
+    return;
+  }
+
+  const signedIn=account;
+  submit.disabled=true;
+  try {
+    if (cloudConfig) {
+      await cloud.changePassword(signedIn.uid,current,next);
+    } else {
+      const saved=readStorage(accountsKey,[]).find(item=>item.email===signedIn.email);
+      if (!saved || (await localPasswordKey(current,saved.salt)).some((byte,index)=>byte!==saved.verifier[index])) {
+        error.textContent='Mật khẩu hiện tại chưa đúng.';
+        return;
+      }
+      const salt=Array.from(crypto.getRandomValues(new Uint8Array(16)));
+      const verifier=await localPasswordKey(next,salt);
+      if (account!==signedIn || readStorage(sessionKey,null)!==signedIn.email) return;
+      const accounts=readStorage(accountsKey,[]);
+      const index=accounts.findIndex(item=>item.email===signedIn.email);
+      if (index<0 || JSON.stringify(accounts[index].verifier)!==JSON.stringify(saved.verifier)) {
+        error.textContent='Thông tin tài khoản vừa thay đổi. Hãy thử lại với mật khẩu hiện tại.';
+        return;
+      }
+      accounts[index]={...accounts[index],salt,verifier};
+      localStorage.setItem(accountsKey,JSON.stringify(accounts));
+      account=accounts[index];
+    }
+    form.reset();
+    status.textContent='Đã đổi mật khẩu.';
+  } catch (failure) {
+    const messages={
+      'auth/invalid-credential':'Mật khẩu hiện tại chưa đúng.',
+      'auth/wrong-password':'Mật khẩu hiện tại chưa đúng.',
+      'auth/weak-password':'Mật khẩu mới chưa đáp ứng yêu cầu bảo mật.',
+      'auth/password-does-not-meet-requirements':'Mật khẩu mới chưa đáp ứng yêu cầu bảo mật.',
+      'auth/network-request-failed':'Không kết nối được. Hãy kiểm tra mạng và thử lại.',
+      'auth/too-many-requests':'Đã thử quá nhiều lần. Vui lòng thử lại sau.',
+      'auth/user-mismatch':'Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại.'
+    };
+    error.textContent=messages[failure?.code] ?? 'Không thể đổi mật khẩu. Vui lòng thử lại.';
   } finally {
     submit.disabled=false;
   }
@@ -1207,6 +1276,11 @@ view.addEventListener('submit',event=>{
   if (event.target.id==='auth') {
     event.preventDefault();
     void submitAuth(event.target);
+    return;
+  }
+  if (event.target.id==='password-change') {
+    event.preventDefault();
+    void submitPasswordChange(event.target);
     return;
   }
   if (event.target.id!=='exam') return;
