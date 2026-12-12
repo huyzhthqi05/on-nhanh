@@ -1225,7 +1225,8 @@ function showUpdateNotice() {
   notice.setAttribute('aria-labelledby', 'update-notice-title');
   notice.innerHTML = '<h2 id="update-notice-title">Có gì mới trên Ôn Nhanh?</h2>'+
     '<ul class="update-notice-list">'+
-    '<li><strong>Kinh tế vận tải</strong> có hai đề kiểm tra giữa kỳ ngày 31-10. Mỗi đề có 20 câu trắc nghiệm và 3 bài tự luận kèm lời giải.</li>'+
+    '<li><strong>Kinh tế vận tải</strong>: Đã thêm 2 đề tự luận do giảng viên Nguyễn Thị Hạnh đưa ra.</li>'+
+    '<li><strong>Giới Thiệu Logistics và Quản lý Chuỗi cung ứng</strong>: Đã thêm 118 câu trắc nghiệm trên Sakai của thầy Lê Minh Vĩ.</li>'+
     '<li><strong>Căn bản Kinh tế Vĩ mô</strong> có trắc nghiệm và trả lời ngắn Đề 5, cùng bài tự luận về thị trường tiền tệ ở Đề 4.</li>'+
     '<li><strong>Trang Tổng quan</strong> có bảng số câu và tình trạng cập nhật của từng môn.</li>'+
     '</ul><form method="dialog" class="actions"><button class="primary" type="submit" autofocus>Đóng</button></form>';
