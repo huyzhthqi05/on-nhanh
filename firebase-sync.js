@@ -52,6 +52,17 @@ export function connect(config) {
       const snapshot = await getDocsFromServer(collection(db, 'leaderboards'));
       return snapshot.docs.map(entry => ({...entry.data(), uid:entry.id}));
     },
+    async readWeeklyRanking(week) {
+      const snapshot = await getDocsFromServer(collection(db, 'leaderboardWeeks', week, 'entries'));
+      return snapshot.docs.map(entry => ({...entry.data(),uid:entry.id}));
+    },
+    saveWeeklyRanking(uid, week, scores) {
+      const ref=doc(db, 'leaderboardWeeks', week, 'entries', uid);
+      return runTransaction(db, async transaction => {
+        const current=await transaction.get(ref);
+        if (!current.exists() || current.data().revision<=scores.revision) transaction.set(ref,scores);
+      });
+    },
     async readAttempts(uid) {
       const snapshot = await getDocsFromServer(attempts(uid));
       return snapshot.docs.map(entry => entry.data());

@@ -1027,6 +1027,109 @@ function needsProfile() {
     !account.name || !account.birthDate || !account.alias || (cloudConfig && !account.hasRanking)));
 }
 
+const weeklySubjects=majors.flatMap(major=>major.topics);
+const vietnamDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'});
+
+function rankingWeek(now=Date.now()) {
+  const monday=new Date(vietnamDay.format(now)+'T00:00:00Z');
+  monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7);
+  const end=new Date(monday);
+  end.setUTCDate(end.getUTCDate()+7);
+  const key=monday.toISOString().slice(0,10);
+  return {
+    key,
+    start:Date.parse(key+'T00:00:00+07:00'),
+    end:Date.parse(end.toISOString().slice(0,10)+'T00:00:00+07:00')
+  };
+}
+
+function weeklyScores(attempts,week) {
+  const quizzes=new Map();
+  majors.forEach((major,majorIndex)=>major.topics.forEach((subject,subjectIndex)=>{
+    subject.exams.forEach((exam,index)=>{
+      if (hasFormat(exam,'quiz')) quizzes.set(key(majorIndex,subjectIndex,'quiz',index),{
+        subject:subject.id, questions:questionsFor(exam,'quiz'), scores:[]
+      });
+    });
+  }));
+  for (const attempt of attempts) {
+    const quiz=quizzes.get(attempt.examKey);
+    if (!quiz || !Number.isInteger(attempt.submittedAt) || attempt.submittedAt>=week.end) continue;
+    if (typeof attempt.answer!=='string') continue;
+    const answers=attempt.answer.split('\n\n');
+    if (answers.length!==quiz.questions.length) continue;
+    const correct=quiz.questions.filter(([, , answer],index)=>answers[index]===String(answer)).length;
+    quiz.scores.push({time:attempt.submittedAt,points:10*correct/quiz.questions.length});
+  }
+  const totals=new Map(['all',...weeklySubjects.map(subject=>subject.id)].map(id=>[id,{
+    exams:0, points:0, retakes:0, gain:0
+  }]));
+  for (const {subject,scores} of quizzes.values()) {
+    if (!scores.length) continue;
+    scores.sort((a,b)=>a.time-b.time);
+    const inWeek=scores.filter(attempt=>attempt.time>=week.start);
+    if (!inWeek.length) continue;
+    const best=inWeek.reduce((highest,attempt)=>Math.max(highest,attempt.points),0);
+    const retakes=scores.slice(1).filter(attempt=>attempt.time>=week.start);
+    for (const group of [totals.get('all'),totals.get(subject)]) {
+      group.exams++;
+      group.points+=best;
+      if (retakes.length) {
+        group.retakes++;
+        group.gain+=retakes.reduce((highest,attempt)=>Math.max(highest,attempt.points),0)-scores[0].points;
+      }
+    }
+  }
+  return Object.fromEntries([...totals].map(([id,group])=>[id,{
+    exams:group.exams, average:group.exams?Math.round(100*group.points/group.exams):0,
+    retakes:group.retakes, improvement:group.retakes?Math.round(100*group.gain/group.retakes):0
+  }]));
+}
+
+function publishWeeklyRanking(uid,attempts,week=rankingWeek()) {
+  return cloud.saveWeeklyRanking(uid,week.key,{revision:attempts.length,subjects:weeklyScores(attempts,week)});
+}
+
+function rankingTable(entries,uid,metric,title,column,format) {
+  const number=new Intl.NumberFormat('vi-VN');
+  const group=document.createElement('section');
+  group.className='leaderboard-card';
+  group.innerHTML='<h2 id="ranking-'+metric+'">'+title+'</h2>';
+  const ranked=[...entries].sort((a,b)=>
+    b[metric]-a[metric] || a.alias.localeCompare(b.alias,'vi'));
+  if (ranked.length===0) {
+    group.insertAdjacentHTML('beforeend','<p>Chưa có kết quả.</p>');
+  } else {
+    group.insertAdjacentHTML('beforeend','<table class="leaderboard-table" aria-labelledby="ranking-'+metric+'">'+
+      '<thead><tr><th scope="col">Hạng</th><th scope="col">Biệt danh</th><th scope="col">'+column+'</th></tr></thead><tbody></tbody></table>');
+    const body=group.querySelector('tbody');
+    let rank=0;
+    ranked.forEach((entry,index)=>{
+      if (entry[metric]!==ranked[index-1]?.[metric]) rank=index+1;
+      const row=body.insertRow();
+      const badge=document.createElement('span');
+      badge.className='leaderboard-rank';
+      badge.dataset.rank=String(rank);
+      badge.textContent=number.format(rank);
+      row.insertCell().append(badge);
+
+      const nickname=document.createElement('th');
+      nickname.scope='row';
+      nickname.textContent=entry.alias;
+      if (entry.uid===uid) {
+        row.className='is-current';
+        const marker=document.createElement('span');
+        marker.className='leaderboard-you';
+        marker.textContent='(Bạn)';
+        nickname.append(marker);
+      }
+      row.append(nickname);
+      row.insertCell().textContent=format(entry[metric]);
+    });
+  }
+  return group;
+}
+
 function renderLeaderboards() {
   const uid=account.uid;
   view.innerHTML=backButton('Tài khoản','account')+intro('Bảng xếp hạng','So sánh tiến độ trắc nghiệm với những người tham gia.')+
@@ -1049,9 +1152,13 @@ function renderLeaderboards() {
       update.disabled=true;
       status.textContent='Đang cập nhật…';
       try {
-        const scores=rankingScores(await cloud.readAttempts(uid));
-        await cloud.updateRanking(uid,scores);
+        const attempts=await cloud.readAttempts(uid);
+        await cloud.updateRanking(uid,rankingScores(attempts));
+        const weeklySaved=await publishWeeklyRanking(uid,attempts).then(()=>true,()=>false);
         await refresh();
+        if (!weeklySaved && panel.isConnected) {
+          panel.querySelector('[role="status"]').textContent='Đã cập nhật tích lũy. Chưa lưu được điểm xếp hạng tuần.';
+        }
       } catch {
         status.textContent='Chưa cập nhật được kết quả. Vui lòng thử lại.';
       } finally {
@@ -1059,47 +1166,50 @@ function renderLeaderboards() {
       }
     });
 
+    const weekly=document.createElement('section');
+    weekly.className='weekly-rankings';
+    weekly.innerHTML='<h2>Xếp hạng tuần</h2><p>Tuần bắt đầu vào thứ Hai, giờ Việt Nam.</p>'+
+      '<label>Môn học <select aria-label="Môn học"><option value="all">Tất cả môn học</option></select></label>'+
+      '<p role="status">Đang tải xếp hạng tuần…</p><div class="leaderboard-grid"></div>';
+    const select=weekly.querySelector('select');
+    select.disabled=true;
+    for (const subject of weeklySubjects) select.add(new Option(subject.title,subject.id));
+    panel.append(weekly);
+    const week=rankingWeek();
+    cloud.readWeeklyRanking(week.key).then(rows=>{
+      if (!weekly.isConnected || account?.uid!==uid) return;
+      const weeklyStatus=weekly.querySelector('[role="status"]');
+      const grid=weekly.querySelector('.leaderboard-grid');
+      const aliases=new Map(entries.map(entry=>[entry.uid,entry.alias]));
+      function drawWeek() {
+        const scores=rows.flatMap(row=>{
+          const stats=row.subjects?.[select.value];
+          return aliases.has(row.uid) && stats?[{...stats,uid:row.uid,alias:aliases.get(row.uid)}]:[];
+        });
+        const average=scores.filter(entry=>entry.exams>=3);
+        const improvement=scores.filter(entry=>entry.retakes>0);
+        const points=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2});
+        weeklyStatus.textContent='Thành tích tính điểm cao nhất mỗi đề, tối thiểu 3 đề khác nhau. Tiến bộ lấy điểm làm lại tốt nhất trong tuần so với lần làm đầu.';
+        grid.replaceChildren(
+          rankingTable(average,uid,'average','Thành tích tuần','Điểm / 10',value=>points.format(value/100)),
+          rankingTable(improvement,uid,'improvement','Tiến bộ trong tuần','Chênh lệch',value=>
+            (value>0?'+':'')+points.format(value/100)+' điểm')
+        );
+      }
+      select.disabled=false;
+      select.addEventListener('change',drawWeek);
+      drawWeek();
+    }).catch(()=>{
+      if (weekly.isConnected) weekly.querySelector('[role="status"]').textContent='Chưa tải được xếp hạng tuần. Vui lòng thử lại sau.';
+    });
+
     const grid=document.createElement('div');
     grid.className='leaderboard-grid';
     const number=new Intl.NumberFormat('vi-VN');
-    for (const [metric,title] of [['completed','Số đề đã nộp'],['perfect','Số đề từng đạt điểm tuyệt đối']]) {
-      const group=document.createElement('section');
-      group.className='leaderboard-card';
-      group.innerHTML='<h2 id="ranking-'+metric+'">'+title+'</h2>';
-      const ranked=[...entries].sort((a,b)=>
-        b[metric]-a[metric] || a.alias.localeCompare(b.alias,'vi'));
-      if (ranked.length===0) {
-        group.insertAdjacentHTML('beforeend','<p>Chưa có kết quả.</p>');
-      } else {
-        group.insertAdjacentHTML('beforeend','<table class="leaderboard-table" aria-labelledby="ranking-'+metric+'">'+
-          '<thead><tr><th scope="col">Hạng</th><th scope="col">Biệt danh</th><th scope="col">Số đề</th></tr></thead><tbody></tbody></table>');
-        const body=group.querySelector('tbody');
-        let rank=0;
-        ranked.forEach((entry,index)=>{
-          if (entry[metric]!==ranked[index-1]?.[metric]) rank=index+1;
-          const row=body.insertRow();
-          const badge=document.createElement('span');
-          badge.className='leaderboard-rank';
-          badge.dataset.rank=String(rank);
-          badge.textContent=number.format(rank);
-          row.insertCell().append(badge);
-
-          const nickname=document.createElement('th');
-          nickname.scope='row';
-          nickname.textContent=entry.alias;
-          if (entry.uid===uid) {
-            row.className='is-current';
-            const marker=document.createElement('span');
-            marker.className='leaderboard-you';
-            marker.textContent='(Bạn)';
-            nickname.append(marker);
-          }
-          row.append(nickname);
-          row.insertCell().textContent=number.format(entry[metric]);
-        });
-      }
-      grid.append(group);
-    }
+    grid.append(
+      rankingTable(entries,uid,'completed','Số đề đã nộp','Số đề',value=>number.format(value)),
+      rankingTable(entries,uid,'perfect','Số đề từng đạt điểm tuyệt đối','Số đề',value=>number.format(value))
+    );
     panel.append(grid);
   }
   refresh().catch(()=>{
@@ -1461,8 +1571,10 @@ async function syncResultRanking(uid, attempt, submittedAnswers) {
 
   try {
     if (account?.uid!==uid) return;
-    const scores=rankingScores(await cloud.readAttempts(uid));
-    await cloud.updateRanking(uid,scores);
+    const attempts=await cloud.readAttempts(uid);
+    await cloud.updateRanking(uid,rankingScores(attempts));
+    // Weekly rankings are synced separately so their availability cannot block cumulative ranks.
+    void publishWeeklyRanking(uid,attempts).catch(()=>{});
     const entries=await cloud.readLeaderboard();
     const own=entries.find(entry=>entry.uid===uid);
     if (!own) throw new Error('Missing leaderboard entry');

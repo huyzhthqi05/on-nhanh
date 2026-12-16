@@ -1,6 +1,28 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /leaderboardWeeks/{week}/entries/{uid} {
+      function validStats(stats) {
+        return stats.keys().hasOnly(['exams', 'average', 'retakes', 'improvement'])
+          && stats.exams is int && stats.exams >= 0
+          && stats.average is int && stats.average >= 0 && stats.average <= 1000
+          && stats.retakes is int && stats.retakes >= 0 && stats.retakes <= stats.exams
+          && stats.improvement is int && stats.improvement >= -1000 && stats.improvement <= 1000;
+      }
+      function validWeek() {
+        let data = request.resource.data;
+        let subjects = data.subjects;
+        return week.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && data.keys().hasOnly(['revision', 'subjects'])
+          && data.revision is int && data.revision >= 0
+          && subjects.keys().hasOnly(['all', 'kinh-te-van-tai', 'nguyen-ly-ke-toan-1', 'kinh-te-vi-mo', 'gioi-thieu-logistics'])
+          && validStats(subjects.all) && validStats(subjects['kinh-te-van-tai'])
+          && validStats(subjects['nguyen-ly-ke-toan-1']) && validStats(subjects['kinh-te-vi-mo'])
+          && validStats(subjects['gioi-thieu-logistics']);
+      }
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid && validWeek();
+    }
     match /leaderboards/{uid} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid
