@@ -831,6 +831,7 @@ let mode = null;
 let started = false;
 let topicIndex = null;
 let submission = null;
+let resultRankingMessage = '';
 let showDetails = false;
 const examsFor = (major, subject) => majors[major].topics[subject].exams;
 const hasFormat = (exam, format) => Boolean(exam[format] || exam[format+'Questions']);
@@ -985,6 +986,7 @@ function exam(major, subject, format, topic) {
         '<div><p>'+explanation+'</p></div></details>'+renderSubjectGuide(subject,q+1)+'</article>';
     }).join('')+'</section>' : '';
   return heading+'<section class="panel activity"><h2 tabindex="-1">Kết quả bài làm</h2><p>'+summary+'</p>'+
+    (resultRankingMessage?'<p class="result-ranking" id="result-ranking" role="status">'+resultRankingMessage+'</p>':'')+
     '<div class="actions result-actions">'+button('Làm lại','redo','secondary')+
     button('Xem kết quả','details')+button('Trở về','mode:'+mode,'secondary')+'</div>'+syncLabel()+details+'</section>';
 }
@@ -1441,6 +1443,39 @@ function warnBeforeUnload(event) {
   event.returnValue = true;
 }
 
+async function syncResultRanking(uid, attempt, submittedAnswers) {
+  function showRanking(message) {
+    if (account?.uid!==uid || submission!==submittedAnswers) return;
+    resultRankingMessage=message;
+    const notice=view.querySelector('#result-ranking');
+    if (notice) notice.textContent=message;
+  }
+
+  try {
+    await cloud.save(uid,attempt);
+  } catch {
+    if (account?.uid===uid) updateSyncStatus('Chưa lưu được kết quả lên Firebase.');
+    showRanking('Thứ hạng chưa cập nhật vì kết quả chưa được đồng bộ.');
+    return;
+  }
+
+  try {
+    if (account?.uid!==uid) return;
+    const scores=rankingScores(await cloud.readAttempts(uid));
+    await cloud.updateRanking(uid,scores);
+    const entries=await cloud.readLeaderboard();
+    const own=entries.find(entry=>entry.uid===uid);
+    if (!own) throw new Error('Missing leaderboard entry');
+    const rankFor=metric=>1+entries.filter(entry=>entry[metric]>own[metric]).length;
+    const count=entries.length.toLocaleString('vi-VN');
+    showRanking('Bạn đang xếp hạng '+rankFor('completed').toLocaleString('vi-VN')+'/'+count+
+      ' theo số đề đã nộp và hạng '+rankFor('perfect').toLocaleString('vi-VN')+'/'+count+
+      ' theo số đề từng đạt điểm tuyệt đối.');
+  } catch {
+    showRanking('Chưa cập nhật được thứ hạng. Bạn có thể thử lại trong mục Bảng xếp hạng.');
+  }
+}
+
 function completeExam(form) {
   const questions=questionsFor(examsFor(majorIndex,subjectIndex)[topicIndex],mode);
   const data=new FormData(form);
@@ -1448,11 +1483,12 @@ function completeExam(form) {
   const examKey=key(majorIndex,subjectIndex,mode,topicIndex);
   const correct=questions.every(([, , answer],index)=>submission[index]===String(answer));
   results[examKey]={correct};
+  resultRankingMessage='';
   if (cloud && account?.uid) {
     syncStatus='Chờ đồng bộ';
-    cloud.save(account.uid,{examKey,answer:submission.length===1?submission[0]:submission.join("\n\n"),correct,submittedAt:Date.now()}).catch(()=>{
-      updateSyncStatus('Chưa lưu được kết quả lên Firebase.');
-    });
+    resultRankingMessage='Đang cập nhật thứ hạng…';
+    const attempt={examKey,answer:submission.length===1?submission[0]:submission.join("\n\n"),correct,submittedAt:Date.now()};
+    void syncResultRanking(account.uid,attempt,submission);
   } else {
     try { localStorage.setItem(resultsKey(),JSON.stringify(results)); } catch {}
   }

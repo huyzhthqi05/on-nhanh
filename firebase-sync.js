@@ -5,7 +5,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, setDoc, writeBatch, getDocs, getDocsFromServer, getDocFromServer, updateDoc, runTransaction
+  collection, doc, onSnapshot, setDoc, writeBatch, getDocsFromServer, getDocFromServer, runTransaction
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export function connect(config) {
@@ -49,7 +49,7 @@ export function connect(config) {
       });
     },
     async readLeaderboard() {
-      const snapshot = await getDocs(collection(db, 'leaderboards'));
+      const snapshot = await getDocsFromServer(collection(db, 'leaderboards'));
       return snapshot.docs.map(entry => ({...entry.data(), uid:entry.id}));
     },
     async readAttempts(uid) {
@@ -60,7 +60,19 @@ export function connect(config) {
       const snapshot = await getDocFromServer(doc(db, 'leaderboards', uid));
       return snapshot.exists() ? snapshot.data() : null;
     },
-    updateRanking: (uid, fields) => updateDoc(doc(db, 'leaderboards', uid), fields),
+    updateRanking(uid, scores) {
+      const ref = doc(db, 'leaderboards', uid);
+      return runTransaction(db, async transaction => {
+        const snapshot = await transaction.get(ref);
+        if (!snapshot.exists()) throw new Error('Missing leaderboard entry');
+        const current = snapshot.data();
+        // Attempts are added over time. An older read must not overwrite newer totals.
+        transaction.update(ref, {
+          completed: Math.max(current.completed, scores.completed),
+          perfect: Math.max(current.perfect, scores.perfect)
+        });
+      });
+    },
     save: (uid, attempt) => setDoc(doc(attempts(uid), crypto.randomUUID()), attempt),
     importProgress(uid, records) {
       const batch = writeBatch(db);
