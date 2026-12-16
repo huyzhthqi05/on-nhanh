@@ -848,6 +848,8 @@ const countFor = (major,index) => major.topics.reduce((sum,subject,subjectIndex)
   sum+subject.exams.filter((exam,examIndex)=>hasFormat(exam,'quiz') &&
     Object.hasOwn(results,key(index,subjectIndex,'quiz',examIndex))).length,0);
 const button = (label, action, style='primary') => '<button type="button" class="'+style+'" data-action="'+action+'">'+label+'</button>';
+const backButton = (destination, action) =>
+  button('<span class="back-arrow" aria-hidden="true">←</span><span>Quay lại <span class="back-destination">'+destination+'</span></span>', action, 'back-button');
 const tile = (symbol, colors=['#efe7ff','#7444dc']) => '<span class="tile-icon" style="--bg:'+colors[0]+';--fg:'+colors[1]+'">'+icon(symbol)+'</span>';
 const intro = (title, detail) => '<div class="intro"><h1 tabindex="-1">'+title+'</h1><p>'+detail+'</p></div>';
 const accountingPerspective = subject => subject.id==='nguyen-ly-ke-toan-1'
@@ -995,7 +997,7 @@ function localPasswordKey(password, salt) {
 }
 
 function authScreen() {
-  return button('← Tổng quan','home','link')+
+  return backButton('Tổng quan','home')+
     intro('Đăng nhập',cloudConfig?'Dùng tài khoản được cấp để xem tiến độ trên các thiết bị.':'Đăng nhập bằng tài khoản đã lưu trong trình duyệt này.')+
     '<p class="auth-notice" role="status">Vui lòng đăng nhập để truy cập các mục học tập và xem tiến độ.</p>'+
     '<form id="auth" class="panel activity auth-form">'+
@@ -1005,7 +1007,7 @@ function authScreen() {
 }
 
 function renderAccount(done) {
-  const back=button('← Tài khoản','account','link');
+  const back=backButton('Tài khoản','account');
   if (accountView==='login') {
     view.innerHTML=authScreen();
   } else if (accountView==='profile') {
@@ -1189,20 +1191,20 @@ function render() {
     const subject=major.topics[subjectIndex];
     const format=modes.find(item=>item.id===mode);
     if (!subject) {
-      view.innerHTML = button('← Ngành học','majors','link')+intro(major.name,'Chọn môn học bạn muốn ôn tập.')+
+      view.innerHTML = backButton('Ngành học','majors')+intro(major.name,'Chọn môn học bạn muốn ôn tập.')+
         '<div class="cards">'+major.topics.map((item,index)=>card(item.title,'',subjectTotal(item)+' đề',
           'subject:'+index,'book',major.colors)).join('')+'</div>';
     } else if (!format) {
-      view.innerHTML = button('← '+major.name,'major:'+majorIndex,'link')+intro(subject.title,'Chọn hình thức ôn tập.')+accountingPerspective(subject)+
+      view.innerHTML = backButton(major.name,'major:'+majorIndex)+intro(subject.title,'Chọn hình thức ôn tập.')+accountingPerspective(subject)+
         '<div class="cards">'+modes.map(item=>card(item.label,{
           quiz:'Làm bài và xem điểm',short:'Xem câu hỏi và đáp án mẫu',essay:'Xem câu hỏi và hướng dẫn giải'
         }[item.id],subject.exams.filter(exam=>hasFormat(exam,item.id)).length+' đề','mode:'+item.id,item.icon,major.colors)).join('')+'</div>';
     } else if (mode!=='quiz' && topicIndex!==null) {
-      view.innerHTML=button('← Danh sách đề','mode:'+mode,'link')+
+      view.innerHTML=backButton('Danh sách đề','mode:'+mode)+
         renderStudyTopic(major,subject,format,subject.exams[topicIndex]);
     } else if (!started) {
       const exams=examsFor(majorIndex,subjectIndex);
-      view.innerHTML = button('← '+subject.title,'subject:'+subjectIndex,'link')+intro(format.label,mode==='quiz'?'Chọn đề bạn muốn làm.':'Chọn đề để xem câu hỏi và lời giải.')+
+      view.innerHTML = backButton(subject.title,'subject:'+subjectIndex)+intro(format.label,mode==='quiz'?'Chọn đề bạn muốn làm.':'Chọn đề để xem câu hỏi và lời giải.')+
         '<div class="cards">'+exams.map((topic,index)=>hasFormat(topic,mode)?card('Đề '+examNumber(exams,mode,index),topic.title,
           mode==='quiz' && Object.hasOwn(results,key(majorIndex,subjectIndex,mode,index))?'Đã nộp':questionsFor(topic,mode).length+' câu hỏi','topic:'+index,format.icon,major.colors):'').join('')+'</div>';
       if (topicIndex!==null) {
@@ -1217,7 +1219,7 @@ function render() {
       }
     } else {
       const topic=examsFor(majorIndex,subjectIndex)[topicIndex];
-      view.innerHTML = (submission===null ? button('← Danh sách đề','mode:'+mode,'link') : '')+
+      view.innerHTML = (submission===null ? backButton('Danh sách đề','mode:'+mode) : '')+
         exam(major,subject,format,topic);
       for (const response of view.querySelectorAll('[data-answer]')) {
         const index=Number(response.dataset.answer);
