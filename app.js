@@ -1102,9 +1102,23 @@ function renderAccount(done) {
     view.innerHTML=authScreen();
   } else if (accountView==='profile') {
     view.innerHTML=back+intro('Hồ sơ','Thông tin tài khoản của bạn.')+
-      '<section class="panel activity"><dl class="account-info"><dt>Họ và tên</dt><dd id="account-name"></dd><dt>Email</dt><dd id="account-email"></dd></dl></section>';
+      '<section class="panel activity"><dl class="account-info"><dt>Họ và tên</dt><dd id="account-name"></dd><dt>Ngày sinh</dt><dd id="account-birth-date"></dd><dt>Email</dt><dd id="account-email"></dd></dl></section>';
     view.querySelector('#account-name').textContent=account.name;
     view.querySelector('#account-email').textContent=account.email;
+    view.querySelector('#account-birth-date').textContent=account.birthDate ? account.birthDate.split('-').reverse().join('/') : 'Chưa cập nhật';
+  } else if (accountView==='edit-profile') {
+    view.innerHTML=back+intro('Chỉnh sửa thông tin','Cập nhật họ và tên và ngày sinh của bạn.')+
+      '<form id="profile-edit" class="panel activity auth-form">'+
+      '<label>Họ và tên<input name="fullName" autocomplete="name" maxlength="100" required></label>'+
+      '<label>Ngày sinh<input name="birthDate" type="date" autocomplete="bday"></label>'+
+      '<p class="auth-error" role="alert"></p><p role="status"></p>'+
+      '<button class="primary" type="submit">Lưu thông tin</button></form>';
+    const form=view.querySelector('#profile-edit');
+    form.elements.fullName.value=account.name;
+    form.elements.birthDate.value=account.birthDate ?? '';
+    form.elements.birthDate.max=localDate();
+    form.querySelector('[type="submit"]').disabled=Boolean(account.profileLoading || account.profileLoadFailed);
+    if (account.profileLoading) form.querySelector('[role="status"]').textContent='Đang tải thông tin…';
   } else if (accountView==='password') {
     view.innerHTML=back+intro('Đổi mật khẩu','Nhập mật khẩu hiện tại và mật khẩu mới.')+
       '<form id="password-change" class="panel activity auth-form">'+
@@ -1140,12 +1154,78 @@ function renderAccount(done) {
     }
   } else {
     view.innerHTML=intro('Tài khoản','Quản lý hồ sơ và tiến độ học tập.')+
-      '<div class="cards">'+card('Hồ sơ','Xem tên và email đăng ký','Xem hồ sơ','account:profile','user')+
+      '<div class="cards">'+card('Hồ sơ','Xem họ tên, ngày sinh và email','Xem hồ sơ','account:profile','user')+
+      card('Chỉnh sửa thông tin','Cập nhật họ và tên, ngày sinh','Chỉnh sửa','account:edit-profile','pen')+
       card('Đổi mật khẩu','Cập nhật mật khẩu đăng nhập','Đổi mật khẩu','account:password','user')+
       card('Đăng xuất','Kết thúc phiên đăng nhập trên trình duyệt này','Đăng xuất','logout','user')+
       card('Bảng xếp hạng','Xem thứ hạng theo kết quả trắc nghiệm','Xem bảng xếp hạng','account:leaderboard','chart')+
       card('Tiến độ','Theo dõi số đề đã nộp theo ngành','Xem tiến độ','account:progress','chart')+'</div>';
   }
+}
+
+function localDate() {
+  const now=new Date();
+  return [now.getFullYear(),now.getMonth()+1,now.getDate()].map(value=>String(value).padStart(2,'0')).join('-');
+}
+
+async function saveProfile(form) {
+  const submit=form.querySelector('[type="submit"]');
+  if (submit.disabled || !account) return;
+  const error=form.querySelector('.auth-error');
+  const status=form.querySelector('[role="status"]');
+  const data=new FormData(form);
+  const name=data.get('fullName').trim();
+  const birthDate=data.get('birthDate');
+  error.textContent=status.textContent='';
+  if (!name || name.length>100) {
+    error.textContent='Hãy nhập họ và tên, tối đa 100 ký tự.';
+    return;
+  }
+  if (birthDate && (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || birthDate>localDate())) {
+    error.textContent='Ngày sinh phải là ngày hợp lệ và không nằm trong tương lai.';
+    return;
+  }
+  const signedIn=account;
+  submit.disabled=true;
+  try {
+    if (cloudConfig) {
+      await cloud.saveProfile(signedIn.uid,{name,birthDate});
+      if (account?.uid!==signedIn.uid) return;
+    } else {
+      const accounts=readStorage(accountsKey,[]);
+      const index=accounts.findIndex(item=>item.email===signedIn.email);
+      if (index<0) throw new Error('Missing local account');
+      accounts[index]={...accounts[index],name,birthDate};
+      localStorage.setItem(accountsKey,JSON.stringify(accounts));
+    }
+    Object.assign(account,{name,birthDate});
+    document.querySelector('.profile b').textContent=name;
+    document.querySelector('.avatar').textContent=name.slice(0,1).toUpperCase();
+    status.textContent='Đã lưu thông tin.';
+  } catch {
+    error.textContent='Chưa lưu được thông tin. Vui lòng thử lại.';
+  } finally {
+    submit.disabled=false;
+  }
+}
+
+function loadCloudProfile(uid) {
+  cloud.readProfile(uid).then(profile=>{
+    if (account?.uid!==uid) return;
+    if (profile) Object.assign(account,profile);
+    account.profileLoadFailed=false;
+    account.profileLoading=false;
+    if (page==='account' && ['profile','edit-profile'].includes(accountView)) render();
+  }).catch(()=>{
+    if (account?.uid!==uid) return;
+    account.profileLoading=false;
+    account.profileLoadFailed=true;
+    const form=view.querySelector('#profile-edit');
+    if (form) {
+      form.querySelector('[role="status"]').textContent='';
+      form.querySelector('.auth-error').textContent='Chưa tải được thông tin hồ sơ. Hãy mở lại mục này để thử lại.';
+    }
+  });
 }
 
 async function submitAuth(form) {
@@ -1404,7 +1484,13 @@ document.addEventListener('click',event=>{
     results=readStorage(resultsKey(),{});
     accountView='login';
   } else if (pages.some(item=>item[0]===action)) {
-    if (action==='account') accountView=arg ?? 'menu';
+    if (action==='account') {
+      accountView=arg ?? 'menu';
+      if (['profile','edit-profile'].includes(accountView) && account.profileLoadFailed) {
+        account.profileLoading=true;
+        loadCloudProfile(account.uid);
+      }
+    }
     page=action;
     majorIndex=subjectIndex=mode=topicIndex=null;
   } else if(action==='major') {
@@ -1433,6 +1519,11 @@ view.addEventListener('submit',event=>{
   if (event.target.id==='auth') {
     event.preventDefault();
     void submitAuth(event.target);
+    return;
+  }
+  if (event.target.id==='profile-edit') {
+    event.preventDefault();
+    void saveProfile(event.target);
     return;
   }
   if (event.target.id==='password-change') {
@@ -1496,7 +1587,7 @@ function legacyProgress() {
 function applyCloudAccount(user) {
   const uid=user?.uid ?? null;
   const sameAccount=(account?.uid ?? null)===uid;
-  account=user ? {uid,email:user.email,name:user.displayName || user.email} : null;
+  if (!sameAccount) account=user ? {uid,email:user.email,name:user.displayName || user.email,profileLoading:true} : null;
   if (!sameAccount) {
     stopWatching?.();
     cloudRows=[];
@@ -1511,6 +1602,7 @@ function applyCloudAccount(user) {
       page='account';
     }
     if (user) {
+      loadCloudProfile(uid);
       stopWatching=cloud.watch(uid,(rows,metadata)=>{
         if (account?.uid!==uid) return;
         cloudRows=rows;

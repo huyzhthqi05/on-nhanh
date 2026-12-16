@@ -5,7 +5,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, setDoc, writeBatch, getDocs, getDocsFromServer, deleteDoc
+  collection, doc, onSnapshot, setDoc, writeBatch, getDocs, getDocsFromServer, deleteDoc, getDocFromServer
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export function connect(config) {
@@ -34,6 +34,11 @@ export function connect(config) {
     watch: (uid, callback, error) => onSnapshot(attempts(uid), {includeMetadataChanges:true}, snapshot => {
       callback(snapshot.docs.map(item => item.data()), snapshot.metadata);
     }, error),
+    async readProfile(uid) {
+      const snapshot = await getDocFromServer(doc(db, 'users', uid));
+      return snapshot.exists() ? snapshot.data() : null;
+    },
+    saveProfile: (uid, profile) => setDoc(doc(db, 'users', uid), profile),
     async readLeaderboard() {
       const snapshot = await getDocs(collection(db, 'leaderboards'));
       return snapshot.docs.map(entry => ({...entry.data(), uid:entry.id}));
