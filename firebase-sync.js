@@ -52,6 +52,21 @@ export function connect(config) {
       const snapshot = await getDocsFromServer(collection(db, 'leaderboards'));
       return snapshot.docs.map(entry => ({...entry.data(), uid:entry.id}));
     },
+    async readActiveRanking(week) {
+      const snapshot=await getDocsFromServer(collection(db, 'leaderboardActivity', week, 'entries'));
+      return snapshot.docs.map(entry=>({uid:entry.id,activeMs:entry.data().activeMs}));
+    },
+    addActiveTime(uid, week, start, end) {
+      const ref=doc(db, 'leaderboardActivity', week, 'entries', uid);
+      return runTransaction(db, async transaction=>{
+        const snapshot=await transaction.get(ref);
+        const previous=snapshot.data();
+        // Count only the part of this interval that has not already been credited.
+        const additional=end-Math.max(start,previous?.through ?? 0);
+        if (additional<=0) return;
+        transaction.set(ref,{activeMs:(previous?.activeMs ?? 0)+additional,through:end});
+      });
+    },
     async readWeeklyRanking(week) {
       const snapshot = await getDocsFromServer(collection(db, 'leaderboardWeeks', week, 'entries'));
       return snapshot.docs.map(entry => ({...entry.data(),uid:entry.id}));

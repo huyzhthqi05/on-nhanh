@@ -1,6 +1,24 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /leaderboardActivity/{week}/entries/{uid} {
+      function validActivity() {
+        let data=request.resource.data;
+        return week.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && data.keys().hasOnly(['activeMs', 'through'])
+          && data.activeMs is int && data.activeMs > 0 && data.activeMs <= 604800000
+          && data.through is int && data.through > 0
+          && data.through <= request.time.toMillis() + 10000;
+      }
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && validActivity() && request.resource.data.activeMs <= 30000;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && validActivity() && request.resource.data.through > resource.data.through
+        && request.resource.data.activeMs > resource.data.activeMs
+        && request.resource.data.activeMs - resource.data.activeMs <= 30000
+        && request.resource.data.activeMs - resource.data.activeMs <= request.resource.data.through - resource.data.through;
+    }
     match /leaderboardWeeks/{week}/entries/{uid} {
       function validStats(stats) {
         return stats.keys().hasOnly(['exams', 'average', 'retakes', 'improvement'])

@@ -1211,6 +1211,28 @@ function renderLeaderboards() {
       rankingTable(entries,uid,'perfect','Số đề từng đạt điểm tuyệt đối','Số đề',value=>number.format(value))
     );
     panel.append(grid);
+    const activity=document.createElement('div');
+    activity.className='leaderboard-grid';
+    activity.innerHTML='<p role="status">Đang tải thời gian hoạt động…</p>';
+    panel.append(activity);
+    const aliases=new Map(entries.map(entry=>[entry.uid,entry.alias]));
+    cloud.readActiveRanking(week.key).then(rows=>{
+      if (!activity.isConnected || account?.uid!==uid) return;
+      const activeRows=rows.filter(row=>aliases.has(row.uid) && row.activeMs>=1000)
+        .map(row=>({...row,alias:aliases.get(row.uid),seconds:Math.floor(row.activeMs/1000)}));
+      function duration(seconds) {
+        const hours=Math.floor(seconds/3600);
+        const minutes=Math.floor(seconds/60)%60;
+        return [hours?hours+' giờ':'',minutes?minutes+' phút':'',seconds%60+' giây'].filter(Boolean).join(' ');
+      }
+      const table=rankingTable(activeRows,uid,'seconds','Thời gian hoạt động trong tuần','Thời gian',duration);
+      const note=document.createElement('p');
+      note.textContent='Chỉ tính khi tab Ôn Nhanh có tiêu điểm. Bộ đếm dừng sau 30 giây không thao tác.';
+      table.append(note);
+      activity.replaceChildren(table);
+    }).catch(()=>{
+      if (activity.isConnected) activity.firstElementChild.textContent='Chưa tải được bảng thời gian hoạt động.';
+    });
   }
   refresh().catch(()=>{
     if (panel.isConnected) panel.firstElementChild.textContent='Chưa tải được bảng xếp hạng. Hãy mở lại mục này để thử lại.';
@@ -1731,6 +1753,91 @@ view.addEventListener('submit',event=>{
   if (blankQuestions.length) confirmExamSubmission(blankQuestions);
   else completeExam(event.target);
 });
+function trackActiveTime() {
+  const idleLimit=30_000;
+  const tickLength=5_000;
+  const maxTickGap=7_500;
+  const maxInterval=30_000;
+  let lastInteraction=0;
+  let lastTick=Date.now();
+  let activeUid=null;
+  let queue=[];
+  let saving=false;
+
+  function eligibleUid() {
+    return account?.hasRanking && !needsProfile() && cloud ? account.uid : null;
+  }
+
+  function sample(now) {
+    const uid=eligibleUid();
+    const from=lastTick;
+    lastTick=now;
+    if (uid!==activeUid) {
+      activeUid=uid;
+      lastInteraction=0;
+      queue=[];
+      return;
+    }
+    if (!uid || !lastInteraction || document.visibilityState!=='visible' || !document.hasFocus() ||
+        now<=from || now-from>maxTickGap) return;
+    let start=Math.max(from,lastInteraction);
+    const end=Math.min(now,lastInteraction+idleLimit);
+    while (start<end) {
+      const week=rankingWeek(start);
+      const tail=queue.at(-1);
+      const next=Math.min(end,week.end);
+      if (tail?.week===week.key && tail.end===start && next-tail.start<=maxInterval) {
+        tail.end=next;
+      } else {
+        queue.push({week:week.key,start,end:next});
+        if (queue.length>30) queue.shift();
+      }
+      start=next;
+    }
+  }
+
+  async function flush() {
+    if (saving || !activeUid || activeUid!==eligibleUid() || !queue.length) return;
+    const uid=activeUid;
+    const interval=queue.shift();
+    saving=true;
+    try {
+      await cloud.addActiveTime(uid,interval.week,interval.start,interval.end);
+    } catch (error) {
+      if (activeUid===uid && error?.code==='unavailable') queue.unshift(interval);
+    } finally {
+      saving=false;
+    }
+  }
+
+  function recordInteraction(event) {
+    if (!event.isTrusted || document.visibilityState!=='visible' || !document.hasFocus()) return;
+    const now=Date.now();
+    if (now-lastInteraction<250) return;
+    sample(now);
+    if (activeUid) lastInteraction=now;
+  }
+
+  function pause() {
+    lastInteraction=0;
+    lastTick=Date.now();
+    void flush();
+  }
+
+  for (const event of ['pointerdown','keydown','wheel','touchstart']) {
+    document.addEventListener(event,recordInteraction,{passive:true});
+  }
+  window.addEventListener('blur',pause);
+  document.addEventListener('visibilitychange',pause);
+  window.setInterval(()=>{
+    sample(Date.now());
+    const oldest=queue[0];
+    if (oldest && (Date.now()-oldest.start>=maxInterval || !lastInteraction || Date.now()-lastInteraction>=idleLimit)) {
+      void flush();
+    }
+  },tickLength);
+}
+
 function showUpdateNotice() {
   const notice = document.createElement('dialog');
   notice.className = 'panel exam-notice update-notice';
@@ -1751,6 +1858,7 @@ function showUpdateNotice() {
 
 render();
 showUpdateNotice();
+trackActiveTime();
 
 function syncLabel() {
   return cloudConfig ? '<p id="sync-status" role="status">'+syncStatus+'</p>' : '';
