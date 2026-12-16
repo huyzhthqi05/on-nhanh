@@ -1057,28 +1057,48 @@ function renderLeaderboards() {
       }
     });
 
+    const grid=document.createElement('div');
+    grid.className='leaderboard-grid';
+    const number=new Intl.NumberFormat('vi-VN');
     for (const [metric,title] of [['completed','Số đề đã nộp'],['perfect','Số đề từng đạt điểm tuyệt đối']]) {
       const group=document.createElement('section');
-      group.innerHTML='<h2>'+title+'</h2>';
+      group.className='leaderboard-card';
+      group.innerHTML='<h2 id="ranking-'+metric+'">'+title+'</h2>';
       const ranked=[...entries].sort((a,b)=>
         b[metric]-a[metric] || a.alias.localeCompare(b.alias,'vi'));
-      if (!ranked.length) {
+      if (ranked.length===0) {
         group.insertAdjacentHTML('beforeend','<p>Chưa có kết quả.</p>');
       } else {
-        const list=document.createElement('ol');
-        const number=new Intl.NumberFormat('vi-VN');
+        group.insertAdjacentHTML('beforeend','<table class="leaderboard-table" aria-labelledby="ranking-'+metric+'">'+
+          '<thead><tr><th scope="col">Hạng</th><th scope="col">Biệt danh</th><th scope="col">Số đề</th></tr></thead><tbody></tbody></table>');
+        const body=group.querySelector('tbody');
         let rank=0;
         ranked.forEach((entry,index)=>{
           if (entry[metric]!==ranked[index-1]?.[metric]) rank=index+1;
-          const item=document.createElement('li');
-          item.value=rank;
-          item.textContent=entry.alias+(entry.uid===uid?' (Bạn)':'')+' — '+number.format(entry[metric])+' đề';
-          list.append(item);
+          const row=body.insertRow();
+          const badge=document.createElement('span');
+          badge.className='leaderboard-rank';
+          badge.dataset.rank=String(rank);
+          badge.textContent=number.format(rank);
+          row.insertCell().append(badge);
+
+          const nickname=document.createElement('th');
+          nickname.scope='row';
+          nickname.textContent=entry.alias;
+          if (entry.uid===uid) {
+            row.className='is-current';
+            const marker=document.createElement('span');
+            marker.className='leaderboard-you';
+            marker.textContent='(Bạn)';
+            nickname.append(marker);
+          }
+          row.append(nickname);
+          row.insertCell().textContent=number.format(entry[metric]);
         });
-        group.append(list);
       }
-      panel.append(group);
+      grid.append(group);
     }
+    panel.append(grid);
   }
   refresh().catch(()=>{
     if (panel.isConnected) panel.firstElementChild.textContent='Chưa tải được bảng xếp hạng. Hãy mở lại mục này để thử lại.';
