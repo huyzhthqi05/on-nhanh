@@ -1020,14 +1020,14 @@ function renderLeaderboards() {
     const entries=await cloud.readLeaderboard();
     if (!panel.isConnected || account?.uid!==uid) return;
     const own=entries.find(entry=>entry.uid===uid);
-    panel.innerHTML='<form class="auth-form"><label>Biệt danh hiển thị<input name="alias" maxlength="40" required></label>'+
+    panel.innerHTML='<form class="auth-form">'+
+      (own?button('Đổi biệt danh','account:edit-profile','secondary'):'<label>Biệt danh hiển thị<input name="alias" maxlength="40" required></label>')+
       '<p>Bảng xếp hạng hiển thị biệt danh, số đề đã nộp và số đề từng đạt điểm tuyệt đối. Dùng nút Cập nhật kết quả để đưa tiến độ mới lên bảng.</p>'+
       '<div class="actions"><button class="primary" type="submit">'+(own?'Cập nhật kết quả':'Tham gia')+'</button>'+
       (own?'<button class="secondary" type="button" id="leave-leaderboard">Rời bảng xếp hạng</button>':'')+
       '</div></form><p role="status"></p>';
     const form=panel.querySelector('form');
     const status=panel.querySelector('[role="status"]');
-    form.elements.alias.value=own?.alias ?? '';
     const leave=panel.querySelector('#leave-leaderboard');
     async function change(action) {
       const submit=form.querySelector('[type="submit"]');
@@ -1046,8 +1046,8 @@ function renderLeaderboards() {
     }
     form.addEventListener('submit',event=>{
       event.preventDefault();
-      const alias=form.elements.alias.value.trim();
-      if (!alias) {
+      const alias=form.elements.alias?.value.trim();
+      if (!own && !alias) {
         status.textContent='Hãy nhập biệt danh.';
         return;
       }
@@ -1063,7 +1063,9 @@ function renderLeaderboards() {
           submitted.add(attempt.examKey);
           if (attempt.correct===true) perfect.add(attempt.examKey);
         }
-        await cloud.publishRanking(uid,{alias,completed:submitted.size,perfect:perfect.size});
+        const scores={completed:submitted.size,perfect:perfect.size};
+        if (own) await cloud.updateRanking(uid,scores);
+        else await cloud.publishRanking(uid,{alias,...scores});
       });
     });
     leave?.addEventListener('click',()=>void change(()=>cloud.leaveRanking(uid)));
@@ -1096,6 +1098,47 @@ function renderLeaderboards() {
   });
 }
 
+function renderRankingAlias(uid) {
+  if (!cloud || !uid) return;
+  view.insertAdjacentHTML('beforeend','<section class="panel activity" id="ranking-alias"><h2>Biệt danh bảng xếp hạng</h2><p role="status">Đang tải biệt danh…</p></section>');
+  const panel=view.querySelector('#ranking-alias');
+  cloud.readRanking(uid).then(entry=>{
+    if (!panel.isConnected || account?.uid!==uid) return;
+    if (!entry) {
+      panel.querySelector('[role="status"]').textContent='Bạn có thể chọn biệt danh khi tham gia bảng xếp hạng.';
+      return;
+    }
+    panel.innerHTML='<h2>Biệt danh bảng xếp hạng</h2><form class="auth-form">'+
+      '<label>Biệt danh<input name="alias" maxlength="40" required></label>'+
+      '<p role="status"></p><button type="submit" class="primary">Lưu biệt danh</button></form>';
+    const form=panel.querySelector('form');
+    const status=form.querySelector('[role="status"]');
+    const button=form.querySelector('[type="submit"]');
+    form.elements.alias.value=entry.alias;
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      if (button.disabled || account?.uid!==uid) return;
+      const alias=form.elements.alias.value.trim();
+      if (!alias) {
+        status.textContent='Hãy nhập biệt danh.';
+        return;
+      }
+      button.disabled=true;
+      status.textContent='Đang lưu…';
+      try {
+        await cloud.updateRanking(uid,{alias});
+        status.textContent='Đã lưu biệt danh.';
+      } catch {
+        status.textContent='Chưa lưu được biệt danh. Vui lòng thử lại.';
+      } finally {
+        button.disabled=false;
+      }
+    });
+  }).catch(()=>{
+    panel.querySelector('[role="status"]').textContent='Chưa tải được biệt danh. Hãy mở lại mục này để thử lại.';
+  });
+}
+
 function renderAccount(done) {
   const back=backButton('Tài khoản','account');
   if (accountView==='login') {
@@ -1119,6 +1162,7 @@ function renderAccount(done) {
     form.elements.birthDate.max=localDate();
     form.querySelector('[type="submit"]').disabled=Boolean(account.profileLoading || account.profileLoadFailed);
     if (account.profileLoading) form.querySelector('[role="status"]').textContent='Đang tải thông tin…';
+    renderRankingAlias(account.uid);
   } else if (accountView==='password') {
     view.innerHTML=back+intro('Đổi mật khẩu','Nhập mật khẩu hiện tại và mật khẩu mới.')+
       '<form id="password-change" class="panel activity auth-form">'+
@@ -1215,7 +1259,14 @@ function loadCloudProfile(uid) {
     if (profile) Object.assign(account,profile);
     account.profileLoadFailed=false;
     account.profileLoading=false;
-    if (page==='account' && ['profile','edit-profile'].includes(accountView)) render();
+    if (page==='account' && accountView==='profile') render();
+    const form=view.querySelector('#profile-edit');
+    if (form) {
+      form.elements.fullName.value=account.name;
+      form.elements.birthDate.value=account.birthDate ?? '';
+      form.querySelector('[role="status"]').textContent='';
+      form.querySelector('[type="submit"]').disabled=false;
+    }
   }).catch(()=>{
     if (account?.uid!==uid) return;
     account.profileLoading=false;

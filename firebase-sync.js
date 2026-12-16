@@ -5,7 +5,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, setDoc, writeBatch, getDocs, getDocsFromServer, deleteDoc, getDocFromServer
+  collection, doc, onSnapshot, setDoc, writeBatch, getDocs, getDocsFromServer, deleteDoc, getDocFromServer, updateDoc
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export function connect(config) {
@@ -47,6 +47,11 @@ export function connect(config) {
       const snapshot = await getDocsFromServer(attempts(uid));
       return snapshot.docs.map(entry => entry.data());
     },
+    async readRanking(uid) {
+      const snapshot = await getDocFromServer(doc(db, 'leaderboards', uid));
+      return snapshot.exists() ? snapshot.data() : null;
+    },
+    updateRanking: (uid, fields) => updateDoc(doc(db, 'leaderboards', uid), fields),
     publishRanking: (uid, entry) => setDoc(doc(db, 'leaderboards', uid), entry),
     leaveRanking: uid => deleteDoc(doc(db, 'leaderboards', uid)),
     save: (uid, attempt) => setDoc(doc(attempts(uid), crypto.randomUUID()), attempt),
