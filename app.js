@@ -1006,6 +1006,25 @@ function authScreen() {
     '<p class="auth-error" role="alert"></p><button class="primary" type="submit">Đăng nhập</button></form>';
 }
 
+function rankingScores(attempts) {
+  const validKeys=new Set(majors.flatMap((major,majorIndex)=>major.topics.flatMap((subject,subjectIndex)=>
+    subject.exams.flatMap((topic,index)=>hasFormat(topic,'quiz')?[key(majorIndex,subjectIndex,'quiz',index)]:[])
+  )));
+  const submitted=new Set();
+  const perfect=new Set();
+  for (const attempt of attempts) {
+    if (!validKeys.has(attempt.examKey)) continue;
+    submitted.add(attempt.examKey);
+    if (attempt.correct===true) perfect.add(attempt.examKey);
+  }
+  return {completed:submitted.size,perfect:perfect.size};
+}
+
+function needsProfile() {
+  return Boolean(account && (account.profileLoading || account.profileLoadFailed ||
+    !account.name || !account.birthDate || !account.alias || (cloudConfig && !account.hasRanking)));
+}
+
 function renderLeaderboards() {
   const uid=account.uid;
   view.innerHTML=backButton('Tài khoản','account')+intro('Bảng xếp hạng','So sánh tiến độ trắc nghiệm với những người tham gia.')+
@@ -1019,61 +1038,29 @@ function renderLeaderboards() {
   async function refresh() {
     const entries=await cloud.readLeaderboard();
     if (!panel.isConnected || account?.uid!==uid) return;
-    const own=entries.find(entry=>entry.uid===uid);
-    panel.innerHTML='<form class="auth-form">'+
-      (own?button('Đổi biệt danh','account:edit-profile','secondary'):'<label>Biệt danh hiển thị<input name="alias" maxlength="40" required></label>')+
-      '<p>Bảng xếp hạng hiển thị biệt danh, số đề đã nộp và số đề từng đạt điểm tuyệt đối. Dùng nút Cập nhật kết quả để đưa tiến độ mới lên bảng.</p>'+
-      '<div class="actions"><button class="primary" type="submit">'+(own?'Cập nhật kết quả':'Tham gia')+'</button>'+
-      (own?'<button class="secondary" type="button" id="leave-leaderboard">Rời bảng xếp hạng</button>':'')+
-      '</div></form><p role="status"></p>';
-    const form=panel.querySelector('form');
+    panel.innerHTML='<div class="actions">'+button('Đổi biệt danh','account:edit-profile','secondary')+
+      '<button class="primary" type="button" id="refresh-ranking">Cập nhật kết quả</button></div><p role="status"></p>';
+    const update=panel.querySelector('#refresh-ranking');
     const status=panel.querySelector('[role="status"]');
-    const leave=panel.querySelector('#leave-leaderboard');
-    async function change(action) {
-      const submit=form.querySelector('[type="submit"]');
-      submit.disabled=true;
-      if (leave) leave.disabled=true;
+    update.addEventListener('click',async ()=>{
+      if (update.disabled || account?.uid!==uid) return;
+      update.disabled=true;
       status.textContent='Đang cập nhật…';
       try {
-        await action();
+        const scores=rankingScores(await cloud.readAttempts(uid));
+        await cloud.updateRanking(uid,scores);
         await refresh();
       } catch {
-        status.textContent='Chưa cập nhật được bảng xếp hạng. Vui lòng thử lại.';
+        status.textContent='Chưa cập nhật được kết quả. Vui lòng thử lại.';
       } finally {
-        submit.disabled=false;
-        if (leave) leave.disabled=false;
+        update.disabled=false;
       }
-    }
-    form.addEventListener('submit',event=>{
-      event.preventDefault();
-      const alias=form.elements.alias?.value.trim();
-      if (!own && !alias) {
-        status.textContent='Hãy nhập biệt danh.';
-        return;
-      }
-      void change(async ()=>{
-        const attempts=await cloud.readAttempts(uid);
-        const validKeys=new Set(majors.flatMap((major,majorIndex)=>major.topics.flatMap((subject,subjectIndex)=>
-          subject.exams.flatMap((topic,index)=>hasFormat(topic,'quiz')?[key(majorIndex,subjectIndex,'quiz',index)]:[])
-        )));
-        const submitted=new Set();
-        const perfect=new Set();
-        for (const attempt of attempts) {
-          if (!validKeys.has(attempt.examKey)) continue;
-          submitted.add(attempt.examKey);
-          if (attempt.correct===true) perfect.add(attempt.examKey);
-        }
-        const scores={completed:submitted.size,perfect:perfect.size};
-        if (own) await cloud.updateRanking(uid,scores);
-        else await cloud.publishRanking(uid,{alias,...scores});
-      });
     });
-    leave?.addEventListener('click',()=>void change(()=>cloud.leaveRanking(uid)));
 
     for (const [metric,title] of [['completed','Số đề đã nộp'],['perfect','Số đề từng đạt điểm tuyệt đối']]) {
       const group=document.createElement('section');
       group.innerHTML='<h2>'+title+'</h2>';
-      const ranked=entries.filter(entry=>entry[metric]>0).sort((a,b)=>
+      const ranked=[...entries].sort((a,b)=>
         b[metric]-a[metric] || a.alias.localeCompare(b.alias,'vi'));
       if (!ranked.length) {
         group.insertAdjacentHTML('beforeend','<p>Chưa có kết quả.</p>');
@@ -1098,47 +1085,6 @@ function renderLeaderboards() {
   });
 }
 
-function renderRankingAlias(uid) {
-  if (!cloud || !uid) return;
-  view.insertAdjacentHTML('beforeend','<section class="panel activity" id="ranking-alias"><h2>Biệt danh bảng xếp hạng</h2><p role="status">Đang tải biệt danh…</p></section>');
-  const panel=view.querySelector('#ranking-alias');
-  cloud.readRanking(uid).then(entry=>{
-    if (!panel.isConnected || account?.uid!==uid) return;
-    if (!entry) {
-      panel.querySelector('[role="status"]').textContent='Bạn có thể chọn biệt danh khi tham gia bảng xếp hạng.';
-      return;
-    }
-    panel.innerHTML='<h2>Biệt danh bảng xếp hạng</h2><form class="auth-form">'+
-      '<label>Biệt danh<input name="alias" maxlength="40" required></label>'+
-      '<p role="status"></p><button type="submit" class="primary">Lưu biệt danh</button></form>';
-    const form=panel.querySelector('form');
-    const status=form.querySelector('[role="status"]');
-    const button=form.querySelector('[type="submit"]');
-    form.elements.alias.value=entry.alias;
-    form.addEventListener('submit',async event=>{
-      event.preventDefault();
-      if (button.disabled || account?.uid!==uid) return;
-      const alias=form.elements.alias.value.trim();
-      if (!alias) {
-        status.textContent='Hãy nhập biệt danh.';
-        return;
-      }
-      button.disabled=true;
-      status.textContent='Đang lưu…';
-      try {
-        await cloud.updateRanking(uid,{alias});
-        status.textContent='Đã lưu biệt danh.';
-      } catch {
-        status.textContent='Chưa lưu được biệt danh. Vui lòng thử lại.';
-      } finally {
-        button.disabled=false;
-      }
-    });
-  }).catch(()=>{
-    panel.querySelector('[role="status"]').textContent='Chưa tải được biệt danh. Hãy mở lại mục này để thử lại.';
-  });
-}
-
 function renderAccount(done) {
   const back=backButton('Tài khoản','account');
   if (accountView==='login') {
@@ -1150,19 +1096,25 @@ function renderAccount(done) {
     view.querySelector('#account-email').textContent=account.email;
     view.querySelector('#account-birth-date').textContent=account.birthDate ? account.birthDate.split('-').reverse().join('/') : 'Chưa cập nhật';
   } else if (accountView==='edit-profile') {
-    view.innerHTML=back+intro('Chỉnh sửa thông tin','Cập nhật họ và tên và ngày sinh của bạn.')+
+    const required=needsProfile();
+    view.innerHTML=(required?'':back)+intro(required?'Hoàn tất thông tin tài khoản':'Chỉnh sửa thông tin',
+      required?'Điền họ và tên, ngày sinh đầy đủ và biệt danh để tiếp tục. Bảng xếp hạng hiển thị biệt danh và số đề của bạn.':'Cập nhật thông tin tài khoản.')+
       '<form id="profile-edit" class="panel activity auth-form">'+
       '<label>Họ và tên<input name="fullName" autocomplete="name" maxlength="100" required></label>'+
-      '<label>Ngày sinh<input name="birthDate" type="date" autocomplete="bday"></label>'+
+      '<label>Ngày sinh<input name="birthDate" type="date" autocomplete="bday" required></label>'+
+      '<label>Biệt danh bảng xếp hạng<input name="alias" maxlength="40" required></label>'+
       '<p class="auth-error" role="alert"></p><p role="status"></p>'+
-      '<button class="primary" type="submit">Lưu thông tin</button></form>';
+      '<div class="actions"><button class="primary" type="submit">Lưu thông tin</button>'+
+      (required?button('Đăng xuất','logout','secondary'):'')+
+      (account.profileLoadFailed?button('Thử tải lại','retry-profile','secondary'):'')+'</div></form>';
     const form=view.querySelector('#profile-edit');
-    form.elements.fullName.value=account.name;
+    form.elements.fullName.value=account.name===account.email?'':account.name;
+    form.elements.alias.value=account.alias ?? '';
     form.elements.birthDate.value=account.birthDate ?? '';
     form.elements.birthDate.max=localDate();
     form.querySelector('[type="submit"]').disabled=Boolean(account.profileLoading || account.profileLoadFailed);
     if (account.profileLoading) form.querySelector('[role="status"]').textContent='Đang tải thông tin…';
-    renderRankingAlias(account.uid);
+    if (account.profileLoadFailed) form.querySelector('.auth-error').textContent='Chưa tải được hồ sơ. Hãy thử tải lại.';
   } else if (accountView==='password') {
     view.innerHTML=back+intro('Đổi mật khẩu','Nhập mật khẩu hiện tại và mật khẩu mới.')+
       '<form id="password-change" class="panel activity auth-form">'+
@@ -1220,29 +1172,43 @@ async function saveProfile(form) {
   const data=new FormData(form);
   const name=data.get('fullName').trim();
   const birthDate=data.get('birthDate');
+  const alias=data.get('alias').trim();
   error.textContent=status.textContent='';
   if (!name || name.length>100) {
     error.textContent='Hãy nhập họ và tên, tối đa 100 ký tự.';
     return;
   }
-  if (birthDate && (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || birthDate>localDate())) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || birthDate>localDate() || !Number.isFinite(Date.parse(birthDate)) || new Date(birthDate).toISOString().slice(0,10)!==birthDate) {
     error.textContent='Ngày sinh phải là ngày hợp lệ và không nằm trong tương lai.';
     return;
   }
+  if (!alias || alias.length>40) {
+    error.textContent='Hãy nhập biệt danh, tối đa 40 ký tự.';
+    return;
+  }
   const signedIn=account;
+  const required=needsProfile();
   submit.disabled=true;
   try {
     if (cloudConfig) {
-      await cloud.saveProfile(signedIn.uid,{name,birthDate});
+      const scores=signedIn.hasRanking ? null : rankingScores(await cloud.readAttempts(signedIn.uid));
+      if (account?.uid!==signedIn.uid) return;
+      await cloud.saveProfile(signedIn.uid,{name,birthDate},alias,scores);
       if (account?.uid!==signedIn.uid) return;
     } else {
       const accounts=readStorage(accountsKey,[]);
       const index=accounts.findIndex(item=>item.email===signedIn.email);
       if (index<0) throw new Error('Missing local account');
-      accounts[index]={...accounts[index],name,birthDate};
+      accounts[index]={...accounts[index],name,birthDate,alias};
       localStorage.setItem(accountsKey,JSON.stringify(accounts));
     }
-    Object.assign(account,{name,birthDate});
+    Object.assign(account,{name,birthDate,alias,hasRanking:Boolean(cloudConfig)});
+    if (required && form.isConnected) {
+      accountView='menu';
+      render();
+      view.querySelector('h1')?.focus();
+      return;
+    }
     document.querySelector('.profile b').textContent=name;
     document.querySelector('.avatar').textContent=name.slice(0,1).toUpperCase();
     status.textContent='Đã lưu thông tin.';
@@ -1254,28 +1220,20 @@ async function saveProfile(form) {
 }
 
 function loadCloudProfile(uid) {
-  cloud.readProfile(uid).then(profile=>{
+  Promise.all([cloud.readProfile(uid),cloud.readRanking(uid)]).then(([profile,ranking])=>{
     if (account?.uid!==uid) return;
     if (profile) Object.assign(account,profile);
+    account.alias=ranking?.alias ?? '';
+    account.hasRanking=Boolean(ranking);
     account.profileLoadFailed=false;
-    account.profileLoading=false;
-    if (page==='account' && accountView==='profile') render();
-    const form=view.querySelector('#profile-edit');
-    if (form) {
-      form.elements.fullName.value=account.name;
-      form.elements.birthDate.value=account.birthDate ?? '';
-      form.querySelector('[role="status"]').textContent='';
-      form.querySelector('[type="submit"]').disabled=false;
-    }
   }).catch(()=>{
+    if (account?.uid===uid) account.profileLoadFailed=true;
+  }).finally(()=>{
     if (account?.uid!==uid) return;
     account.profileLoading=false;
-    account.profileLoadFailed=true;
-    const form=view.querySelector('#profile-edit');
-    if (form) {
-      form.querySelector('[role="status"]').textContent='';
-      form.querySelector('.auth-error').textContent='Chưa tải được thông tin hồ sơ. Hãy mở lại mục này để thử lại.';
-    }
+    if (!needsProfile() && page==='account' && accountView==='edit-profile') accountView='menu';
+    render();
+    if (needsProfile()) view.querySelector('h1')?.focus();
   });
 }
 
@@ -1393,6 +1351,10 @@ const contactAnnouncement = `
   </section>`;
 
 function render() {
+  if (needsProfile()) {
+    page='account';
+    accountView='edit-profile';
+  }
   document.querySelector('#crumb').textContent = pages.find(item=>item[0]===page)[1];
   for (const item of nav.querySelectorAll('button')) {
     if (item.dataset.action===page) item.setAttribute('aria-current','page');
@@ -1499,6 +1461,15 @@ document.addEventListener('click',event=>{
   const control=event.target.closest('button[data-action]');
   if (!control) return;
   const [action,arg]=control.dataset.action.split(':');
+  if (needsProfile() && action!=='logout') {
+    if (action==='retry-profile' && account.uid && !account.profileLoading) {
+      account.profileLoading=true;
+      account.profileLoadFailed=false;
+      render();
+      loadCloudProfile(account.uid);
+    }
+    return;
+  }
   const form=view.querySelector('#exam');
   if (form) {
     if (action==='continue') view.querySelector('dialog')?.close();

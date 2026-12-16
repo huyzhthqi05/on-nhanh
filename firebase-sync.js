@@ -5,7 +5,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, setDoc, writeBatch, getDocs, getDocsFromServer, deleteDoc, getDocFromServer, updateDoc
+  collection, doc, onSnapshot, setDoc, writeBatch, getDocs, getDocsFromServer, getDocFromServer, updateDoc, runTransaction
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export function connect(config) {
@@ -38,7 +38,16 @@ export function connect(config) {
       const snapshot = await getDocFromServer(doc(db, 'users', uid));
       return snapshot.exists() ? snapshot.data() : null;
     },
-    saveProfile: (uid, profile) => setDoc(doc(db, 'users', uid), profile),
+    saveProfile(uid, profile, alias, initialScores) {
+      const profileRef = doc(db, 'users', uid);
+      const rankingRef = doc(db, 'leaderboards', uid);
+      return runTransaction(db, async transaction => {
+        const ranking = await transaction.get(rankingRef);
+        transaction.set(profileRef, profile);
+        if (ranking.exists()) transaction.update(rankingRef, {alias});
+        else transaction.set(rankingRef, {completed:0, perfect:0, ...initialScores, alias});
+      });
+    },
     async readLeaderboard() {
       const snapshot = await getDocs(collection(db, 'leaderboards'));
       return snapshot.docs.map(entry => ({...entry.data(), uid:entry.id}));
@@ -52,8 +61,6 @@ export function connect(config) {
       return snapshot.exists() ? snapshot.data() : null;
     },
     updateRanking: (uid, fields) => updateDoc(doc(db, 'leaderboards', uid), fields),
-    publishRanking: (uid, entry) => setDoc(doc(db, 'leaderboards', uid), entry),
-    leaveRanking: uid => deleteDoc(doc(db, 'leaderboards', uid)),
     save: (uid, attempt) => setDoc(doc(attempts(uid), crypto.randomUUID()), attempt),
     importProgress(uid, records) {
       const batch = writeBatch(db);
