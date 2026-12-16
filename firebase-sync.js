@@ -5,7 +5,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, setDoc, writeBatch
+  collection, doc, onSnapshot, setDoc, writeBatch, getDocs, getDocsFromServer, deleteDoc
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export function connect(config) {
@@ -34,6 +34,16 @@ export function connect(config) {
     watch: (uid, callback, error) => onSnapshot(attempts(uid), {includeMetadataChanges:true}, snapshot => {
       callback(snapshot.docs.map(item => item.data()), snapshot.metadata);
     }, error),
+    async readLeaderboard() {
+      const snapshot = await getDocs(collection(db, 'leaderboards'));
+      return snapshot.docs.map(entry => ({...entry.data(), uid:entry.id}));
+    },
+    async readAttempts(uid) {
+      const snapshot = await getDocsFromServer(attempts(uid));
+      return snapshot.docs.map(entry => entry.data());
+    },
+    publishRanking: (uid, entry) => setDoc(doc(db, 'leaderboards', uid), entry),
+    leaveRanking: uid => deleteDoc(doc(db, 'leaderboards', uid)),
     save: (uid, attempt) => setDoc(doc(attempts(uid), crypto.randomUUID()), attempt),
     importProgress(uid, records) {
       const batch = writeBatch(db);

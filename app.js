@@ -1006,6 +1006,96 @@ function authScreen() {
     '<p class="auth-error" role="alert"></p><button class="primary" type="submit">Đăng nhập</button></form>';
 }
 
+function renderLeaderboards() {
+  const uid=account.uid;
+  view.innerHTML=backButton('Tài khoản','account')+intro('Bảng xếp hạng','So sánh tiến độ trắc nghiệm với những người tham gia.')+
+    '<section class="panel activity" id="leaderboard"><p role="status">Đang tải bảng xếp hạng…</p></section>';
+  const panel=view.querySelector('#leaderboard');
+  if (!cloud || !uid) {
+    panel.firstElementChild.textContent='Bảng xếp hạng dùng tài khoản Firebase để đồng bộ giữa các thiết bị.';
+    return;
+  }
+
+  async function refresh() {
+    const entries=await cloud.readLeaderboard();
+    if (!panel.isConnected || account?.uid!==uid) return;
+    const own=entries.find(entry=>entry.uid===uid);
+    panel.innerHTML='<form class="auth-form"><label>Biệt danh hiển thị<input name="alias" maxlength="40" required></label>'+
+      '<p>Bảng xếp hạng hiển thị biệt danh, số đề đã nộp và số đề từng đạt điểm tuyệt đối. Dùng nút Cập nhật kết quả để đưa tiến độ mới lên bảng.</p>'+
+      '<div class="actions"><button class="primary" type="submit">'+(own?'Cập nhật kết quả':'Tham gia')+'</button>'+
+      (own?'<button class="secondary" type="button" id="leave-leaderboard">Rời bảng xếp hạng</button>':'')+
+      '</div></form><p role="status"></p>';
+    const form=panel.querySelector('form');
+    const status=panel.querySelector('[role="status"]');
+    form.elements.alias.value=own?.alias ?? '';
+    const leave=panel.querySelector('#leave-leaderboard');
+    async function change(action) {
+      const submit=form.querySelector('[type="submit"]');
+      submit.disabled=true;
+      if (leave) leave.disabled=true;
+      status.textContent='Đang cập nhật…';
+      try {
+        await action();
+        await refresh();
+      } catch {
+        status.textContent='Chưa cập nhật được bảng xếp hạng. Vui lòng thử lại.';
+      } finally {
+        submit.disabled=false;
+        if (leave) leave.disabled=false;
+      }
+    }
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      const alias=form.elements.alias.value.trim();
+      if (!alias) {
+        status.textContent='Hãy nhập biệt danh.';
+        return;
+      }
+      void change(async ()=>{
+        const attempts=await cloud.readAttempts(uid);
+        const validKeys=new Set(majors.flatMap((major,majorIndex)=>major.topics.flatMap((subject,subjectIndex)=>
+          subject.exams.flatMap((topic,index)=>hasFormat(topic,'quiz')?[key(majorIndex,subjectIndex,'quiz',index)]:[])
+        )));
+        const submitted=new Set();
+        const perfect=new Set();
+        for (const attempt of attempts) {
+          if (!validKeys.has(attempt.examKey)) continue;
+          submitted.add(attempt.examKey);
+          if (attempt.correct===true) perfect.add(attempt.examKey);
+        }
+        await cloud.publishRanking(uid,{alias,completed:submitted.size,perfect:perfect.size});
+      });
+    });
+    leave?.addEventListener('click',()=>void change(()=>cloud.leaveRanking(uid)));
+
+    for (const [metric,title] of [['completed','Số đề đã nộp'],['perfect','Số đề từng đạt điểm tuyệt đối']]) {
+      const group=document.createElement('section');
+      group.innerHTML='<h2>'+title+'</h2>';
+      const ranked=entries.filter(entry=>entry[metric]>0).sort((a,b)=>
+        b[metric]-a[metric] || a.alias.localeCompare(b.alias,'vi'));
+      if (!ranked.length) {
+        group.insertAdjacentHTML('beforeend','<p>Chưa có kết quả.</p>');
+      } else {
+        const list=document.createElement('ol');
+        const number=new Intl.NumberFormat('vi-VN');
+        let rank=0;
+        ranked.forEach((entry,index)=>{
+          if (entry[metric]!==ranked[index-1]?.[metric]) rank=index+1;
+          const item=document.createElement('li');
+          item.value=rank;
+          item.textContent=entry.alias+(entry.uid===uid?' (Bạn)':'')+' — '+number.format(entry[metric])+' đề';
+          list.append(item);
+        });
+        group.append(list);
+      }
+      panel.append(group);
+    }
+  }
+  refresh().catch(()=>{
+    if (panel.isConnected) panel.firstElementChild.textContent='Chưa tải được bảng xếp hạng. Hãy mở lại mục này để thử lại.';
+  });
+}
+
 function renderAccount(done) {
   const back=backButton('Tài khoản','account');
   if (accountView==='login') {
@@ -1023,6 +1113,8 @@ function renderAccount(done) {
       '<label>Nhập lại mật khẩu mới<input name="confirm" type="password" autocomplete="new-password" minlength="6" maxlength="128" required></label>'+
       '<p>Mật khẩu mới cần ít nhất 6 ký tự.</p><p class="auth-error" role="alert"></p><p role="status"></p>'+
       '<button class="primary" type="submit">Lưu mật khẩu mới</button></form>';
+  } else if (accountView==='leaderboard') {
+    renderLeaderboards();
   } else if (accountView==='progress') {
     const importButton = cloud && legacyProgress().length ? button('Nhập tiến độ từ trình duyệt này','import-progress','secondary') : '';
     view.innerHTML = back+intro('Tiến độ học tập','Xem số đề trắc nghiệm đã nộp theo từng ngành.')+syncLabel()+importButton+stats(done)+'<section class="panel"><h2>Kết quả theo ngành</h2>'+majors.map((major,index)=>{
@@ -1051,6 +1143,7 @@ function renderAccount(done) {
       '<div class="cards">'+card('Hồ sơ','Xem tên và email đăng ký','Xem hồ sơ','account:profile','user')+
       card('Đổi mật khẩu','Cập nhật mật khẩu đăng nhập','Đổi mật khẩu','account:password','user')+
       card('Đăng xuất','Kết thúc phiên đăng nhập trên trình duyệt này','Đăng xuất','logout','user')+
+      card('Bảng xếp hạng','Xem thứ hạng theo kết quả trắc nghiệm','Xem bảng xếp hạng','account:leaderboard','chart')+
       card('Tiến độ','Theo dõi số đề đã nộp theo ngành','Xem tiến độ','account:progress','chart')+'</div>';
   }
 }
