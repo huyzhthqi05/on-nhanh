@@ -741,6 +741,12 @@ const majors = [
         ["GDP=900, khấu hao=50. Tính NDP.", ["850", "870", "880", "860"], 0, "GDP − khấu hao = 850"],
         ["C=400, I=120, G=150, X=90, IM=60. Tính GDP.", ["700", "690", "720", "730"], 0, "400 + 120 + 150 + 90 − IM = 700"],
         ["GDP=900, khấu hao=60. Tính NDP.", ["830", "840", "870", "860"], 1, "GDP − khấu hao = 840"]
+      ], shortQuestions:[
+        ["Vì sao không cộng riêng bột mì đã dùng làm bánh vào GDP?", "Giá bánh đã gồm giá trị bột. Cộng thêm bột sẽ tính trùng."],
+        ["Xe cũ bán lại có làm tăng GDP kỳ này?", "Giá xe không tính lại. Dịch vụ môi giới mới phát sinh được tính."],
+        ["Hàng sản xuất nhưng chưa bán được ghi thế nào?", "Phần tăng tồn kho được tính vào đầu tư của kỳ sản xuất."],
+        ["Vì sao phải trừ nhập khẩu khi tính GDP?", "C, I và G có thể chứa hàng ngoại. Trừ IM để chỉ giữ sản phẩm trong nước."],
+        ["Trợ cấp thất nghiệp có thuộc G không?", "Không. Đây là chuyển nhượng, không phải khoản mua sản phẩm hiện tại."]
       ]},
       {title:"ECO 152 · Giá cả và tăng trưởng", quizQuestions:[
         ["Tỷ số GDP danh nghĩa trên GDP thực nhân 100. Đây là khái niệm nào?", ["GDP danh nghĩa", "Chỉ số giảm phát GDP", "CPI", "GDP thực"], 1, "Chỉ số giảm phát GDP"],
@@ -763,6 +769,12 @@ const majors = [
         ["GDP thực từ 500 lên 550. Tăng bao nhiêu %?", ["12", "14", "10", "8"], 2, "Mức tăng / 500 × 100 = 10"],
         ["Giỏ gốc giá 200, nay giá 260. Tính CPI.", ["130", "250", "270", "290"], 0, "CPI = 260 ÷ 200 × 100 = 130."],
         ["GDP thực từ 500 lên 560. Tăng bao nhiêu %?", ["18", "12", "16", "14"], 1, "Mức tăng / 500 × 100 = 12"]
+      ], shortQuestions:[
+        ["GDP danh nghĩa tăng có chắc sản lượng tăng?", "Không. Giá tăng đủ mạnh có thể làm GDP danh nghĩa tăng dù sản lượng giảm."],
+        ["CPI từ 120 lên 126 có nghĩa gì?", "Giỏ hàng đắt hơn kỳ trước 6/120 = 5%, cao hơn năm gốc 26%."],
+        ["Giảm lạm phát khác giảm phát thế nào?", "Giảm lạm phát là tốc độ tăng giá chậm lại. Giảm phát là mức giá chung giảm."],
+        ["Giá điện thoại nhập khẩu tăng ảnh hưởng chỉ số nào trực tiếp?", "CPI nếu có trong giỏ. Chỉ số giảm phát GDP loại hàng nhập khẩu."],
+        ["Khi nào tiền lương thực tế giảm?", "Khi lương danh nghĩa tăng chậm hơn mức giá chung."]
       ]},
       {title:"ECO 152 · Lao động", quizQuestions:[
         ["Tình trạng mất việc do tổng cầu suy giảm trong suy thoái. Đây là khái niệm nào?", ["Lực lượng lao động", "Thất nghiệp tạm thời", "Thất nghiệp chu kỳ", "Người thất nghiệp"], 2, "Thất nghiệp chu kỳ"],
@@ -785,6 +797,12 @@ const majors = [
         ["Có 350 người đi làm và 50 người thất nghiệp. Lực lượng lao động là bao nhiêu?", ["430", "400", "410", "390"], 1, "350 + U = 400"],
         ["Lực lượng lao động 500, thất nghiệp 60. Tỷ lệ thất nghiệp (%)?", ["18", "12", "14", "16"], 1, "U / 500 × 100 = 12"],
         ["Có 350 người đi làm và 60 người thất nghiệp. Lực lượng lao động là bao nhiêu?", ["410", "400", "440", "420"], 0, "350 + U = 410"]
+      ], shortQuestions:[
+        ["Người bỏ tìm việc có được tính là thất nghiệp?", "Theo định nghĩa chuẩn trong bài, họ ra khỏi lực lượng lao động."],
+        ["Vì sao toàn dụng lao động vẫn có thất nghiệp?", "Vẫn có người chuyển việc và người có kỹ năng chưa phù hợp."],
+        ["Sinh viên làm thêm có thuộc lực lượng lao động?", "Có, nếu đáp ứng tiêu chí có việc làm trong kỳ khảo sát."],
+        ["Đào tạo lại phù hợp loại thất nghiệp nào?", "Thất nghiệp cơ cấu vì đào tạo giúp kỹ năng phù hợp nhu cầu tuyển dụng."],
+        ["Tỷ lệ thất nghiệp giảm có chắc số việc tăng?", "Không. Một số người thất nghiệp có thể ngừng tìm việc."]
       ]},
       {title:"ECO 152 · Tiêu dùng và tiết kiệm", quizQuestions:[
         ["Mức chi tiêu của hộ khi thu nhập khả dụng bằng 0. Đây là khái niệm nào?", ["Tiêu dùng tự định", "MPS", "Thu nhập khả dụng", "MPC"], 0, "Tiêu dùng tự định"],
@@ -807,6 +825,12 @@ const majors = [
         ["Yd=300, C=250. Tính S.", ["60", "50", "70", "80"], 1, "Yd − C = 50"],
         ["C=60+0,8Yd. Nếu Yd=60 thì C bằng bao nhiêu?", ["138", "118", "108", "98"], 2, "60 + 0,8 × Yd = 108"],
         ["Yd=300, C=260. Tính S.", ["50", "40", "70", "60"], 1, "Yd − C = 40"]
+      ], shortQuestions:[
+        ["Vì sao MPC + MPS = 1?", "Mỗi đồng thu nhập khả dụng tăng thêm được chia cho tiêu dùng và tiết kiệm."],
+        ["Tiết kiệm âm được tài trợ thế nào?", "Hộ có thể vay hoặc dùng tài sản đã tích lũy."],
+        ["MPC khác APC ở đâu?", "MPC = ΔC/ΔYd đo thay đổi biên. APC = C/Yd đo tỷ trọng bình quân."],
+        ["Thuế khoán tăng 10 với MPC 0,8 tác động ban đầu ra sao?", "Ở Y cố định, Yd giảm 10, C giảm 8 và S giảm 2."],
+        ["Hàm C dịch lên khi nào?", "Khi tiêu dùng tự định tăng, hộ chi nhiều hơn tại cùng Yd."]
       ]},
       {title:"ECO 152 · Cân bằng hàng hóa", quizQuestions:[
         ["Tổng C + I + G + X − IM theo kế hoạch. Đây là khái niệm nào?", ["Khuynh hướng đầu tư biên", "Tồn kho ngoài dự kiến tăng", "Sản lượng cân bằng", "Chi tiêu dự kiến"], 3, "Chi tiêu dự kiến"],
@@ -829,6 +853,12 @@ const majors = [
         ["Y=500, AE=450. Tồn kho ngoài dự kiến tăng bao nhiêu?", ["50", "60", "80", "40"], 0, "Y − AE = 50"],
         ["AE=60+0,75Y. Tính Y cân bằng.", ["270", "240", "250", "260"], 1, "Chi tự định / (1 − 0,75) = 240"],
         ["Y=500, AE=460. Tồn kho ngoài dự kiến tăng bao nhiêu?", ["40", "70", "50", "60"], 0, "Y − AE = 40"]
+      ], shortQuestions:[
+        ["Nếu AE lớn hơn Y, doanh nghiệp sẽ làm gì?", "Tồn kho giảm ngoài dự kiến, tạo động lực tăng sản xuất."],
+        ["Vì sao số nhân có thể lớn hơn 1?", "Chi tiêu ban đầu tạo thu nhập, từ đó phát sinh thêm nhiều vòng tiêu dùng."],
+        ["Tăng MPS tác động đến số nhân thế nào?", "Ở mô hình đơn giản k = 1/MPS, nên MPS tăng làm k giảm."],
+        ["Y cân bằng có luôn là Y tiềm năng?", "Không. Chi tiêu dự kiến có thể bằng sản lượng ở mức thấp hơn tiềm năng."],
+        ["Vì sao nhập khẩu làm số nhân nhỏ đi?", "Một phần chi tăng thêm mua sản phẩm nước ngoài nên tạo ít thu nhập trong nước hơn."]
       ]},
       {title:"ECO 152 · Chính sách tài khóa", quizQuestions:[
         ["Tình trạng chi mua của chính phủ lớn hơn thuế ròng. Đây là khái niệm nào?", ["Tài khóa mở rộng", "Tài khóa thắt chặt", "Thuế suất biên", "Thâm hụt ngân sách"], 3, "Thâm hụt ngân sách"],
@@ -851,6 +881,12 @@ const majors = [
         ["Số nhân G bằng 3. Tăng G thêm 50 làm Y tăng bao nhiêu?", ["150", "140", "180", "160"], 0, "3 × ΔG = 150"],
         ["T=20+0,2Y. Với Y=560, thuế bằng bao nhiêu?", ["162", "132", "142", "152"], 1, "20 + 0,2 × Y = 132"],
         ["Số nhân G bằng 3. Tăng G thêm 60 làm Y tăng bao nhiêu?", ["170", "200", "180", "210"], 2, "3 × ΔG = 180"]
+      ], shortQuestions:[
+        ["Giảm thuế kích cầu qua kênh nào?", "Yd tăng làm C tăng, kéo chi dự kiến và sản lượng cân bằng tăng."],
+        ["Vì sao kT thường âm?", "Thuế tăng làm giảm Yd và tiêu dùng khi MPC dương."],
+        ["Phân biệt thâm hụt với nợ công.", "Thâm hụt là dòng thiếu hụt trong kỳ. Nợ công là số dư tại một thời điểm."],
+        ["Tăng G và T khoán bằng nhau có tác động gì?", "Trong mô hình đóng, I cố định và giá cố định, kG + kT = 1 nên Y tăng bằng ΔG."],
+        ["Ví dụ về ổn định tự động?", "Khi thu nhập giảm, thuế theo thu nhập giảm, hạn chế mức giảm Yd."]
       ]},
       {title:"ECO 152 · Tiền tệ và ngân hàng", quizQuestions:[
         ["Tỷ số giữa cung tiền và tiền cơ sở. Đây là khái niệm nào?", ["Nghiệp vụ thị trường mở", "Tiền cơ sở", "Dự trữ bắt buộc", "Số nhân tiền"], 3, "Số nhân tiền"],
@@ -873,6 +909,12 @@ const majors = [
         ["Tiền cơ sở 50, số nhân tiền 5. Tính cung tiền.", ["240", "260", "270", "250"], 3, "5 × tiền cơ sở = 250"],
         ["Tiền gửi 1.000, dự trữ bắt buộc 60%. Tính số tiền phải dự trữ.", ["620", "610", "590", "600"], 3, "1.000 × tỷ lệ dự trữ = 600"],
         ["Tiền cơ sở 60, số nhân tiền 5. Tính cung tiền.", ["310", "290", "300", "330"], 2, "5 × tiền cơ sở = 300"]
+      ], shortQuestions:[
+        ["Ngân hàng trung ương bán trái phiếu có tác động gì?", "Khi các yếu tố khác giữ nguyên, tiền cơ sở giảm và lãi suất chịu áp lực tăng."],
+        ["Vì sao giữ tiền mặt làm giảm khả năng tạo tiền gửi?", "Tiền giữ ngoài ngân hàng không quay lại làm cơ sở cho vòng cho vay tiếp theo."],
+        ["Cầu tiền thay đổi thế nào khi Y tăng?", "Ở cùng lãi suất, nhu cầu giao dịch tăng nên cầu tiền thường tăng."],
+        ["Khi nào dùng m = 1/rr?", "Mô hình không có tiền mặt ngoài ngân hàng và không có dự trữ vượt mức."],
+        ["Vì sao lãi suất cao làm giảm cầu tiền?", "Giữ tiền không sinh lãi khiến người giữ bỏ lỡ thu nhập lãi lớn hơn."]
       ]},
       {title:"ECO 152 · Mô hình IS–LM", quizQuestions:[
         ["Hiện tượng đầu tư tư nhân giảm do lãi suất tăng sau khi chính phủ tăng chi. Đây là khái niệm nào?", ["Đường LM", "Bẫy thanh khoản", "Giao điểm IS và LM", "Hiệu ứng lấn át"], 3, "Hiệu ứng lấn át"],
@@ -895,6 +937,12 @@ const majors = [
         ["LM có Y=200+20r. Tính Y khi r=50 (đơn vị điểm %).", ["1190", "1200", "1220", "1210"], 1, "200 + 20r = 1200"],
         ["IS có Y=900−10r. Tính Y khi r=60 (đơn vị điểm %).", ["310", "330", "300", "290"], 2, "900 − 10r = 300"],
         ["LM có Y=200+20r. Tính Y khi r=60 (đơn vị điểm %).", ["1400", "1430", "1410", "1390"], 0, "200 + 20r = 1400"]
+      ], shortQuestions:[
+        ["Vì sao IS dốc xuống?", "r tăng làm I giảm, kéo chi dự kiến và Y cân bằng giảm."],
+        ["Vì sao LM thường dốc lên?", "Y tăng làm cầu tiền tăng. Với cung tiền thực cố định, r phải tăng để cân bằng."],
+        ["Tăng G làm đường nào dịch chuyển?", "IS dịch phải. Nếu cung tiền thực và hàm cầu tiền giữ nguyên thì LM không đổi."],
+        ["Cung tiền thực tăng làm cân bằng thay đổi thế nào?", "LM dịch phải, r giảm và Y tăng trong trường hợp thông thường."],
+        ["Vẽ giao điểm IS–LM như thế nào?", "Đặt Y trên trục ngang, r trên trục đứng. Lấy hai điểm mỗi đường rồi nối và chiếu giao điểm lên hai trục."]
       ]},
       {title:"ECO 152 · Tổng cầu và tổng cung", quizQuestions:[
         ["Giá chung tăng do cú sốc bất lợi từ chi phí đầu vào. Đây là khái niệm nào?", ["Sản lượng tiềm năng", "Lạm phát chi phí đẩy", "Lạm phát cầu kéo", "Tổng cung ngắn hạn"], 1, "Lạm phát chi phí đẩy"],
@@ -917,6 +965,12 @@ const majors = [
         ["AD có Y=1.000−2P. Khi P tăng 50 đơn vị, lượng cầu giảm bao nhiêu?", ["130", "100", "120", "90"], 1, "2 × mức tăng P = 100"],
         ["Y tiềm năng 800, Y thực tế 760. Thiếu hụt sản lượng bao nhiêu?", ["70", "50", "60", "40"], 3, "800 − Y thực tế = 40"],
         ["AD có Y=1.000−2P. Khi P tăng 60 đơn vị, lượng cầu giảm bao nhiêu?", ["130", "120", "110", "150"], 1, "2 × mức tăng P = 120"]
+      ], shortQuestions:[
+        ["Giá dầu tăng mạnh có thể gây hậu quả gì?", "SRAS dịch trái, giá tăng và sản lượng giảm nếu AD giữ nguyên."],
+        ["Phân biệt dịch chuyển AD và di chuyển dọc AD.", "Thay đổi P gây di chuyển dọc đường. Thay đổi chi tự định gây dịch chuyển đường."],
+        ["Vì sao LRAS thẳng đứng trong mô hình chuẩn?", "Sản lượng dài hạn do nguồn lực và công nghệ quyết định, độc lập với mức giá chung."],
+        ["Khoảng cách suy thoái xuất hiện khi nào?", "Khi Y thực tế thấp hơn Y tiềm năng. Độ thiếu hụt là Y tiềm năng trừ Y thực tế."],
+        ["Năng suất tăng tác động đến tổng cung thế nào?", "Chi phí đơn vị có thể giảm và năng lực sản xuất tăng, làm tổng cung dịch phải."]
       ]},
       {title:"ECO 152 · Kinh tế mở", quizQuestions:[
         ["Lượng nhập khẩu tăng thêm khi thu nhập tăng một đơn vị. Đây là khái niệm nào?", ["Rò rỉ", "Bơm vào", "Khuynh hướng nhập khẩu biên", "Nội tệ mất giá"], 2, "Khuynh hướng nhập khẩu biên"],
@@ -939,6 +993,12 @@ const majors = [
         ["IM=30+0,1Y. Nếu Y=650 thì IM bằng bao nhiêu?", ["125", "105", "85", "95"], 3, "30 + 0,1 × Y = 95"],
         ["X=180, IM=60. Tính NX.", ["120", "110", "140", "150"], 0, "180 − IM = 120"],
         ["IM=30+0,1Y. Nếu Y=660 thì IM bằng bao nhiêu?", ["116", "96", "86", "106"], 1, "30 + 0,1 × Y = 96"]
+      ], shortQuestions:[
+        ["Khi nào nền kinh tế nhập siêu?", "Khi IM lớn hơn X nên NX âm."],
+        ["Thu nhập trong nước tăng ảnh hưởng NX ra sao?", "Với X cố định và MPM dương, IM tăng nên NX giảm."],
+        ["Tỷ giá VND/USD tăng nghĩa là gì?", "Cần nhiều đồng hơn để mua một USD, tức VND giảm giá so với USD."],
+        ["Vì sao nội tệ giảm giá chưa chắc cải thiện NX ngay?", "Giá nhập khẩu tăng trước khi lượng mua bán điều chỉnh do hợp đồng và độ trễ."],
+        ["Xuất khẩu tăng khác gì với nhập khẩu giảm cùng lượng trong AE?", "Cả hai làm AE tăng cùng lượng ở Y cho trước nếu thay đổi là tự định."]
       ]},
       {title:"ECO 152 · Luyện tổng hợp 01", quizQuestions:[
         ["Khoản trợ cấp không đổi lấy sản phẩm hiện tại. Đây là khái niệm nào?", ["GNI", "NDP", "GDP", "Chuyển nhượng"], 3, "Chuyển nhượng"],
@@ -951,6 +1011,10 @@ const majors = [
         ["IS có Y=900−10r. Tính Y khi r=20 (đơn vị điểm %).", ["720", "730", "700", "690"], 2, "900 − 10r = 700"],
         ["Giá chung tăng do cú sốc bất lợi từ chi phí đầu vào. Đây là khái niệm nào?", ["Sản lượng tiềm năng", "Lạm phát chi phí đẩy", "Lạm phát cầu kéo", "Tổng cung ngắn hạn"], 1, "Lạm phát chi phí đẩy"],
         ["X=180, IM=20. Tính NX.", ["150", "180", "170", "160"], 3, "180 − IM = 160"]
+      ], shortQuestions:[
+        ["Vì sao không cộng riêng bột mì đã dùng làm bánh vào GDP?", "Giá bánh đã gồm giá trị bột. Cộng thêm bột sẽ tính trùng."],
+        ["Giảm thuế kích cầu qua kênh nào?", "Yd tăng làm C tăng, kéo chi dự kiến và sản lượng cân bằng tăng."],
+        ["Vì sao IS dốc xuống?", "r tăng làm I giảm, kéo chi dự kiến và Y cân bằng giảm."]
       ]},
       {title:"ECO 152 · Luyện tổng hợp 02", quizQuestions:[
         ["GDP cộng thu nhập sơ cấp ròng từ nước ngoài. Đây là khái niệm nào?", ["GDP", "Đầu tư gộp", "GNI", "Chuyển nhượng"], 2, "GNI"],
@@ -963,6 +1027,10 @@ const majors = [
         ["LM có Y=200+20r. Tính Y khi r=20 (đơn vị điểm %).", ["610", "600", "630", "620"], 1, "200 + 20r = 600"],
         ["Quan hệ giữa mức giá và lượng sản phẩm trong nước được dự định mua. Đây là khái niệm nào?", ["Lạm phát chi phí đẩy", "Sản lượng tiềm năng", "Tổng cung ngắn hạn", "Tổng cầu"], 3, "Tổng cầu"],
         ["IM=30+0,1Y. Nếu Y=620 thì IM bằng bao nhiêu?", ["92", "122", "82", "112"], 0, "30 + 0,1 × Y = 92"]
+      ], shortQuestions:[
+        ["Xe cũ bán lại có làm tăng GDP kỳ này?", "Giá xe không tính lại. Dịch vụ môi giới mới phát sinh được tính."],
+        ["Vì sao kT thường âm?", "Thuế tăng làm giảm Yd và tiêu dùng khi MPC dương."],
+        ["Vì sao LM thường dốc lên?", "Y tăng làm cầu tiền tăng. Với cung tiền thực cố định, r phải tăng để cân bằng."]
       ]},
       {title:"ECO 152 · Luyện tổng hợp 03", quizQuestions:[
         ["Giá trị sản phẩm trong nước sau khi trừ khấu hao khỏi GDP. Đây là khái niệm nào?", ["Đầu tư gộp", "Chuyển nhượng", "GNI", "NDP"], 3, "NDP"],
@@ -975,6 +1043,10 @@ const majors = [
         ["IS có Y=900−10r. Tính Y khi r=30 (đơn vị điểm %).", ["610", "590", "600", "620"], 2, "900 − 10r = 600"],
         ["Giá chung tăng do tổng cầu mở rộng khi cung ngắn hạn dốc lên. Đây là khái niệm nào?", ["Sản lượng tiềm năng", "Tổng cung ngắn hạn", "Lạm phát cầu kéo", "Lạm phát chi phí đẩy"], 2, "Lạm phát cầu kéo"],
         ["X=180, IM=30. Tính NX.", ["150", "140", "180", "170"], 0, "180 − IM = 150"]
+      ], shortQuestions:[
+        ["Hàng sản xuất nhưng chưa bán được ghi thế nào?", "Phần tăng tồn kho được tính vào đầu tư của kỳ sản xuất."],
+        ["Phân biệt thâm hụt với nợ công.", "Thâm hụt là dòng thiếu hụt trong kỳ. Nợ công là số dư tại một thời điểm."],
+        ["Tăng G làm đường nào dịch chuyển?", "IS dịch phải. Nếu cung tiền thực và hàm cầu tiền giữ nguyên thì LM không đổi."]
       ]},
       {title:"ECO 152 · Luyện tổng hợp 04", quizQuestions:[
         ["Khoản chi hình thành vốn cố định và phần tăng tồn kho trong mô hình đơn giản. Đây là khái niệm nào?", ["GDP", "GNI", "Chuyển nhượng", "Đầu tư gộp"], 3, "Đầu tư gộp"],
@@ -987,6 +1059,10 @@ const majors = [
         ["LM có Y=200+20r. Tính Y khi r=30 (đơn vị điểm %).", ["820", "790", "810", "800"], 3, "200 + 20r = 800"],
         ["Mức sản lượng bền vững tại tỷ lệ thất nghiệp tự nhiên. Đây là khái niệm nào?", ["Tổng cầu", "Tổng cung ngắn hạn", "Sản lượng tiềm năng", "Lạm phát chi phí đẩy"], 2, "Sản lượng tiềm năng"],
         ["IM=30+0,1Y. Nếu Y=630 thì IM bằng bao nhiêu?", ["123", "113", "103", "93"], 3, "30 + 0,1 × Y = 93"]
+      ], shortQuestions:[
+        ["Vì sao phải trừ nhập khẩu khi tính GDP?", "C, I và G có thể chứa hàng ngoại. Trừ IM để chỉ giữ sản phẩm trong nước."],
+        ["Tăng G và T khoán bằng nhau có tác động gì?", "Trong mô hình đóng, I cố định và giá cố định, kG + kT = 1 nên Y tăng bằng ΔG."],
+        ["Cung tiền thực tăng làm cân bằng thay đổi thế nào?", "LM dịch phải, r giảm và Y tăng trong trường hợp thông thường."]
       ]},
       {title:"ECO 152 · Luyện tổng hợp 05", quizQuestions:[
         ["Giá trị hàng hóa và dịch vụ cuối cùng sản xuất trong lãnh thổ một nước trong kỳ. Đây là khái niệm nào?", ["Đầu tư gộp", "GDP", "Chuyển nhượng", "NDP"], 1, "GDP"],
@@ -999,6 +1075,10 @@ const majors = [
         ["IS có Y=900−10r. Tính Y khi r=40 (đơn vị điểm %).", ["490", "510", "530", "500"], 3, "900 − 10r = 500"],
         ["Quan hệ giữa mức giá và sản lượng doanh nghiệp cung ứng khi một số giá đầu vào còn cứng nhắc. Đây là khái niệm nào?", ["Tổng cung ngắn hạn", "Lạm phát chi phí đẩy", "Lạm phát cầu kéo", "Tổng cầu"], 0, "Tổng cung ngắn hạn"],
         ["X=180, IM=40. Tính NX.", ["140", "130", "160", "170"], 0, "180 − IM = 140"]
+      ], shortQuestions:[
+        ["Trợ cấp thất nghiệp có thuộc G không?", "Không. Đây là chuyển nhượng, không phải khoản mua sản phẩm hiện tại."],
+        ["Ví dụ về ổn định tự động?", "Khi thu nhập giảm, thuế theo thu nhập giảm, hạn chế mức giảm Yd."],
+        ["Vẽ giao điểm IS–LM như thế nào?", "Đặt Y trên trục ngang, r trên trục đứng. Lấy hai điểm mỗi đường rồi nối và chiếu giao điểm lên hai trục."]
       ]}
     ]},
     {id:'gioi-thieu-logistics', title:'Giới Thiệu Logistics & Quản lý Chuỗi cung Ứng', exams:[
