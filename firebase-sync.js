@@ -16,6 +16,8 @@ export function connect(config) {
   });
   const attempts = uid => collection(db, 'users', uid, 'attempts');
   const posts = collection(db, 'forumPosts');
+  const forumDay = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'});
+  const dailyPostLimit = 5;
   const comments = postId => collection(db, 'forumPosts', postId, 'comments');
   const watchMessages = (ref, size, callback, error) =>
     onSnapshot(query(ref,orderBy('createdAt','desc'),limit(size)), snapshot=>{
@@ -25,7 +27,22 @@ export function connect(config) {
   return {
     watchForumPosts: (callback,error) => watchMessages(posts,50,callback,error),
     watchForumComments: (postId,callback,error) => watchMessages(comments(postId),100,callback,error),
-    createForumPost: entry => publish(posts,entry),
+    createForumPost(entry) {
+      const postRef = doc(posts);
+      const quotaRef = doc(db, 'forumPostQuotas', entry.uid);
+      return runTransaction(db, async transaction => {
+        const snapshot = await transaction.get(quotaRef);
+        const quota = snapshot.data();
+        const sameDay = quota && forumDay.format(quota.lastPostAt.toDate()) === forumDay.format(new Date());
+        const used = sameDay ? quota.count : 0;
+        if (used >= dailyPostLimit) {
+          throw Object.assign(new Error('Daily forum post limit reached'),{code:'forum/daily-limit'});
+        }
+        transaction.set(postRef,{...entry,createdAt:serverTimestamp()});
+        transaction.set(quotaRef,{count:used+1,lastPostAt:serverTimestamp(),postId:postRef.id});
+        return dailyPostLimit-used-1;
+      });
+    },
     createForumComment: (postId,entry) => publish(comments(postId),entry),
     session: callback => onAuthStateChanged(auth, callback),
     login: (email, password) => signInWithEmailAndPassword(auth, email, password),

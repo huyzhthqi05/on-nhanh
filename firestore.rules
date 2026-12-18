@@ -41,6 +41,29 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid && validWeek();
     }
+    // One quota document per account. A post and its quota are written in the same transaction.
+    match /forumPostQuotas/{uid} {
+      function vietnamDay(time) {
+        return (time + duration.value(7, 'h')).date();
+      }
+      function validQuota(data) {
+        let postPath = /databases/$(database)/documents/forumPosts/$(data.postId);
+        return data.keys().hasOnly(['count', 'lastPostAt', 'postId'])
+          && data.count is int && data.count >= 1 && data.count <= 5
+          && data.postId is string && data.postId.size() > 0 && data.postId.size() <= 120
+          && data.lastPostAt == request.time
+          && !exists(postPath)
+          && getAfter(postPath).data.uid == uid
+          && getAfter(postPath).data.createdAt == request.time;
+      }
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && validQuota(request.resource.data) && request.resource.data.count == 1;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && validQuota(request.resource.data)
+        && request.resource.data.count == (vietnamDay(resource.data.lastPostAt) == vietnamDay(request.time)
+          ? resource.data.count + 1 : 1);
+    }
     // Forum posts and comments store text, a server timestamp, and the author's UID and ranking alias.
     match /forumPosts/{postId} {
       function validMessage(data, bodyLimit) {
@@ -56,7 +79,11 @@ service cloud.firestore {
           && data.title is string && data.title.size() > 0 && data.title.size() <= 120;
       }
       allow list: if request.auth != null && request.query.limit <= 50;
-      allow create: if validPost(request.resource.data);
+      function hasQuotaForPost() {
+        let quota = getAfter(/databases/$(database)/documents/forumPostQuotas/$(request.auth.uid)).data;
+        return quota.postId == postId && quota.lastPostAt == request.time;
+      }
+      allow create: if validPost(request.resource.data) && hasQuotaForPost();
 
       match /comments/{commentId} {
         function validComment(data) {

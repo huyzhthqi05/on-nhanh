@@ -1818,7 +1818,7 @@ function renderForum() {
   }
 
   const uid=account.uid;
-  panel.innerHTML='<form id="forum-post" class="panel activity auth-form"><h2>Viết bài</h2>'+
+  panel.innerHTML='<form id="forum-post" class="panel activity auth-form"><h2>Viết bài</h2><p class="forum-quota">Tối đa 5 bài mỗi ngày theo giờ Việt Nam.</p>'+
     '<label>Tiêu đề<input name="title" maxlength="120" required></label>'+
     '<label>Nội dung<textarea name="body" maxlength="5000" rows="4" required></textarea></label>'+
     '<button type="submit" class="primary">Đăng bài</button><p role="status"></p></form>'+
@@ -1844,11 +1844,13 @@ function renderForum() {
       button.disabled=true;
       status.textContent='Đang gửi…';
       try {
-        await submit({...fields,uid,alias:account.alias});
+        const remaining=await submit({...fields,uid,alias:account.alias});
         form.reset();
-        status.textContent='Đã đăng.';
-      } catch {
-        status.textContent='Chưa đăng được. Nội dung vẫn ở trong ô để bạn thử lại.';
+        status.textContent=Number.isInteger(remaining)?'Đã đăng bài. Bạn còn '+remaining+' lượt đăng hôm nay.':'Đã đăng.';
+      } catch (error) {
+        status.textContent=error?.code==='forum/daily-limit'
+          ? 'Bạn đã đăng đủ 5 bài hôm nay. Bạn có thể đăng tiếp sau 0 giờ theo giờ Việt Nam.'
+          : 'Chưa đăng được. Nội dung vẫn ở trong ô để bạn thử lại.';
       } finally {
         button.disabled=false;
       }
@@ -1865,7 +1867,8 @@ function renderForum() {
   function createCard(post) {
     const article=document.createElement('article');
     article.className='panel activity forum-card';
-    article.innerHTML='<h3></h3><p class="forum-meta"></p><p class="forum-body"></p>'+
+    article.innerHTML='<header><span class="forum-author-mark" aria-hidden="true"></span><p class="forum-meta"></p></header>'+
+      '<h3></h3><p class="forum-body"></p>'+
       '<button type="button" class="secondary" aria-expanded="false">Bình luận</button><section class="forum-comments" hidden></section>';
     const expand=article.querySelector('button');
     const comments=article.querySelector('.forum-comments');
@@ -1917,6 +1920,7 @@ function renderForum() {
     posts.forEach((post,index)=>{
       const article=cards.get(post.id) ?? createCard(post);
       cards.set(post.id,article);
+      article.querySelector('.forum-author-mark').textContent=[...post.alias.trim()][0]?.toLocaleUpperCase('vi-VN') ?? '•';
       article.querySelector('h3').textContent=post.title;
       fillEntry(article,post);
       if (feed.children[index]!==article) feed.insertBefore(article,feed.children[index] ?? null);
