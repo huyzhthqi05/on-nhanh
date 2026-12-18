@@ -16,6 +16,7 @@ export function connect(config) {
   });
   const attempts = uid => collection(db, 'users', uid, 'attempts');
   const posts = collection(db, 'forumPosts');
+  const forumAdmin=doc(db, 'forumModeration', 'admin');
   const forumDay = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'});
   const dailyPostLimit = 5;
   const comments = postId => collection(db, 'forumPosts', postId, 'comments');
@@ -25,6 +26,9 @@ export function connect(config) {
     },error);
   const publish = (ref, entry) => setDoc(doc(ref),{...entry,createdAt:serverTimestamp()});
   return {
+    watchForumAdmin: (callback,error) =>
+      onSnapshot(forumAdmin,snapshot=>callback(snapshot.data()?.uid ?? null),error),
+    publishForumAdmin: uid => setDoc(forumAdmin,{uid}),
     watchForumPosts: (callback,error) => watchMessages(posts,50,callback,error),
     watchForumComments: (postId,callback,error) => watchMessages(comments(postId),100,callback,error),
     deleteForumPost: postId => deleteDoc(doc(posts,postId)),

@@ -1819,14 +1819,17 @@ function renderForum() {
   }
 
   const uid=account.uid;
-  panel.innerHTML='<form id="forum-post" class="panel activity auth-form"><h2>Viết bài</h2><p class="forum-quota">Tối đa 5 bài mỗi ngày theo giờ Việt Nam.</p>'+
+  panel.innerHTML='<details class="panel activity forum-composer"><summary><span class="forum-composer-open">Viết bài</span><span class="forum-composer-close">Ẩn khung viết bài</span></summary>'+
+    '<form id="forum-post" class="auth-form"><p class="forum-quota">Tối đa 5 bài mỗi ngày theo giờ Việt Nam.</p>'+
     '<label>Tiêu đề<input name="title" maxlength="120" required></label>'+
     '<label>Nội dung<textarea name="body" maxlength="5000" rows="4" required></textarea></label>'+
-    '<button type="submit" class="primary">Đăng bài</button><p role="status"></p></form>'+
+    '<button type="submit" class="primary">Đăng bài</button><p role="status"></p></form></details>'+
     '<section aria-labelledby="forum-feed-title"><h2 id="forum-feed-title">Bài viết gần đây</h2>'+
     '<p id="forum-feed-status" role="status">Đang tải bài viết…</p><div class="forum-feed"></div></section>';
   const isAdminAccount=account.email===forumAdminEmail;
   const isForumAdmin=isAdminAccount && account.emailVerified;
+  let forumAdminUid=isForumAdmin?uid:null;
+  let publishingBadge=false;
   if (isAdminAccount) {
     const adminNotice=document.createElement('section');
     adminNotice.className='panel activity';
@@ -1902,14 +1905,19 @@ function renderForum() {
 
   function fillEntry(element,entry) {
     const created=entry.createdAt?.toDate();
-    element.querySelector('.forum-meta').textContent=entry.alias+(created?' · '+dateFormat.format(created):'');
+    const meta=element.querySelector('.forum-meta');
+    const badge=element.querySelector('.forum-admin-badge');
+    meta.replaceChildren(document.createTextNode(entry.alias));
+    if (badge) meta.append(badge);
+    if (created) meta.append(document.createTextNode(' · '+dateFormat.format(created)));
     element.querySelector('.forum-body').textContent=entry.body;
   }
 
   function createCard(post) {
     const article=document.createElement('article');
     article.className='panel activity forum-card';
-    article.innerHTML='<header><span class="forum-author-mark" aria-hidden="true"></span><p class="forum-meta"></p></header>'+
+    article.dataset.authorUid=post.uid;
+    article.innerHTML='<header><span class="forum-author-mark" aria-hidden="true"></span><p class="forum-meta"></p><span class="forum-admin-badge" hidden>Admin</span></header>'+
       '<h3></h3><p class="forum-body"></p>'+
       '<div class="actions"><button type="button" class="secondary forum-toggle" aria-expanded="false">Bình luận</button>'+
       (post.uid===uid || isForumAdmin?'<button type="button" class="secondary forum-delete">Xóa bài</button>':'')+
@@ -1984,12 +1992,24 @@ function renderForum() {
       cards.set(post.id,article);
       article.querySelector('.forum-author-mark').textContent=[...post.alias.trim()][0]?.toLocaleUpperCase('vi-VN') ?? '•';
       article.querySelector('h3').textContent=post.title;
+      article.querySelector('.forum-admin-badge').hidden=post.uid!==forumAdminUid;
       fillEntry(article,post);
       if (feed.children[index]!==article) feed.insertBefore(article,feed.children[index] ?? null);
     });
   },()=>{feedStatus.textContent='Chưa tải được diễn đàn. Hãy mở lại mục này để thử.';});
 
+  const stopBadge=cloud.watchForumAdmin(adminUid=>{
+    forumAdminUid=isForumAdmin?uid:adminUid;
+    for (const article of cards.values()) {
+      article.querySelector('.forum-admin-badge').hidden=article.dataset.authorUid!==forumAdminUid;
+    }
+    if (isForumAdmin && adminUid!==uid && !publishingBadge) {
+      publishingBadge=true;
+      void cloud.publishForumAdmin(uid).catch(()=>{publishingBadge=false;});
+    }
+  },()=>{});
   stopForum=()=>{
+    stopBadge();
     stopFeed();
     closeComments?.();
   };
