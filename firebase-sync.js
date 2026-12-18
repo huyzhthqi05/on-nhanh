@@ -1,7 +1,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {
   getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
-  EmailAuthProvider, reauthenticateWithCredential, updatePassword
+  EmailAuthProvider, reauthenticateWithCredential, updatePassword, sendEmailVerification, reload
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
@@ -28,6 +28,19 @@ export function connect(config) {
     watchForumPosts: (callback,error) => watchMessages(posts,50,callback,error),
     watchForumComments: (postId,callback,error) => watchMessages(comments(postId),100,callback,error),
     deleteForumPost: postId => deleteDoc(doc(posts,postId)),
+    sendForumVerification(uid) {
+      const user=auth.currentUser;
+      if (!user || user.uid!==uid) throw new Error('The signed-in account changed.');
+      return sendEmailVerification(user);
+    },
+    async checkForumVerification(uid) {
+      const user=auth.currentUser;
+      if (!user || user.uid!==uid) throw new Error('The signed-in account changed.');
+      await reload(user);
+      if (!user.emailVerified || auth.currentUser?.uid!==uid) return false;
+      await user.getIdToken(true);
+      return true;
+    },
     createForumPost(entry) {
       const postRef = doc(posts);
       const quotaRef = doc(db, 'forumPostQuotas', entry.uid);

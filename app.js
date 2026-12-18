@@ -1806,6 +1806,7 @@ function renderGpa() {
   calculateGpa();
 }
 
+const forumAdminEmail='huyzhthqi5@gmail.com';
 let stopForum = null;
 
 function renderForum() {
@@ -1824,6 +1825,47 @@ function renderForum() {
     '<button type="submit" class="primary">Đăng bài</button><p role="status"></p></form>'+
     '<section aria-labelledby="forum-feed-title"><h2 id="forum-feed-title">Bài viết gần đây</h2>'+
     '<p id="forum-feed-status" role="status">Đang tải bài viết…</p><div class="forum-feed"></div></section>';
+  const isAdminAccount=account.email===forumAdminEmail;
+  const isForumAdmin=isAdminAccount && account.emailVerified;
+  if (isAdminAccount) {
+    const adminNotice=document.createElement('section');
+    adminNotice.className='panel activity';
+    adminNotice.innerHTML='<h2>Quản trị diễn đàn</h2>'+
+      (isForumAdmin?'<p>Bạn có thể xóa bài đăng cần kiểm duyệt.</p>':
+        '<p>Xác minh email để sử dụng quyền quản trị.</p><div class="actions">'+
+        '<button type="button" class="secondary" id="forum-send-verification">Gửi email xác minh</button>'+
+        '<button type="button" class="secondary" id="forum-check-verification">Kiểm tra xác minh</button>'+
+        '</div><p role="status"></p>');
+    panel.prepend(adminNotice);
+    if (!isForumAdmin) {
+      const send=adminNotice.querySelector('#forum-send-verification');
+      const check=adminNotice.querySelector('#forum-check-verification');
+      const status=adminNotice.querySelector('[role="status"]');
+      async function verify(action) {
+        send.disabled=check.disabled=true;
+        status.textContent='Đang xử lý…';
+        try {
+          await action();
+        } catch {
+          status.textContent='Chưa thực hiện được. Vui lòng thử lại sau.';
+        } finally {
+          send.disabled=check.disabled=false;
+        }
+      }
+      send.addEventListener('click',()=>void verify(async ()=>{
+        await cloud.sendForumVerification(uid);
+        status.textContent='Đã gửi email. Mở liên kết xác minh rồi quay lại bấm Kiểm tra xác minh.';
+      }));
+      check.addEventListener('click',()=>void verify(async ()=>{
+        const verified=await cloud.checkForumVerification(uid);
+        if (account?.uid!==uid) return;
+        account.emailVerified=verified;
+        if (verified && panel.isConnected) render();
+        else status.textContent='Firebase chưa xác nhận email. Hãy mở liên kết trong hộp thư rồi thử lại.';
+      }));
+    }
+  }
+
   const feed=panel.querySelector('.forum-feed');
   const feedStatus=panel.querySelector('#forum-feed-status');
   const cards=new Map();
@@ -1870,7 +1912,7 @@ function renderForum() {
     article.innerHTML='<header><span class="forum-author-mark" aria-hidden="true"></span><p class="forum-meta"></p></header>'+
       '<h3></h3><p class="forum-body"></p>'+
       '<div class="actions"><button type="button" class="secondary forum-toggle" aria-expanded="false">Bình luận</button>'+
-      (post.uid===uid?'<button type="button" class="secondary forum-delete">Xóa bài</button>':'')+
+      (post.uid===uid || isForumAdmin?'<button type="button" class="secondary forum-delete">Xóa bài</button>':'')+
       '</div><p class="forum-delete-status" role="status"></p><section class="forum-comments" hidden></section>';
     const expand=article.querySelector('.forum-toggle');
     const remove=article.querySelector('.forum-delete');
@@ -2341,6 +2383,7 @@ function applyCloudAccount(user) {
   const uid=user?.uid ?? null;
   const sameAccount=(account?.uid ?? null)===uid;
   if (!sameAccount) account=user ? {uid,email:user.email,name:user.displayName || user.email,profileLoading:true} : null;
+  if (account && user) account.emailVerified=user.emailVerified===true;
   if (!sameAccount) {
     stopWatching?.();
     cloudRows=[];

@@ -84,7 +84,13 @@ service cloud.firestore {
         return quota.postId == postId && quota.lastPostAt == request.time;
       }
       allow create: if validPost(request.resource.data) && hasQuotaForPost();
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      function isForumAdmin() {
+        return request.auth != null
+          && request.auth.token.email == 'huyzhthqi5@gmail.com'
+          && request.auth.token.email_verified == true;
+      }
+      allow delete: if request.auth != null
+        && (resource.data.uid == request.auth.uid || isForumAdmin());
 
       match /comments/{commentId} {
         function validComment(data) {
