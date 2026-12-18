@@ -5,7 +5,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, setDoc, writeBatch, getDocsFromServer, getDocFromServer, runTransaction, query, orderBy, limit, serverTimestamp
+  collection, doc, onSnapshot, setDoc, writeBatch, getDocsFromServer, getDocFromServer, runTransaction, query, orderBy, limit, serverTimestamp, deleteDoc
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export function connect(config) {
@@ -27,6 +27,7 @@ export function connect(config) {
   return {
     watchForumPosts: (callback,error) => watchMessages(posts,50,callback,error),
     watchForumComments: (postId,callback,error) => watchMessages(comments(postId),100,callback,error),
+    deleteForumPost: postId => deleteDoc(doc(posts,postId)),
     createForumPost(entry) {
       const postRef = doc(posts);
       const quotaRef = doc(db, 'forumPostQuotas', entry.uid);

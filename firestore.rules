@@ -84,6 +84,7 @@ service cloud.firestore {
         return quota.postId == postId && quota.lastPostAt == request.time;
       }
       allow create: if validPost(request.resource.data) && hasQuotaForPost();
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
 
       match /comments/{commentId} {
         function validComment(data) {
@@ -91,7 +92,8 @@ service cloud.firestore {
             && validMessage(data, 1500)
             && exists(/databases/$(database)/documents/forumPosts/$(postId));
         }
-        allow list: if request.auth != null && request.query.limit <= 100;
+        allow list: if request.auth != null && request.query.limit <= 100
+          && exists(/databases/$(database)/documents/forumPosts/$(postId));
         allow create: if validComment(request.resource.data);
       }
     }

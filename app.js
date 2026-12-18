@@ -1869,8 +1869,28 @@ function renderForum() {
     article.className='panel activity forum-card';
     article.innerHTML='<header><span class="forum-author-mark" aria-hidden="true"></span><p class="forum-meta"></p></header>'+
       '<h3></h3><p class="forum-body"></p>'+
-      '<button type="button" class="secondary" aria-expanded="false">Bình luận</button><section class="forum-comments" hidden></section>';
-    const expand=article.querySelector('button');
+      '<div class="actions"><button type="button" class="secondary forum-toggle" aria-expanded="false">Bình luận</button>'+
+      (post.uid===uid?'<button type="button" class="secondary forum-delete">Xóa bài</button>':'')+
+      '</div><p class="forum-delete-status" role="status"></p><section class="forum-comments" hidden></section>';
+    const expand=article.querySelector('.forum-toggle');
+    const remove=article.querySelector('.forum-delete');
+    remove?.addEventListener('click',async ()=>{
+      if (remove.disabled || account?.uid!==uid || !window.confirm('Xóa bài đăng này khỏi diễn đàn?')) return;
+      const status=article.querySelector('.forum-delete-status');
+      remove.disabled=true;
+      status.textContent='Đang xóa bài…';
+      try {
+        await cloud.deleteForumPost(post.id);
+        if (panel.isConnected && account?.uid===uid) {
+          const heading=panel.querySelector('#forum-feed-title');
+          heading.tabIndex=-1;
+          heading.focus();
+        }
+      } catch {
+        status.textContent='Chưa xóa được bài đăng. Vui lòng thử lại.';
+        remove.disabled=false;
+      }
+    });
     const comments=article.querySelector('.forum-comments');
     expand.addEventListener('click',()=>{
       if (!comments.hidden) {
@@ -1913,7 +1933,7 @@ function renderForum() {
     const visible=new Set(posts.map(post=>post.id));
     for (const [id,article] of cards) {
       if (visible.has(id)) continue;
-      if (article.querySelector('button').getAttribute('aria-expanded')==='true') closeComments?.();
+      if (article.querySelector('.forum-toggle').getAttribute('aria-expanded')==='true') closeComments?.();
       article.remove();
       cards.delete(id);
     }
