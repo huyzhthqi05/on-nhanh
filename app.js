@@ -1636,91 +1636,6 @@ function parseGpaCourses(text) {
   return rows.length?{rows}:{error:'Hãy nhập ít nhất một môn.'};
 }
 
-let gradeOcrLibrary;
-
-function loadGradeOcr() {
-  if (!gradeOcrLibrary) {
-    gradeOcrLibrary=new Promise((resolve,reject)=>{
-      const script=document.createElement('script');
-      script.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';
-      script.onload=()=>window.Tesseract ? resolve(window.Tesseract) : reject(new Error('OCR unavailable'));
-      script.onerror=()=>reject(new Error('OCR unavailable'));
-      document.head.append(script);
-    }).catch(error=>{
-      gradeOcrLibrary=null;
-      throw error;
-    });
-  }
-  return gradeOcrLibrary;
-}
-
-function coursesFromGradeImage(text) {
-  const rows=[];
-  for (const line of text.normalize('NFC').split(/\r?\n/)) {
-    const clean=line.trim();
-    const match=clean.match(/^(.+?)\s+(\d+)\s+(\d+(?:[.,]\d+)?)$/u);
-    const candidate=match ? match.slice(1).join(' | ') : clean;
-    const {rows:parsed}=parseGpaCourses(candidate);
-    if (parsed?.length===1 && /\p{L}/u.test(parsed[0].name) &&
-        !/^(?:tổng(?: cộng)?|điểm trung bình|trung bình|gpa)(?:\s|$)/iu.test(parsed[0].name)) {
-      rows.push(candidate);
-    }
-  }
-  return rows;
-}
-
-function bindGradeImageImport(form,quickInput) {
-  const image=form.querySelector('#gpa-image');
-  const start=form.querySelector('#gpa-read-image');
-  const status=form.querySelector('#gpa-image-status');
-  const raw=form.querySelector('#gpa-image-raw');
-  start.addEventListener('click',async ()=>{
-    if (start.disabled) return;
-    const file=image.files[0];
-    if (!file || !['image/jpeg','image/png','image/webp'].includes(file.type) || file.size>10*1024*1024) {
-      status.textContent='Chọn ảnh JPG, PNG hoặc WebP có dung lượng tối đa 10 MB.';
-      return;
-    }
-    const initialText=quickInput.value;
-    status.textContent='Đang chuẩn bị đọc ảnh…';
-    start.disabled=image.disabled=true;
-    raw.hidden=true;
-    let worker;
-    try {
-      const ocr=await loadGradeOcr();
-      worker=await ocr.createWorker(['vie','eng'],1,{
-        logger:message=>{
-          if (start.isConnected && message.status==='recognizing text') {
-            status.textContent='Đang đọc ảnh: '+Math.round(message.progress*100)+'%.';
-          }
-        }
-      });
-      if (!start.isConnected) return;
-      const {data:{text}}=await worker.recognize(file);
-      if (!start.isConnected) return;
-      raw.querySelector('textarea').value=text;
-      raw.hidden=false;
-      const rows=coursesFromGradeImage(text);
-      if (!rows.length) {
-        status.textContent='Chưa tách được dòng điểm. Bạn có thể dùng chữ nhận diện bên dưới để nhập hoặc thử ảnh đã cắt gọn.';
-        return;
-      }
-      if (quickInput.value!==initialText) {
-        status.textContent='Ô Nhập nhanh đã thay đổi trong lúc đọc ảnh. Hãy xem chữ nhận diện để đối chiếu và thêm các dòng cần dùng.';
-        return;
-      }
-      quickInput.value=[quickInput.value.trim(),...rows].filter(Boolean).join('\n');
-      quickInput.closest('details').open=true;
-      status.textContent='Đã gợi ý '+rows.length+' dòng. Kiểm tra tên môn, tín chỉ và điểm trong ô Nhập nhanh rồi bấm Thêm các môn.';
-    } catch {
-      status.textContent='Chưa đọc được ảnh. Kiểm tra kết nối hoặc thử ảnh rõ hơn.';
-    } finally {
-      if (worker) void worker.terminate().catch(()=>{});
-      start.disabled=image.disabled=false;
-    }
-  });
-}
-
 function renderGpa() {
   view.innerHTML=intro('Tính điểm DTU','Tính điểm học phần, GPA theo tín chỉ và mức điểm cần đạt.')+
     '<section class="panel activity gpa-dashboard" id="gpa-dashboard" aria-label="Tóm tắt GPA và tín chỉ"></section>'+
@@ -1730,11 +1645,6 @@ function renderGpa() {
     '<p>Nhập trọng số theo đề cương môn học. Tổng trọng số phải bằng 100%.</p><p class="gpa-output" role="status"></p></form></section>'+
     '<section class="panel activity"><h2>GPA và mục tiêu</h2><form id="gpa-courses" class="auth-form">'+
     '<div id="gpa-rows"></div><datalist id="gpa-course-names"></datalist><button class="secondary" type="button" id="add-gpa-course">Thêm học phần</button>'+
-    '<details class="gpa-quick gpa-image-import"><summary>Nhập từ ảnh</summary>'+
-    '<p>Để nhận diện dễ hơn, cắt ảnh còn ba cột theo thứ tự tên môn, tín chỉ và điểm hệ 10.</p>'+
-    '<label>Ảnh bảng điểm<input type="file" id="gpa-image" accept="image/jpeg,image/png,image/webp"></label>'+
-    '<button type="button" class="secondary" id="gpa-read-image">Đọc ảnh</button><p id="gpa-image-status" role="status"></p>'+
-    '<details id="gpa-image-raw" hidden><summary>Xem chữ nhận diện</summary><label>Chữ trong ảnh<textarea readonly></textarea></label></details></details>'+
     '<details class="gpa-quick"><summary>Nhập nhanh các môn</summary>'+
     '<p>Mỗi dòng theo thứ tự <strong>Tên môn | Tín chỉ | Điểm hệ 10</strong>. Có thể dán ba cột từ Excel hoặc Google Sheets.</p>'+
     '<label>Danh sách môn<textarea id="gpa-quick-input" placeholder="Kinh tế vận tải | 3 | 8,5"></textarea></label>'+
@@ -1865,7 +1775,6 @@ function renderGpa() {
   view.querySelector('#add-component').addEventListener('click',()=>addComponent());
   view.querySelector('#add-gpa-course').addEventListener('click',addCourse);
   const quickInput=view.querySelector('#gpa-quick-input');
-  bindGradeImageImport(gpaForm,quickInput);
   const quickStatus=gpaForm.querySelector('.gpa-quick-status');
   view.querySelector('#gpa-quick-add').addEventListener('click',()=>{
     const {rows,error}=parseGpaCourses(quickInput.value);
