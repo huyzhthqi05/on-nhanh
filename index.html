@@ -86,6 +86,26 @@ fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-size:19px;fo
 @media(max-width:450px){.gpa-row{grid-template-columns:1fr 1fr auto}.gpa-row label:first-child{grid-column:1/-1}}
 .gpa-course-result{grid-column:1/-1;margin:0;color:#502b99;font-size:14px;overflow-wrap:anywhere}
 .gpa-course-result:empty{display:none}
+
+.gpa-projection{margin:0 0 16px;background:#fdfbf7}
+.gpa-projection[hidden]{display:none}
+.gpa-projection-highlight{padding:14px;margin:12px 0;background:#ecf6f1;border:1px solid #bedbd0;border-radius:12px;color:#135845}
+.gpa-projection-highlight p{margin:4px 0 0;color:#465f54}
+.gpa-projection-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.gpa-projection-metrics div{border:1px solid #e3dac9;background:#f8f4ed;border-radius:10px;padding:10px}
+.gpa-projection-metrics dt{font-size:12px;color:#625749}
+.gpa-projection-metrics dd{font-size:18px;font-weight:750;margin:4px 0 0}
+.gpa-scenarios{width:100%;border-spacing:0;border:1px solid #e3dac9;border-radius:10px;overflow:hidden;text-align:left;font-size:14px}
+.gpa-scenarios caption{text-align:left;font-weight:700;margin-bottom:8px;color:#625749}
+.gpa-scenarios th,.gpa-scenarios td{padding:9px;border-bottom:1px solid #e3dac9}
+.gpa-scenarios thead{background:#f2ebdf}
+.gpa-scenarios tbody tr:last-child>*{border-bottom:0}
+.gpa-scenarios th:nth-child(3),.gpa-scenarios td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+.gpa-scenarios tr.gpa-scenario-reached{background:#edf6ef;color:#155c43}
+.gpa-scenario-status{display:inline-block;padding:2px 7px;border-radius:12px;background:#eee6d9;font-size:12px;white-space:nowrap}
+.gpa-scenario-reached .gpa-scenario-status{background:#d4ebde}
+.gpa-projection-note{margin:12px 0 0;color:#625749;font-size:13px}
+@media(max-width:420px){.gpa-scenarios th,.gpa-scenarios td{padding:7px 5px}}
 </style>
 </head>
 <body>

@@ -1567,6 +1567,38 @@ function gradeFor(score) {
   return gpaScale.find(([minimum])=>score+1e-10>=minimum);
 }
 
+function gpaProjection(weighted,remaining,total,target) {
+  const required=(target*total-weighted)/remaining;
+  const number=value=>value.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const score=value=>value.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const uniformGrade=[...gpaScale].reverse().find(([, ,points])=>points>=required-1e-10);
+  const minimum=uniformGrade?.[0];
+  const scenarios=[...new Set([5,5.5,6,6.5,7,7.5,8,8.5,9,...(minimum===undefined?[]:[minimum])])].sort((a,b)=>a-b);
+  const rows=scenarios.map(mark=>{
+    const [,letter,points]=gradeFor(mark);
+    const finalGpa=(weighted+points*remaining)/total;
+    const reached=finalGpa>=target-1e-10;
+    return '<tr'+(reached?' class="gpa-scenario-reached"':'')+'>'+
+      '<th scope="row">'+score(mark)+'</th><td>'+letter+'</td><td>'+number(finalGpa)+'</td>'+
+      '<td><span class="gpa-scenario-status">'+(reached?'Đạt':'Chưa đạt')+'</span></td></tr>';
+  }).join('');
+
+  const displayRequired=Math.ceil(Math.max(0,required)*100-1e-9)/100;
+  const headline=uniformGrade?'Cần trung bình tối thiểu '+number(displayRequired)+' / 4':
+    'Mục tiêu vượt mức có thể đạt với số tín chỉ còn lại';
+  const explanation=uniformGrade?'Nếu các môn còn lại đạt cùng mức điểm, cần từ '+score(minimum)+'/10 ('+uniformGrade[1]+').':
+    'GPA cao nhất có thể đạt là '+number((weighted+4*remaining)/total)+'/4.';
+  return '<h2 id="gpa-projection-title">Để chạm GPA '+number(target)+'</h2>'+
+    '<div class="gpa-projection-highlight"><strong>'+headline+'</strong><p>'+explanation+'</p></div>'+
+    '<dl class="gpa-projection-metrics"><div><dt>Mỗi môn nếu cùng mức điểm</dt><dd>'+
+      (uniformGrade?'≥ '+score(minimum)+'/10':'Vượt thang điểm 10')+'</dd></div>'+
+    '<div><dt>Còn phải học</dt><dd>'+remaining.toLocaleString('vi-VN')+' tín chỉ</dd></div></dl>'+
+    '<table class="gpa-scenarios"><caption>Nếu các môn còn lại đạt cùng mức điểm</caption>'+
+    '<thead><tr><th scope="col">Điểm /10</th><th scope="col">Điểm chữ</th><th scope="col">GPA cuối</th><th scope="col">Kết quả</th></tr></thead>'+
+    '<tbody>'+rows+'</tbody></table>'+
+    '<p class="gpa-projection-note">GPA dự báo = (tổng điểm hệ 4 có trọng số đã tích lũy + điểm hệ 4 giả định × tín chỉ còn lại) ÷ tổng tín chỉ tính GPA.</p>';
+}
+
 function renderGpa() {
   view.innerHTML=intro('Tính điểm DTU','Tính điểm học phần, GPA theo tín chỉ và mức điểm cần đạt.')+
     '<div class="gpa-grid">'+
@@ -1578,6 +1610,7 @@ function renderGpa() {
     '<div class="gpa-target"><label>Tổng tín chỉ dự kiến<input name="total" type="number" min="1" step="1"></label>'+
     '<label>GPA mục tiêu<input name="target" type="number" min="0" max="4" step="0.01" value="3"></label></div>'+
     '<p>Với môn học lại, nhập kết quả được tính vào GPA theo bảng điểm DTU.</p><p class="gpa-output" role="status"></p></form></section></div>'+
+    '<section class="panel activity gpa-projection" id="gpa-projection" aria-labelledby="gpa-projection-title" hidden></section>'+
     '<section class="panel activity"><h2>Bảng quy đổi tham khảo</h2>'+
     '<p>Bảng dưới đây lấy từ công cụ mẫu. Hãy đối chiếu quy chế DTU của khóa học và bảng điểm chính thức khi dùng kết quả.</p>'+
     '<table class="leaderboard-table"><thead><tr><th scope="col">Điểm từ</th><th scope="col">Điểm chữ</th><th scope="col">Hệ 4</th></tr></thead><tbody>'+
@@ -1586,6 +1619,7 @@ function renderGpa() {
 
   const componentForm=view.querySelector('#course-grade');
   const gpaForm=view.querySelector('#gpa-courses');
+  const projection=view.querySelector('#gpa-projection');
   const suggestions=gpaForm.querySelector('#gpa-course-names');
   for (const title of new Set(majors.flatMap(major=>major.topics.map(subject=>subject.title)))) {
     const option=document.createElement('option');
@@ -1617,6 +1651,8 @@ function renderGpa() {
   function calculateGpa() {
     const rows=[...gpaForm.querySelectorAll('.gpa-row')];
     const output=gpaForm.querySelector('[role="status"]');
+    projection.hidden=true;
+    projection.replaceChildren();
     for (const [index,row] of rows.entries()) {
       const name=row.querySelector('[name=course]').value.trim();
       const score=row.querySelector('[name=score]').valueAsNumber;
@@ -1646,16 +1682,20 @@ function renderGpa() {
       weighted+=count*points;
       if (points>0) passed+=count;
     }
+    const total=gpaForm.elements.total.valueAsNumber;
+    const target=gpaForm.elements.target.valueAsNumber;
+    const remaining=total-credits;
+    if (remaining>0 && Number.isFinite(target)) {
+      projection.innerHTML=gpaProjection(weighted,remaining,total,target);
+      projection.hidden=false;
+    }
     if (!credits) {
-      output.textContent='Nhập ít nhất một học phần để tính GPA.';
+      output.textContent='Nhập điểm và tín chỉ các môn đã học để tính GPA hiện tại.';
       return;
     }
     const gpa=weighted/credits;
-    const total=gpaForm.elements.total.valueAsNumber;
-    const target=gpaForm.elements.target.valueAsNumber;
     let summary='GPA: '+format(gpa)+'/4 · Tín chỉ tính GPA: '+credits+' · Tín chỉ đạt: '+passed+'.';
     if (Number.isFinite(total) && Number.isFinite(target)) {
-      const remaining=total-credits;
       if (remaining<0) summary+=' Tổng tín chỉ dự kiến phải từ '+credits+' trở lên.';
       else if (remaining===0) summary+=gpa>=target?' Đã đạt mục tiêu.':' Đã nhập đủ tín chỉ dự kiến. GPA hiện tại thấp hơn mục tiêu.';
       else {
