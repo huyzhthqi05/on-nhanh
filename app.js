@@ -1574,7 +1574,7 @@ function renderGpa() {
     '<div id="grade-components"></div><div class="actions"><button class="secondary" type="button" id="add-component">Thêm thành phần</button></div>'+
     '<p>Nhập trọng số theo đề cương môn học. Tổng trọng số phải bằng 100%.</p><p class="gpa-output" role="status"></p></form></section>'+
     '<section class="panel activity"><h2>GPA và mục tiêu</h2><form id="gpa-courses" class="auth-form">'+
-    '<div id="gpa-rows"></div><button class="secondary" type="button" id="add-gpa-course">Thêm học phần</button>'+
+    '<div id="gpa-rows"></div><datalist id="gpa-course-names"></datalist><button class="secondary" type="button" id="add-gpa-course">Thêm học phần</button>'+
     '<div class="gpa-target"><label>Tổng tín chỉ dự kiến<input name="total" type="number" min="1" step="1"></label>'+
     '<label>GPA mục tiêu<input name="target" type="number" min="0" max="4" step="0.01" value="3"></label></div>'+
     '<p>Với môn học lại, nhập kết quả được tính vào GPA theo bảng điểm DTU.</p><p class="gpa-output" role="status"></p></form></section></div>'+
@@ -1582,10 +1582,16 @@ function renderGpa() {
     '<p>Bảng dưới đây lấy từ công cụ mẫu. Hãy đối chiếu quy chế DTU của khóa học và bảng điểm chính thức khi dùng kết quả.</p>'+
     '<table class="leaderboard-table"><thead><tr><th scope="col">Điểm từ</th><th scope="col">Điểm chữ</th><th scope="col">Hệ 4</th></tr></thead><tbody>'+
     gpaScale.map(([min,letter,points])=>'<tr><td>'+min.toLocaleString('vi-VN')+'</td><th scope="row">'+letter+'</th><td>'+points.toLocaleString('vi-VN')+'</td></tr>').join('')+
-    '</tbody></table><p><a href="https://gpa-tinchi-9k2m.web.zaka.live" target="_blank" rel="noopener noreferrer">Xem công cụ tham khảo</a></p></section>';
+    '</tbody></table></section>';
 
   const componentForm=view.querySelector('#course-grade');
   const gpaForm=view.querySelector('#gpa-courses');
+  const suggestions=gpaForm.querySelector('#gpa-course-names');
+  for (const title of new Set(majors.flatMap(major=>major.topics.map(subject=>subject.title)))) {
+    const option=document.createElement('option');
+    option.value=title;
+    suggestions.append(option);
+  }
   const format=value=>value.toLocaleString('vi-VN',{maximumFractionDigits:3});
   function calculateCourse() {
     const rows=[...componentForm.querySelectorAll('.gpa-row')];
@@ -1611,6 +1617,17 @@ function renderGpa() {
   function calculateGpa() {
     const rows=[...gpaForm.querySelectorAll('.gpa-row')];
     const output=gpaForm.querySelector('[role="status"]');
+    for (const [index,row] of rows.entries()) {
+      const name=row.querySelector('[name=course]').value.trim();
+      const score=row.querySelector('[name=score]').valueAsNumber;
+      const result=row.querySelector('.gpa-course-result');
+      if (Number.isFinite(score) && score>=0 && score<=10) {
+        const [,letter,points]=gradeFor(score);
+        result.textContent=(name || 'Học phần '+(index+1))+' · '+letter+' · '+format(points)+'/4';
+      } else {
+        result.textContent='';
+      }
+    }
     if (!gpaForm.checkValidity()) {
       output.textContent='Kiểm tra số tín chỉ, điểm hệ 10 và GPA mục tiêu.';
       return;
@@ -1651,11 +1668,12 @@ function renderGpa() {
     output.textContent=summary;
   }
 
-  function addRow(container,html,calculate) {
+  function addRow(container,html,calculate,showCourseResult=false) {
     const row=document.createElement('div');
     row.className='gpa-row';
     row.innerHTML=html+'<button class="secondary" type="button" aria-label="Xóa dòng">Xóa</button>';
     row.querySelector('button').addEventListener('click',()=>{row.remove();calculate();});
+    if (showCourseResult) row.insertAdjacentHTML('beforeend','<p class="gpa-course-result"></p>');
     container.append(row);
     calculate();
   }
@@ -1666,8 +1684,8 @@ function renderGpa() {
   const addComponent=(title='',weight='')=>addRow(components,
     '<label>Thành phần<input name="description" value="'+title+'"></label>'+score+
     '<label>Trọng số (%)<input name="weight" type="number" min="0" max="100" step="any" value="'+weight+'"></label>',calculateCourse);
-  const addCourse=()=>addRow(courses,'<label>Học phần<input name="course"></label>'+score+
-    '<label>Tín chỉ<input name="credits" type="number" min="1" step="1"></label>',calculateGpa);
+  const addCourse=()=>addRow(courses,'<label>Tên môn học<input name="course" list="gpa-course-names" placeholder="Nhập hoặc chọn tên môn"></label>'+score+
+    '<label>Tín chỉ<input name="credits" type="number" min="1" step="1"></label>',calculateGpa,true);
   view.querySelector('#add-component').addEventListener('click',()=>addComponent());
   view.querySelector('#add-gpa-course').addEventListener('click',addCourse);
   for (const [form,calculate] of [[componentForm,calculateCourse],[gpaForm,calculateGpa]]) {
