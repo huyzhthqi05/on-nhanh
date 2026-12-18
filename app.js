@@ -1441,7 +1441,7 @@ function loadCloudProfile(uid) {
     account.profileLoading=false;
     if (!needsProfile() && page==='account' && accountView==='edit-profile') accountView='menu';
     render();
-    if (needsProfile()) view.querySelector('h1')?.focus();
+    if (page==='account' && needsProfile()) view.querySelector('h1')?.focus();
   });
 }
 
@@ -2018,7 +2018,7 @@ function renderForum() {
 function render() {
   stopForum?.();
   stopForum=null;
-  if (needsProfile()) {
+  if (needsProfile() && !['home','gpa'].includes(page)) {
     page='account';
     accountView='edit-profile';
   }
@@ -2168,7 +2168,13 @@ document.addEventListener('click',event=>{
   const control=event.target.closest('button[data-action]');
   if (!control) return;
   const [action,arg]=control.dataset.action.split(':');
-  if (needsProfile() && action!=='logout') {
+  if (needsProfile() && !['home','gpa','logout'].includes(action)) {
+    if (page!=='account' || accountView!=='edit-profile') {
+      page='account';
+      accountView='edit-profile';
+      render();
+      view.querySelector('h1')?.focus();
+    }
     if (action==='retry-profile' && account.uid && !account.profileLoading) {
       account.profileLoading=true;
       account.profileLoadFailed=false;
@@ -2355,26 +2361,7 @@ function trackActiveTime() {
   },tickLength);
 }
 
-function showUpdateNotice() {
-  const notice = document.createElement('dialog');
-  notice.className = 'panel exam-notice update-notice';
-  notice.setAttribute('aria-labelledby', 'update-notice-title');
-  notice.innerHTML = '<h2 id="update-notice-title">Có gì mới trên Ôn Nhanh?</h2>'+
-    '<ul class="update-notice-list">'+
-    '<li><strong>Nguyên lý kế toán 1</strong>: Đã thêm Đề ôn tập (1) gồm 20 câu trắc nghiệm, 6 câu trả lời ngắn và 1 bài tự luận, kèm lời giải.</li>'+
-    '<li><strong>Nguyên lý kế toán 1</strong>: Đề kiểm tra (Đề 1) có 20 câu trắc nghiệm và 2 bài tự luận về tính giá xuất kho và định khoản, kèm lời giải.</li>'+
-    '<li><strong>Kinh tế vận tải</strong>: Đã thêm 2 đề tự luận do giảng viên Nguyễn Thị Hạnh đưa ra.</li>'+
-    '<li><strong>Giới Thiệu Logistics và Quản lý Chuỗi cung ứng</strong>: Đã thêm 118 câu trắc nghiệm trên Sakai của thầy Lê Minh Vĩ.</li>'+
-    '<li><strong>Căn bản Kinh tế Vĩ mô</strong> có trắc nghiệm và trả lời ngắn Đề 5, cùng bài tự luận về thị trường tiền tệ ở Đề 4.</li>'+
-    '<li><strong>Đổi mật khẩu</strong>: Sau khi đăng nhập, vào mục Tài khoản → Đổi mật khẩu để cập nhật mật khẩu.</li>'+
-    '</ul><form method="dialog" class="actions"><button class="primary" type="submit" autofocus>Đóng</button></form>';
-  notice.addEventListener('close',()=>notice.remove(),{once:true});
-  document.body.append(notice);
-  notice.showModal();
-}
-
 render();
-showUpdateNotice();
 trackActiveTime();
 
 function syncLabel() {
