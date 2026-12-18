@@ -5,7 +5,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, setDoc, writeBatch, getDocsFromServer, getDocFromServer, runTransaction, query, orderBy, limit, serverTimestamp, deleteDoc, updateDoc, deleteField
+  collection, doc, onSnapshot, setDoc, writeBatch, getDocsFromServer, getCountFromServer, getDocFromServer, runTransaction, query, orderBy, documentId, startAfter, limit, serverTimestamp, deleteDoc, updateDoc, deleteField
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export function connect(config) {
@@ -20,9 +20,9 @@ export function connect(config) {
   const forumDay = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'});
   const dailyPostLimit = 5;
   const comments = postId => collection(db, 'forumPosts', postId, 'comments');
-  const watchMessages = (ref, size, callback, error) =>
-    onSnapshot(query(ref,orderBy('createdAt','desc'),limit(size)), snapshot=>{
-      callback(snapshot.docs.map(entry=>({...entry.data(),id:entry.id})));
+  const watchMessages = (ref, size, callback, error, includeMetadataChanges=false) =>
+    onSnapshot(query(ref,orderBy('createdAt','desc'),limit(size)), {includeMetadataChanges}, snapshot=>{
+      callback(snapshot.docs.map(entry=>({...entry.data(),id:entry.id})),snapshot.metadata);
     },error);
   const publish = (ref, entry) => setDoc(doc(ref),{...entry,createdAt:serverTimestamp()});
   return {
@@ -47,7 +47,22 @@ export function connect(config) {
     },
     setForumPostPinned: (postId,pinned) =>
       updateDoc(doc(posts,postId),{pinnedAt:pinned?serverTimestamp():deleteField()}),
-    watchForumComments: (postId,callback,error) => watchMessages(comments(postId),100,callback,error),
+    watchForumComments: (postId,callback,error) => watchMessages(comments(postId),100,callback,error,true),
+    async readForumCommentCount(postId) {
+      const ordered=query(comments(postId),orderBy(documentId()),limit(100));
+      let pageQuery=ordered;
+      let total=0;
+      while (true) {
+        const aggregate=await getCountFromServer(pageQuery);
+        if (aggregate.data().count<100) return total+aggregate.data().count;
+
+        // The forum rules cap reads at 100 comments per query.
+        const page=await getDocsFromServer(pageQuery);
+        total+=page.size;
+        if (page.size<100) return total;
+        pageQuery=query(ordered,startAfter(page.docs.at(-1)));
+      }
+    },
     deleteForumPost: postId => deleteDoc(doc(posts,postId)),
     sendForumVerification(uid) {
       const user=auth.currentUser;

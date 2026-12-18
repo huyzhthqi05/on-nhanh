@@ -1924,6 +1924,24 @@ function renderForum() {
       (post.uid===uid || isForumAdmin?'<button type="button" class="secondary forum-delete">Xóa bài</button>':'')+
       '</div><p class="forum-delete-status" role="status"></p><section class="forum-comments" hidden></section>';
     const expand=article.querySelector('.forum-toggle');
+    let commentCount;
+    let countRequest=0;
+    function updateCommentLabel() {
+      const label=expand.getAttribute('aria-expanded')==='true'?'Ẩn bình luận':'Bình luận';
+      expand.textContent=commentCount===undefined?label:`${label} (${commentCount})`;
+    }
+    async function refreshCommentCount() {
+      const request=++countRequest;
+      try {
+        const count=await cloud.readForumCommentCount(post.id);
+        if (request!==countRequest) return;
+        commentCount=count;
+        updateCommentLabel();
+      } catch {
+        // Keep the last known count when the server is unavailable.
+      }
+    }
+    refreshCommentCount();
     const pin=article.querySelector('.forum-pin');
     pin?.addEventListener('click',async ()=>{
       if (pin.disabled || account?.uid!==uid) return;
@@ -1966,7 +1984,7 @@ function renderForum() {
       closeComments?.();
       comments.hidden=false;
       expand.setAttribute('aria-expanded','true');
-      expand.textContent='Ẩn bình luận';
+      updateCommentLabel();
       comments.innerHTML='<h4>Bình luận gần đây</h4><p class="forum-comments-status" role="status">Đang tải bình luận…</p>'+
         '<ul class="forum-comments-list"></ul><form class="auth-form">'+
         '<label>Viết bình luận<textarea name="body" maxlength="1500" rows="2" required></textarea></label>'+
@@ -1974,7 +1992,16 @@ function renderForum() {
       const commentList=comments.querySelector('ul');
       const commentStatus=comments.querySelector('.forum-comments-status');
       bindWrite(comments.querySelector('form'),entry=>cloud.createForumComment(post.id,entry));
-      const stop=cloud.watchForumComments(post.id,entries=>{
+      const stop=cloud.watchForumComments(post.id,(entries,metadata)=>{
+        if (metadata && !metadata.fromCache && !metadata.hasPendingWrites) {
+          if (entries.length<100) {
+            countRequest++;
+            commentCount=entries.length;
+            updateCommentLabel();
+          } else {
+            refreshCommentCount();
+          }
+        }
         commentStatus.textContent=entries.length?'':'Chưa có bình luận.';
         commentList.replaceChildren(...[...entries].reverse().map(entry=>{
           const item=document.createElement('li');
@@ -1987,7 +2014,7 @@ function renderForum() {
         stop();
         comments.hidden=true;
         expand.setAttribute('aria-expanded','false');
-        expand.textContent='Bình luận';
+        updateCommentLabel();
         closeComments=null;
       };
     });
