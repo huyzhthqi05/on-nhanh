@@ -98,6 +98,12 @@ service cloud.firestore {
         return quota.postId == postId && quota.lastPostAt == request.time;
       }
       allow create: if validPost(request.resource.data) && hasQuotaForPost();
+      function validPinChange() {
+        let data = request.resource.data;
+        return data.diff(resource.data).affectedKeys().hasOnly(['pinnedAt'])
+          && (!('pinnedAt' in data) || data.pinnedAt == request.time);
+      }
+      allow update: if isForumAdmin() && validPinChange();
       allow delete: if request.auth != null
         && (resource.data.uid == request.auth.uid || isForumAdmin());
 

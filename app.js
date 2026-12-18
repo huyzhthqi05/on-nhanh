@@ -1918,11 +1918,27 @@ function renderForum() {
     article.className='panel activity forum-card';
     article.dataset.authorUid=post.uid;
     article.innerHTML='<header><span class="forum-author-mark" aria-hidden="true"></span><p class="forum-meta"></p><span class="forum-admin-badge" hidden>Admin</span></header>'+
-      '<h3></h3><p class="forum-body"></p>'+
+      '<p class="forum-pin-label" hidden>Đã ghim</p><h3></h3><p class="forum-body"></p>'+
       '<div class="actions"><button type="button" class="secondary forum-toggle" aria-expanded="false">Bình luận</button>'+
+      (isForumAdmin?'<button type="button" class="secondary forum-pin" aria-pressed="false">Ghim bài</button>':'')+
       (post.uid===uid || isForumAdmin?'<button type="button" class="secondary forum-delete">Xóa bài</button>':'')+
       '</div><p class="forum-delete-status" role="status"></p><section class="forum-comments" hidden></section>';
     const expand=article.querySelector('.forum-toggle');
+    const pin=article.querySelector('.forum-pin');
+    pin?.addEventListener('click',async ()=>{
+      if (pin.disabled || account?.uid!==uid) return;
+      const status=article.querySelector('.forum-delete-status');
+      const pinned=pin.getAttribute('aria-pressed')==='true';
+      pin.disabled=true;
+      status.textContent='';
+      try {
+        await cloud.setForumPostPinned(post.id,!pinned);
+      } catch {
+        status.textContent=pinned?'Chưa bỏ ghim được. Vui lòng thử lại.':'Chưa ghim được. Vui lòng thử lại.';
+      } finally {
+        pin.disabled=false;
+      }
+    });
     const remove=article.querySelector('.forum-delete');
     remove?.addEventListener('click',async ()=>{
       if (remove.disabled || account?.uid!==uid || !window.confirm('Xóa bài đăng này khỏi diễn đàn?')) return;
@@ -1992,6 +2008,14 @@ function renderForum() {
       cards.set(post.id,article);
       article.querySelector('.forum-author-mark').textContent=[...post.alias.trim()][0]?.toLocaleUpperCase('vi-VN') ?? '•';
       article.querySelector('h3').textContent=post.title;
+      const pinned=Boolean(post.pinnedAt);
+      article.classList.toggle('forum-card-pinned',pinned);
+      article.querySelector('.forum-pin-label').hidden=!pinned;
+      const pin=article.querySelector('.forum-pin');
+      if (pin) {
+        pin.textContent=pinned?'Bỏ ghim':'Ghim bài';
+        pin.setAttribute('aria-pressed',String(pinned));
+      }
       article.querySelector('.forum-admin-badge').hidden=post.uid!==forumAdminUid;
       fillEntry(article,post);
       if (feed.children[index]!==article) feed.insertBefore(article,feed.children[index] ?? null);

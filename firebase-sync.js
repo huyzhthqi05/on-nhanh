@@ -5,7 +5,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, setDoc, writeBatch, getDocsFromServer, getDocFromServer, runTransaction, query, orderBy, limit, serverTimestamp, deleteDoc
+  collection, doc, onSnapshot, setDoc, writeBatch, getDocsFromServer, getDocFromServer, runTransaction, query, orderBy, limit, serverTimestamp, deleteDoc, updateDoc, deleteField
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export function connect(config) {
@@ -29,7 +29,24 @@ export function connect(config) {
     watchForumAdmin: (callback,error) =>
       onSnapshot(forumAdmin,snapshot=>callback(snapshot.data()?.uid ?? null),error),
     publishForumAdmin: uid => setDoc(forumAdmin,{uid}),
-    watchForumPosts: (callback,error) => watchMessages(posts,50,callback,error),
+    watchForumPosts(callback,error) {
+      let recent=[];
+      let pinned=[];
+      function emit() {
+        const entries=new Map([...pinned,...recent].map(post=>[post.id,post]));
+        callback([...entries.values()].sort((a,b)=>
+          (b.pinnedAt?.toMillis() ?? 0)-(a.pinnedAt?.toMillis() ?? 0) ||
+          (b.createdAt?.toMillis() ?? 0)-(a.createdAt?.toMillis() ?? 0)));
+      }
+      const stopRecent=watchMessages(posts,50,items=>{recent=items;emit();},error);
+      const stopPinned=onSnapshot(query(posts,orderBy('pinnedAt','desc'),limit(50)),snapshot=>{
+        pinned=snapshot.docs.map(entry=>({...entry.data(),id:entry.id}));
+        emit();
+      },error);
+      return ()=>{stopRecent();stopPinned();};
+    },
+    setForumPostPinned: (postId,pinned) =>
+      updateDoc(doc(posts,postId),{pinnedAt:pinned?serverTimestamp():deleteField()}),
     watchForumComments: (postId,callback,error) => watchMessages(comments(postId),100,callback,error),
     deleteForumPost: postId => deleteDoc(doc(posts,postId)),
     sendForumVerification(uid) {
