@@ -859,7 +859,7 @@ const modes = [
   {id:'short', label:'Trả lời ngắn', icon:'pen'},
   {id:'essay', label:'Tự luận', icon:'book'}
 ];
-const pages = [['home','Tổng quan','home'],['majors','Ngành học','book'],['gpa','Tính điểm','math'],['account','Tài khoản','user']];
+const pages = [['home','Tổng quan','home'],['majors','Ngành học','book'],['gpa','Tính điểm','math'],['forum','Diễn đàn','pen'],['account','Tài khoản','user']];
 const view = document.querySelector('#view');
 const nav = document.querySelector('#nav');
 const date = new Intl.DateTimeFormat('vi-VN',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
@@ -1806,7 +1806,132 @@ function renderGpa() {
   calculateGpa();
 }
 
+let stopForum = null;
+
+function renderForum() {
+  view.innerHTML=intro('Diễn đàn','Đặt câu hỏi, chia sẻ cách làm bài và trao đổi với các bạn học.')+
+    '<section id="forum" aria-label="Diễn đàn học tập"></section>';
+  const panel=view.querySelector('#forum');
+  if (!cloud || !account?.uid) {
+    panel.textContent='Diễn đàn cần tài khoản đồng bộ qua Firebase.';
+    return;
+  }
+
+  const uid=account.uid;
+  panel.innerHTML='<form id="forum-post" class="panel activity auth-form"><h2>Viết bài</h2>'+
+    '<label>Tiêu đề<input name="title" maxlength="120" required></label>'+
+    '<label>Nội dung<textarea name="body" maxlength="5000" rows="4" required></textarea></label>'+
+    '<button type="submit" class="primary">Đăng bài</button><p role="status"></p></form>'+
+    '<section aria-labelledby="forum-feed-title"><h2 id="forum-feed-title">Bài viết gần đây</h2>'+
+    '<p id="forum-feed-status" role="status">Đang tải bài viết…</p><div class="forum-feed"></div></section>';
+  const feed=panel.querySelector('.forum-feed');
+  const feedStatus=panel.querySelector('#forum-feed-status');
+  const cards=new Map();
+  const dateFormat=new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short'});
+  let closeComments;
+
+  function bindWrite(form, submit) {
+    const button=form.querySelector('[type="submit"]');
+    const status=form.querySelector('[role="status"]');
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      if (button.disabled || account?.uid!==uid) return;
+      const fields=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]));
+      if (Object.values(fields).some(value=>!value)) {
+        status.textContent='Hãy điền đủ nội dung.';
+        return;
+      }
+      button.disabled=true;
+      status.textContent='Đang gửi…';
+      try {
+        await submit({...fields,uid,alias:account.alias});
+        form.reset();
+        status.textContent='Đã đăng.';
+      } catch {
+        status.textContent='Chưa đăng được. Nội dung vẫn ở trong ô để bạn thử lại.';
+      } finally {
+        button.disabled=false;
+      }
+    });
+  }
+  bindWrite(panel.querySelector('#forum-post'),entry=>cloud.createForumPost(entry));
+
+  function fillEntry(element,entry) {
+    const created=entry.createdAt?.toDate();
+    element.querySelector('.forum-meta').textContent=entry.alias+(created?' · '+dateFormat.format(created):'');
+    element.querySelector('.forum-body').textContent=entry.body;
+  }
+
+  function createCard(post) {
+    const article=document.createElement('article');
+    article.className='panel activity forum-card';
+    article.innerHTML='<h3></h3><p class="forum-meta"></p><p class="forum-body"></p>'+
+      '<button type="button" class="secondary" aria-expanded="false">Bình luận</button><section class="forum-comments" hidden></section>';
+    const expand=article.querySelector('button');
+    const comments=article.querySelector('.forum-comments');
+    expand.addEventListener('click',()=>{
+      if (!comments.hidden) {
+        closeComments?.();
+        return;
+      }
+      closeComments?.();
+      comments.hidden=false;
+      expand.setAttribute('aria-expanded','true');
+      expand.textContent='Ẩn bình luận';
+      comments.innerHTML='<h4>Bình luận gần đây</h4><p class="forum-comments-status" role="status">Đang tải bình luận…</p>'+
+        '<ul class="forum-comments-list"></ul><form class="auth-form">'+
+        '<label>Viết bình luận<textarea name="body" maxlength="1500" rows="2" required></textarea></label>'+
+        '<button type="submit" class="primary">Gửi bình luận</button><p role="status"></p></form>';
+      const commentList=comments.querySelector('ul');
+      const commentStatus=comments.querySelector('.forum-comments-status');
+      bindWrite(comments.querySelector('form'),entry=>cloud.createForumComment(post.id,entry));
+      const stop=cloud.watchForumComments(post.id,entries=>{
+        commentStatus.textContent=entries.length?'':'Chưa có bình luận.';
+        commentList.replaceChildren(...[...entries].reverse().map(entry=>{
+          const item=document.createElement('li');
+          item.innerHTML='<p class="forum-meta"></p><p class="forum-body"></p>';
+          fillEntry(item,entry);
+          return item;
+        }));
+      },()=>{commentStatus.textContent='Chưa tải được bình luận. Hãy mở lại để thử.';});
+      closeComments=()=>{
+        stop();
+        comments.hidden=true;
+        expand.setAttribute('aria-expanded','false');
+        expand.textContent='Bình luận';
+        closeComments=null;
+      };
+    });
+    return article;
+  }
+
+  const stopFeed=cloud.watchForumPosts(posts=>{
+    feedStatus.textContent=posts.length?'':'Chưa có bài viết. Bạn có thể mở đầu cuộc thảo luận.';
+    const visible=new Set(posts.map(post=>post.id));
+    for (const [id,article] of cards) {
+      if (visible.has(id)) continue;
+      if (article.querySelector('button').getAttribute('aria-expanded')==='true') closeComments?.();
+      article.remove();
+      cards.delete(id);
+    }
+    posts.forEach((post,index)=>{
+      const article=cards.get(post.id) ?? createCard(post);
+      cards.set(post.id,article);
+      article.querySelector('h3').textContent=post.title;
+      fillEntry(article,post);
+      if (feed.children[index]!==article) feed.insertBefore(article,feed.children[index] ?? null);
+    });
+  },()=>{feedStatus.textContent='Chưa tải được diễn đàn. Hãy mở lại mục này để thử.';});
+
+  stopForum=()=>{
+    stopFeed();
+    closeComments?.();
+  };
+}
+
 function render() {
+  stopForum?.();
+  stopForum=null;
   if (needsProfile()) {
     page='account';
     accountView='edit-profile';
@@ -1823,6 +1948,8 @@ function render() {
     view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn môn để làm trắc nghiệm hoặc xem lời giải.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+contactAnnouncement+
       '<section class="panel contact-announcement" aria-labelledby="source-title"><div><h2 id="source-title">Lưu ý!</h2><p>Dữ liệu được tham khảo trên <a href="https://studocu.vn/" target="_blank" rel="noopener noreferrer">studocu.vn</a>.</p></div></section>'+
       subjectUpdates()+stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
+  } else if (page==='forum') {
+    renderForum();
   } else if (page==='gpa') {
     renderGpa();
   } else if (page==='account') {

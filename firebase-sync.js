@@ -5,7 +5,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, onSnapshot, setDoc, writeBatch, getDocsFromServer, getDocFromServer, runTransaction
+  collection, doc, onSnapshot, setDoc, writeBatch, getDocsFromServer, getDocFromServer, runTransaction, query, orderBy, limit, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 
 export function connect(config) {
@@ -15,7 +15,18 @@ export function connect(config) {
     localCache: persistentLocalCache({tabManager: persistentMultipleTabManager()})
   });
   const attempts = uid => collection(db, 'users', uid, 'attempts');
+  const posts = collection(db, 'forumPosts');
+  const comments = postId => collection(db, 'forumPosts', postId, 'comments');
+  const watchMessages = (ref, size, callback, error) =>
+    onSnapshot(query(ref,orderBy('createdAt','desc'),limit(size)), snapshot=>{
+      callback(snapshot.docs.map(entry=>({...entry.data(),id:entry.id})));
+    },error);
+  const publish = (ref, entry) => setDoc(doc(ref),{...entry,createdAt:serverTimestamp()});
   return {
+    watchForumPosts: (callback,error) => watchMessages(posts,50,callback,error),
+    watchForumComments: (postId,callback,error) => watchMessages(comments(postId),100,callback,error),
+    createForumPost: entry => publish(posts,entry),
+    createForumComment: (postId,entry) => publish(comments(postId),entry),
     session: callback => onAuthStateChanged(auth, callback),
     login: (email, password) => signInWithEmailAndPassword(auth, email, password),
     logout: () => signOut(auth),

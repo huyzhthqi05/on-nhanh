@@ -41,6 +41,33 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid && validWeek();
     }
+    // Forum posts and comments store text, a server timestamp, and the author's UID and ranking alias.
+    match /forumPosts/{postId} {
+      function validMessage(data, bodyLimit) {
+        return request.auth != null && data.uid == request.auth.uid
+          && data.alias is string && data.alias.size() > 0 && data.alias.size() <= 40
+          && get(/databases/$(database)/documents/leaderboards/$(request.auth.uid)).data.alias == data.alias
+          && data.body is string && data.body.size() > 0 && data.body.size() <= bodyLimit
+          && data.createdAt == request.time;
+      }
+      function validPost(data) {
+        return data.keys().hasOnly(['uid', 'alias', 'title', 'body', 'createdAt'])
+          && validMessage(data, 5000)
+          && data.title is string && data.title.size() > 0 && data.title.size() <= 120;
+      }
+      allow list: if request.auth != null && request.query.limit <= 50;
+      allow create: if validPost(request.resource.data);
+
+      match /comments/{commentId} {
+        function validComment(data) {
+          return data.keys().hasOnly(['uid', 'alias', 'body', 'createdAt'])
+            && validMessage(data, 1500)
+            && exists(/databases/$(database)/documents/forumPosts/$(postId));
+        }
+        allow list: if request.auth != null && request.query.limit <= 100;
+        allow create: if validComment(request.resource.data);
+      }
+    }
     match /leaderboards/{uid} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null && request.auth.uid == uid
