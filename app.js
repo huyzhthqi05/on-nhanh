@@ -2084,7 +2084,7 @@ const contactAnnouncement = `
       <p>Bạn có tài liệu? Bạn muốn chia sẻ web học tập này cho những người bạn khác? Hãy liên hệ với mình.</p>
     </div>
     <div class="contact-links">
-      <a href="https://discord.gg/VYpjSKfcQq" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://discord.gg/egnBhNh2SY" target="_blank" rel="noopener noreferrer">Discord</a>
       <a href="https://www.instagram.com/hyzh.th/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="https://t.me/hyzhth" target="_blank" rel="noopener noreferrer">Telegram</a>
     </div>
