@@ -1309,7 +1309,11 @@ const majors = [
         ["Theo hình thái vận động của sản phẩm trong hệ thống logistics là:",["Tồn kho trong các cơ sở logistics.","Tồn kho trong kho nguyên vật liệu và thành phẩm.","Tồn kho tại các cơ sở logistics và tồn kho trên đường vận chuyển.","Tồn kho chu kỳ và tồn kho thường xuyên"],2,"Cùng nội dung với câu 81: tồn kho tại cơ sở và tồn kho đang vận chuyển."],
         ["Chức năng bảo quản hàng hóa của kho hàng là:",["Phải đảm bảo chăm sóc và giữ gìn hàng hóa không bị hư hỏng hay mất mát, nguyên vẹn về số lượng, chất lượng.","Phải đảm bảo chăm sóc và giữ gìn hàng hóa không bị hư hỏng hay mất mát, nguyên vẹn về số lượng, chất lượng trong suốt quá trình hàng hóa lưu kho; chất xếp hàng phải tận dụng được tối đa diện tích và dung tích kho.","Phải đảm bảo chăm sóc và giữ gìn hàng hóa không bị hư hỏng hay mất mát, nguyên vẹn về số lượng, chất lượng trong suốt quá trình hàng hóa lưu kho; chất xếp hàng phải tận dụng được tối đa diện tích và dung tích kho, thuận tiện cho việc nhặt hàng.","Phải đảm bảo chăm sóc và giữ gìn hàng hóa không bị hư hỏng hay mất mát, nguyên vẹn về số lượng, chất lượng trong suốt quá trình hàng hóa lưu kho; chất xếp hàng phải tận dụng được tối đa diện tích và dung tích kho."],2,"Đáp án tham khảo. C đầy đủ nhất vì nêu bảo quản nguyên vẹn, tận dụng dung tích và thuận tiện lấy hàng. B và D bị trùng trong bản gốc."]
       ]}
-    ]}
+    ]},
+    {id:'phap-luat-dai-cuong', title:'Pháp luật đại cương', exams:[]},
+    {id:'tiep-thi-can-ban', title:'Tiếp thị căn bản', exams:[]},
+    {id:'logistics-va-van-tai-da-phuong-thuc', title:'Logistics và vận tải đa phương thức', exams:[]},
+    {id:'quan-tri-thu-mua-va-chuoi-cung-ung', title:'Quản trị thu mua và chuỗi cung ứng', exams:[]}
   ]}
 ];
 const durationMinutes = 30;
@@ -2586,6 +2590,9 @@ function render() {
     if (!subject) {
       view.innerHTML = backButton('Ngành học','majors')+intro(major.name,'Chọn môn học bạn muốn ôn tập.')+
         subjectSearch(majorIndex);
+    } else if (!subject.exams.length) {
+      view.innerHTML = backButton(major.name,'major:'+majorIndex)+
+        intro(subject.title,'Môn này chưa có đề ôn tập.');
     } else if (!format) {
       view.innerHTML = backButton(major.name,'major:'+majorIndex)+intro(subject.title,'Chọn hình thức ôn tập.')+accountingPerspective(subject)+
         '<div class="cards">'+modes.map(item=>card(item.label,{
