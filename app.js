@@ -1313,7 +1313,8 @@ const majors = [
     {id:'phap-luat-dai-cuong', title:'Pháp luật đại cương', exams:[]},
     {id:'tiep-thi-can-ban', title:'Tiếp thị căn bản', exams:[]},
     {id:'logistics-va-van-tai-da-phuong-thuc', title:'Logistics và vận tải đa phương thức', exams:[]},
-    {id:'quan-tri-thu-mua-va-chuoi-cung-ung', title:'Quản trị thu mua và chuỗi cung ứng', exams:[]}
+    {id:'quan-tri-thu-mua-va-chuoi-cung-ung', title:'Quản trị thu mua và chuỗi cung ứng', exams:[]},
+    {id:'nguyen-ly-ke-toan-2', title:'Nguyên lý kế toán 2', exams:[]}
   ]}
 ];
 const durationMinutes = 30;
