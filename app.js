@@ -1449,6 +1449,48 @@ function optionLabel(topic, answers, index) {
   return String.fromCharCode(65+position)+'. '+answers[index];
 }
 
+const subjectTheory = {
+  'phap-luat-dai-cuong': [
+    ['Nhà nước và pháp luật', 'Nhà nước tổ chức quyền lực công và quản lý xã hội. Pháp luật là hệ thống quy tắc xử sự chung do Nhà nước ban hành hoặc thừa nhận và bảo đảm thực hiện.', 'Khi phân tích tình huống, hãy phân biệt quy tắc pháp luật với chuẩn mực đạo đức và quy định nội bộ.'],
+    ['Quy phạm và quan hệ pháp luật', 'Khi đọc một quy phạm, xác định hoàn cảnh áp dụng, cách xử sự và hậu quả pháp lý nếu có. Các nội dung này có thể nằm ở nhiều điều khoản.', 'Khi phân tích quan hệ pháp luật, xác định chủ thể, đối tượng mà các bên hướng đến, quyền và nghĩa vụ của từng bên.'],
+    ['Vi phạm và trách nhiệm pháp lý', 'Xét hành vi, căn cứ pháp luật và các điều kiện phát sinh trách nhiệm theo từng lĩnh vực. Các dạng thường gặp gồm trách nhiệm hình sự, hành chính, dân sự và kỷ luật.', 'Ví dụ, vi phạm nghĩa vụ hợp đồng có thể dẫn đến trách nhiệm dân sự. Cần đọc điều khoản hợp đồng và quy định áp dụng trước khi kết luận.'],
+    ['Nhập môn dân sự và lao động', 'Pháp luật dân sự điều chỉnh nhiều quan hệ tài sản và nhân thân trên cơ sở bình đẳng. Pháp luật lao động điều chỉnh quan hệ lao động và các quan hệ liên quan.', 'Khi đọc tình huống hợp đồng, ghi lại các bên, nội dung cam kết, thời điểm thực hiện và dữ kiện cho thấy cam kết đã được thực hiện ra sao.']
+  ],
+  'tiep-thi-can-ban': [
+    ['Giá trị khách hàng và nghiên cứu thị trường', 'Tiếp thị bắt đầu từ việc hiểu khách hàng, thiết kế giá trị và đưa giá trị đó đến thị trường. Nghiên cứu thị trường cần xác định câu hỏi, nguồn dữ liệu và cách chọn mẫu.', 'Ví dụ, khảo sát lý do bỏ giỏ hàng để phân biệt trở ngại về giá, phí giao hàng và quy trình thanh toán.'],
+    ['Phân khúc, chọn thị trường và định vị', 'STP gồm phân khúc thị trường, chọn nhóm khách hàng mục tiêu và xác định vị trí thương hiệu muốn tạo trong nhận thức của nhóm đó.', 'Một ứng dụng ôn tập có thể nhắm đến sinh viên cần luyện nhanh và định vị bằng đề ngắn kèm lời giải.'],
+    ['Sản phẩm, giá, phân phối và xúc tiến', '4P gồm sản phẩm, giá, phân phối và xúc tiến. Các quyết định cần phù hợp với định vị và hành vi mua của nhóm mục tiêu.', 'Ví dụ, nếu nhắm đến khách mua nhanh, hãy kiểm tra mức độ thuận tiện của kênh bán cùng với giá và thông điệp truyền thông.'],
+    ['Đo lường kết quả tiếp thị', 'Chọn chỉ số theo mục tiêu. Độ phủ đo số người được tiếp cận. Tỷ lệ chuyển đổi lấy số lượt đạt hành động mục tiêu chia cho số lượt đủ điều kiện trong cùng kỳ.', 'Nếu 40 trong 1.000 lượt truy cập hoàn tất đơn hàng thì tỷ lệ chuyển đổi theo lượt truy cập là 4%.']
+  ],
+  'logistics-va-van-tai-da-phuong-thuc': [
+    ['Phương thức và tổ chức vận tải', 'So sánh đường bộ, đường sắt, đường biển, đường thủy nội địa và hàng không theo chi phí, thời gian, năng lực chuyên chở và mức độ ổn định.', 'Một tuyến có thể dùng xe tải để gom hàng, tàu biển cho chặng chính và xe tải giao chặng cuối.'],
+    ['Hợp đồng và chứng từ vận tải đa phương thức', 'Vận tải đa phương thức sử dụng ít nhất hai phương thức theo một hợp đồng vận tải đa phương thức. Người kinh doanh vận tải đa phương thức chịu trách nhiệm thực hiện hợp đồng đã nhận.', 'Khi đọc chứng từ, xác định nơi nhận và giao hàng, các bên, mô tả hàng, thời điểm bàn giao và các điều kiện trách nhiệm.'],
+    ['Container và điểm chuyển tải', 'Container chuẩn hóa đơn vị xếp dỡ, giúp chuyển phương thức thuận tiện. Điểm chuyển tải cần phối hợp lịch phương tiện, bãi và chứng từ.', 'Nếu tàu đến sau giờ đóng bãi của chặng tiếp theo, thời gian chờ có thể làm mất lợi thế của tuyến nhanh hơn.'],
+    ['Chi phí, thời gian và rủi ro tuyến', 'So sánh tổng chi phí từ nơi nhận đến nơi giao, gồm cước từng chặng, xếp dỡ, lưu kho và phụ phí. Đánh giá thêm thời gian chờ và độ biến động.', 'So sánh các tuyến ở cùng phạm vi dịch vụ, cùng loại hàng và cùng thời hạn giao.']
+  ],
+  'quan-tri-thu-mua-va-chuoi-cung-ung': [
+    ['Quy trình thu mua', 'Bắt đầu từ nhu cầu và đặc tả, sau đó tìm nguồn cung, đánh giá chào giá, đặt hàng, theo dõi giao và đối chiếu chứng từ.', 'Trước khi đặt hàng, kiểm tra số lượng, tiêu chuẩn chất lượng, hạn giao và điều kiện nghiệm thu.'],
+    ['Đánh giá nhà cung cấp và tổng chi phí sở hữu', 'Đánh giá giá mua cùng với chất lượng, độ tin cậy giao hàng, năng lực và rủi ro. Tổng chi phí sở hữu có thể gồm vận chuyển, kiểm tra, tồn kho và xử lý lỗi.', 'Báo giá thấp hơn có thể dẫn đến tổng chi phí cao hơn nếu thường xuyên phải đổi hàng hoặc mua gấp để bù thiếu.'],
+    ['Dự báo, tồn kho và điểm đặt hàng lại', 'Trong mô hình đơn giản, điểm đặt hàng lại bằng nhu cầu dự kiến trong thời gian chờ cộng tồn kho an toàn.', 'Nếu dùng 20 đơn vị mỗi ngày, thời gian chờ là 5 ngày và tồn kho an toàn là 30 đơn vị thì điểm đặt hàng lại là 130 đơn vị.'],
+    ['Phối hợp chuỗi và đo hiệu suất', 'Chia sẻ dự báo, lịch giao và tồn kho giữa các bên để hạn chế khuếch đại biến động đơn hàng. Theo dõi giao đúng hạn, giao đủ và tỷ lệ hàng lỗi.', 'Khi dùng OTIF, chỉ tính đơn đạt đồng thời đúng hạn và đủ lượng, theo cùng một quy ước và kỳ đo.']
+  ],
+  'nguyen-ly-ke-toan-2': [
+    ['Chu trình kế toán và bút toán điều chỉnh', 'Chu trình đi từ chứng từ đến ghi sổ, điều chỉnh, lập báo cáo và khóa sổ. Kế toán dồn tích ghi nhận nghiệp vụ vào kỳ phát sinh theo điều kiện ghi nhận.', 'Ví dụ, phần tiền thuê đã trả trước được phân bổ vào chi phí theo kỳ sử dụng.'],
+    ['Hàng tồn kho và giá vốn', 'Phân biệt giá trị hàng tồn kho với giá vốn đã ghi nhận. Các phương pháp tính giá xuất kho thường học gồm nhập trước xuất trước, bình quân gia quyền và thực tế đích danh.', 'Kiểm tra số lượng và giá trị theo công thức tồn đầu kỳ + nhập trong kỳ − xuất trong kỳ = tồn cuối kỳ.'],
+    ['Tài sản cố định và khấu hao', 'Nguyên giá tập hợp các khoản đủ điều kiện để đưa tài sản vào trạng thái sẵn sàng sử dụng. Khấu hao phân bổ giá trị phải khấu hao qua thời gian sử dụng.', 'Ví dụ minh họa đường thẳng, tài sản có nguyên giá 120 triệu, giá trị thanh lý ước tính 20 triệu và dùng 5 năm thì khấu hao là 20 triệu mỗi năm.'],
+    ['Doanh thu, chi phí và báo cáo tài chính', 'Kết quả kinh doanh phản ánh doanh thu, thu nhập và chi phí trong kỳ. Bảng cân đối kế toán phản ánh tài sản, nợ phải trả và vốn chủ sở hữu tại một thời điểm.', 'Bán chịu có thể phát sinh doanh thu và khoản phải thu khi đáp ứng điều kiện ghi nhận. Thu tiền sau đó làm giảm khoản phải thu.']
+  ]
+};
+
+function renderTheory(subject, chapters) {
+  return backButton(subject.title,'subject:'+subjectIndex)+intro('Lý thuyết',subject.title)+
+    '<section class="panel activity" aria-labelledby="theory-chapters"><h2 id="theory-chapters">Các chương</h2>'+
+    chapters.map(([title, ...paragraphs],index)=>
+      '<details class="review-explanation"><summary>Chương '+(index+1)+' · '+title+'</summary><div>'+
+      paragraphs.map(paragraph=>'<p>'+paragraph+'</p>').join('')+'</div></details>'
+    ).join('')+'</section>';
+}
+
 const subjectGuides = {
   'kinh-te-van-tai': [
     ['Sản lượng và giá cước', 'Khối lượng luân chuyển = tổng (khối lượng hàng × cự ly từng chặng). Nếu đơn giá tính theo tấn·km, cước vận chuyển = khối lượng luân chuyển tính cước × đơn giá.'],
@@ -2591,14 +2633,21 @@ function render() {
     if (!subject) {
       view.innerHTML = backButton('Ngành học','majors')+intro(major.name,'Chọn môn học bạn muốn ôn tập.')+
         subjectSearch(majorIndex);
+    } else if (mode==='theory' && subjectTheory[subject.id]) {
+      view.innerHTML = renderTheory(subject,subjectTheory[subject.id]);
     } else if (!subject.exams.length) {
+      const chapters=subjectTheory[subject.id];
       view.innerHTML = backButton(major.name,'major:'+majorIndex)+
-        intro(subject.title,'Môn này chưa có đề ôn tập.');
+        intro(subject.title,'Môn này chưa có đề ôn tập.')+
+        (chapters?'<div class="cards">'+card('Lý thuyết','Đọc nội dung theo chương',
+          chapters.length+' chương','mode:theory','book',major.colors)+'</div>':'');
     } else if (!format) {
       view.innerHTML = backButton(major.name,'major:'+majorIndex)+intro(subject.title,'Chọn hình thức ôn tập.')+accountingPerspective(subject)+
         '<div class="cards">'+modes.map(item=>card(item.label,{
           quiz:'Làm bài và xem điểm',short:'Xem câu hỏi và đáp án mẫu',essay:'Xem câu hỏi và hướng dẫn giải'
-        }[item.id],subject.exams.filter(exam=>hasFormat(exam,item.id)).length+' đề','mode:'+item.id,item.icon,major.colors)).join('')+'</div>';
+        }[item.id],subject.exams.filter(exam=>hasFormat(exam,item.id)).length+' đề','mode:'+item.id,item.icon,major.colors)).join('')+
+        (subjectTheory[subject.id]?card('Lý thuyết','Đọc nội dung theo chương',
+          subjectTheory[subject.id].length+' chương','mode:theory','book',major.colors):'')+'</div>';
     } else if (mode!=='quiz' && topicIndex!==null) {
       view.innerHTML=backButton('Danh sách đề','mode:'+mode)+
         renderStudyTopic(major,subject,format,subject.exams[topicIndex]);
