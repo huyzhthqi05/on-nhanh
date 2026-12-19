@@ -8,6 +8,7 @@ const icons = {
   chart:'<path d="M3 3v18h18M8 16v-4m5 4V8m5 8V5"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
   spark:'<path d="M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10Z"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
   arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
   math:'<path d="M5 7h6M8 4v6m6 7h6m-6 3h6M5 15l5 5m0-5-5 5m9-13h6"/>',
   pen:'<path d="m4 16-1 5 5-1L21 7l-4-4L4 16zm10-10 4 4"/>',
@@ -1372,6 +1373,32 @@ const card = (title, description, footer, action, symbol, colors) =>
   '<button type="button" class="card" data-action="'+action+'">'+tile(symbol,colors)+'<h3>'+title+'</h3><p>'+description+'</p><footer><span>'+footer+'</span>'+icon('arrow')+'</footer></button>';
 const majorCards = () => '<div class="cards">'+majors.map((major,index) =>
   card(major.name,major.topics.map(topic=>topic.title).join(' · '),totalFor(major)+' đề','major:'+index,major.icon,major.colors)).join('')+'</div>';
+function subjectSearch(currentMajor = null) {
+  return '<section class="subject-search" aria-label="Tìm kiếm môn học">'+
+    '<label for="subject-search">Tìm môn học</label>'+
+    '<div class="subject-search-field">'+icon('search')+
+    '<input id="subject-search" type="search" placeholder="Ví dụ: kinh tế vĩ mô" autocomplete="off" aria-controls="subject-search-results"></div>'+
+    '<div id="subject-search-results" class="cards">'+
+    (currentMajor===null?'':subjectSearchCards('',currentMajor))+'</div>'+
+    '<p class="subject-search-status" role="status"></p></section>';
+}
+
+function subjectSearchCards(query, currentMajor) {
+  const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d');
+  const terms=normalize(query).trim().split(/\s+/).filter(Boolean);
+  if (!terms.length && currentMajor===null) return '';
+  return majors.flatMap((major,majorId)=>{
+    if (currentMajor!==null && majorId!==currentMajor) return [];
+    return major.topics.map((subject,subjectId)=>{
+      const title=normalize(subject.title);
+      return terms.every(term=>title.includes(term))
+        ? card(subject.title,currentMajor===null?major.name:'',subjectTotal(subject)+' đề',
+            'subject:'+subjectId+':'+majorId,'book',major.colors)
+        : '';
+    });
+  }).join('');
+}
+
 const stats = done => '<div class="stats'+(account?'':' guest-stats')+'">'+[
   ['book','Ngành học',majors.length],
   ['quiz','Đề ôn tập',total],
@@ -2540,7 +2567,7 @@ function render() {
   document.querySelector('.avatar').textContent=account?.name.slice(0,1).toUpperCase() ?? 'B';
   const done = majors.reduce((sum, major, index)=>sum+countFor(major,index),0);
   if (page==='home') {
-    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn môn để làm trắc nghiệm hoặc xem lời giải.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+contactAnnouncement+
+    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn môn để làm trắc nghiệm hoặc xem lời giải.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+subjectSearch()+contactAnnouncement+
       '<section class="panel contact-announcement" aria-labelledby="source-title"><div><h2 id="source-title">Lưu ý!</h2><p>Dữ liệu được tham khảo trên <a href="https://studocu.vn/" target="_blank" rel="noopener noreferrer">studocu.vn</a>.</p></div></section>'+
       subjectUpdates()+stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
   } else if (page==='forum') {
@@ -2551,15 +2578,14 @@ function render() {
     if (!account) accountView='login';
     renderAccount(done);
   } else if (majorIndex===null) {
-    view.innerHTML = intro('Ngành học','Chọn ngành bạn muốn ôn tập.')+majorCards();
+    view.innerHTML = intro('Ngành học','Chọn ngành bạn muốn ôn tập.')+subjectSearch()+majorCards();
   } else {
     const major=majors[majorIndex];
     const subject=major.topics[subjectIndex];
     const format=modes.find(item=>item.id===mode);
     if (!subject) {
       view.innerHTML = backButton('Ngành học','majors')+intro(major.name,'Chọn môn học bạn muốn ôn tập.')+
-        '<div class="cards">'+major.topics.map((item,index)=>card(item.title,'',subjectTotal(item)+' đề',
-          'subject:'+index,'book',major.colors)).join('')+'</div>';
+        subjectSearch(majorIndex);
     } else if (!format) {
       view.innerHTML = backButton(major.name,'major:'+majorIndex)+intro(subject.title,'Chọn hình thức ôn tập.')+accountingPerspective(subject)+
         '<div class="cards">'+modes.map(item=>card(item.label,{
@@ -2676,7 +2702,7 @@ function confirmExamSubmission(blankQuestions=[]) {
 document.addEventListener('click',event=>{
   const control=event.target.closest('button[data-action]');
   if (!control) return;
-  const [action,arg]=control.dataset.action.split(':');
+  const [action,arg,subjectMajor]=control.dataset.action.split(':');
   if (needsProfile() && !['home','gpa','logout'].includes(action)) {
     if (page!=='account' || accountView!=='edit-profile') {
       page='account';
@@ -2742,6 +2768,8 @@ document.addEventListener('click',event=>{
     majorIndex=Number(arg);
     subjectIndex=mode=topicIndex=null;
   } else if(action==='subject') {
+    page='majors';
+    if (subjectMajor!==undefined) majorIndex=Number(subjectMajor);
     subjectIndex=Number(arg);
     mode=topicIndex=null;
   } else if(action==='mode') {
@@ -2757,6 +2785,15 @@ document.addEventListener('click',event=>{
   render();
   window.scrollTo(0,0);
   if (action!=='topic' || mode!=='quiz') view.querySelector('h1')?.focus({preventScroll:true});
+});
+
+view.addEventListener('input',event=>{
+  if (event.target.id!=='subject-search') return;
+  const query=event.target.value;
+  const results=subjectSearchCards(query,majorIndex);
+  view.querySelector('#subject-search-results').innerHTML=results;
+  view.querySelector('.subject-search-status').textContent=
+    query.trim() && !results?'Không tìm thấy môn học phù hợp.':'';
 });
 
 view.addEventListener('submit',event=>{
