@@ -162,6 +162,48 @@ fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}legend{font-size:19px;fo
 .subject-search .cards:not(:empty){margin-top:14px}
 .subject-search-status{margin:0;color:var(--muted)}
 .subject-search-status:not(:empty){margin-top:10px}
+
+/* Glass surfaces for navigation and study entry points */
+body {
+  background:
+    radial-gradient(ellipse at 18% 8%, #e9dfff 0, transparent 36rem),
+    radial-gradient(ellipse at 95% 20%, #e4edf9 0, transparent 36rem),
+    var(--surface);
+}
+aside, .top {
+  background: #fcfbff;
+  border-color: #ded5ed;
+  box-shadow: inset 0 1px 0 #fff, 0 5px 18px #3525540a;
+}
+.nav-button[aria-current="page"] {
+  background: linear-gradient(145deg, #f7f1ff, #e9dcff);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px #d9c9f2;
+}
+.subject-search-field, .cards > .card, .stats > .stat {
+  background: linear-gradient(145deg, #fffffff2, #f9f5fff0);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 18px #3827560d;
+}
+.cards > .card, .stats > .stat { border-color: #e3d9ef; }
+@media (hover: hover) {
+  .cards > .card:hover {
+    border-color: #bda7df;
+    box-shadow: inset 0 1px 0 #fff, 0 8px 22px #38275618;
+  }
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  aside, .top {
+    background: #fcfaffdb;
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  aside, .top, .subject-search-field, .cards > .card, .stats > .stat {
+    background: #fcfbff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 </style>
 </head>
 <body>
