@@ -8,6 +8,8 @@ const icons = {
   chart:'<path d="M3 3v18h18M8 16v-4m5 4V8m5 8V5"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
   spark:'<path d="M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10Z"/>',
+  menu:'<path d="M5 6h14M5 12h14M5 18h14"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
   arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
   math:'<path d="M5 7h6M8 4v6m6 7h6m-6 3h6M5 15l5 5m0-5-5 5m9-13h6"/>',
@@ -1411,6 +1413,34 @@ const stats = done => '<div class="stats'+(account?'':' guest-stats')+'">'+[
 ].slice(0,account?3:2).map(([symbol,label,value])=>'<div class="stat">'+tile(symbol)+'<div><small>'+label+'</small><b>'+value+'</b></div></div>').join('')+'</div>';
 const meter = value => '<div class="meter" role="progressbar" aria-label="Tỉ lệ đề đã nộp" aria-valuenow="'+value+'"><span style="width:'+value+'%"></span></div>';
 nav.innerHTML = pages.map(([id,label,symbol])=>button(icon(symbol)+label,id,'nav-button')).join('');
+const mobileMenu = document.querySelector('#mobile-menu');
+const mobileNav = mobileMenu.querySelector('nav');
+mobileNav.innerHTML = pages.map(([id,label,symbol])=>
+  button(icon(symbol)+'<span>'+label+'</span>'+icon('arrow'),id,'nav-button')).join('');
+
+function mobileOverview() {
+  const positions=[[50,9],[85,37],[74,81],[26,81],[15,37]];
+  return '<section class="mobile-overview"><h1 tabindex="-1">Học hôm nay, nhớ lâu hơn.</h1>'+
+    '<nav class="orbit-menu" aria-label="Điều hướng nhanh">'+
+    pages.map(([id,label,symbol],index)=>{
+      const [x,y]=positions[index];
+      return '<button type="button" class="orbit-item" data-action="'+id+'" style="--orbit-x:'+x+'%;--orbit-y:'+y+'%"'+
+        (id===page?' aria-current="page"':'')+'>'+icon(symbol)+'<span>'+label+'</span></button>';
+    }).join('')+
+    '<button type="button" class="orbit-center" data-menu-open aria-haspopup="dialog" aria-controls="mobile-menu">'+
+    icon('menu')+'<span>Menu</span></button></nav></section>';
+}
+
+document.addEventListener('click',event=>{
+  if (event.target.closest('[data-menu-open]')) mobileMenu.showModal();
+});
+mobileMenu.addEventListener('click',event=>{
+  if (event.target===mobileMenu || event.target.closest('[data-menu-close], button[data-action]')) mobileMenu.close();
+});
+matchMedia('(max-width: 700px)').addEventListener('change',event=>{
+  if (!event.matches && mobileMenu.open) mobileMenu.close();
+});
+
 
 function questionsFor(topic, format) {
   if (format==='quiz' && topic.quizQuestions) return topic.quizQuestions;
@@ -2606,7 +2636,7 @@ function render() {
     accountView='edit-profile';
   }
   document.querySelector('#crumb').textContent = pages.find(item=>item[0]===page)[1];
-  for (const item of nav.querySelectorAll('button')) {
+  for (const item of [...nav.querySelectorAll('button'), ...mobileNav.querySelectorAll('button')]) {
     if (item.dataset.action===page) item.setAttribute('aria-current','page');
     else item.removeAttribute('aria-current');
   }
@@ -2614,7 +2644,7 @@ function render() {
   document.querySelector('.avatar').textContent=account?.name.slice(0,1).toUpperCase() ?? 'B';
   const done = majors.reduce((sum, major, index)=>sum+countFor(major,index),0);
   if (page==='home') {
-    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn môn để làm trắc nghiệm hoặc xem lời giải.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+subjectSearch()+contactAnnouncement+
+    view.innerHTML = mobileOverview()+'<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1 tabindex="-1">Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn môn để làm trắc nghiệm hoặc xem lời giải.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+subjectSearch()+contactAnnouncement+
       '<section class="panel contact-announcement" aria-labelledby="source-title"><div><h2 id="source-title">Lưu ý!</h2><p>Dữ liệu được tham khảo trên <a href="https://studocu.vn/" target="_blank" rel="noopener noreferrer">studocu.vn</a>.</p></div></section>'+
       subjectUpdates()+stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
   } else if (page==='forum') {
@@ -2841,7 +2871,7 @@ document.addEventListener('click',event=>{
   if (started) window.addEventListener('beforeunload',warnBeforeUnload);
   render();
   window.scrollTo(0,0);
-  if (action!=='topic' || mode!=='quiz') view.querySelector('h1')?.focus({preventScroll:true});
+  if (action!=='topic' || mode!=='quiz') view.querySelector(page==='home' && !matchMedia('(max-width: 700px)').matches ? '.hero h1' : 'h1')?.focus({preventScroll:true});
 });
 
 view.addEventListener('input',event=>{

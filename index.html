@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7444dc"><title>Ôn Nhanh • Góc học tập</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
@@ -204,10 +204,131 @@ aside, .top {
     backdrop-filter: none;
   }
 }
+.mobile-menu-toggle, .mobile-overview { display: none; }
+.mobile-menu-sheet {
+  width: min(100%, 440px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto auto 0;
+  padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
+  border: 1px solid #f9fbfc;
+  border-radius: 28px 28px 0 0;
+  background: #eef1f3;
+  color: #1d2933;
+  box-shadow: 0 -16px 44px #1d29332e;
+}
+.mobile-menu-sheet::backdrop { background: #1d29336b; }
+.mobile-menu-sheet::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: 4px;
+  background: #a3aeb6;
+}
+.mobile-menu-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.mobile-menu-heading h2 { margin: 0; font-size: 21px; }
+.mobile-menu-sheet nav { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.mobile-menu-sheet .nav-button {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 49px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff;
+  color: #253543;
+  font-size: 14px;
+}
+.mobile-menu-sheet .nav-button[aria-current] { background: #23313c; color: #fff; }
+.mobile-menu-sheet .nav-button svg { width: 20px; height: 20px; }
+.mobile-menu-sheet .nav-button svg:last-child { margin-inline-start: auto; }
+.mobile-round-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #edf1f3;
+  color: #1d2933;
+  box-shadow: 3px 4px 10px #26384524, -3px -3px 9px #ffffffb0;
+}
+@media (max-width: 700px) {
+  body { background: linear-gradient(160deg, #dce2e6, #eef1f3 36rem, var(--surface) 68rem); }
+  body > aside {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+    border-bottom-color: #ffffffb5;
+    background: #edf1f4e8;
+  }
+  body > aside .brand { margin: 0; padding: 0; color: #1d2933; }
+  body > aside .logo { background: #253543; color: #fff; border-radius: 50%; }
+  #nav { display: none; }
+  .mobile-menu-toggle { display: grid; }
+  .hero { display: none; }
+  .mobile-overview { display: block; color: #1d2933; }
+  .mobile-overview h1 { margin: 5px 4px 0; font-size: clamp(24px, 7vw, 32px); line-height: 1.2; }
+  .orbit-menu {
+    position: relative;
+    width: min(100%, 354px);
+    aspect-ratio: 1;
+    margin: 14px auto 22px;
+    isolation: isolate;
+  }
+  .orbit-menu::before, .orbit-menu::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .orbit-menu::before {
+    inset: 6%;
+    background: radial-gradient(circle, #f4f6f7 0 29%, #bac5cd 29.5% 30%, #dce3e8 30.5% 48%, #b7c3cc 48.5% 49%, #e3e8ec 49.5% 65%, #c3cdd4 65.5% 66%, #e8edf0 66.5%);
+    box-shadow: 8px 10px 22px #25354325, -7px -7px 19px #ffffffcf, inset 0 1px 2px #fff;
+  }
+  .orbit-menu::after { inset: 17%; border: 1px dashed #899aa7; }
+  .orbit-item, .orbit-center {
+    position: absolute;
+    left: var(--orbit-x, 50%);
+    top: var(--orbit-y, 50%);
+    transform: translate(-50%, -50%);
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    min-height: 52px;
+    width: max-content;
+    padding: 7px 8px;
+    border: 1px solid #fff;
+    border-radius: 18px;
+    background: #f8fafb;
+    color: #273643;
+    box-shadow: 3px 5px 10px #25354325;
+    font-size: clamp(10px, 2.9vw, 12px);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .orbit-item[aria-current], .orbit-center { background: #253543; color: #fff; border-color: #344756; }
+  .orbit-center { width: 25%; min-width: 62px; aspect-ratio: 1; border-radius: 50%; }
+  .orbit-item svg, .orbit-center svg { width: 21px; height: 21px; }
+  .mobile-overview + .hero + .subject-search { margin-top: 8px; }
+}
 </style>
 </head>
 <body>
-<aside><div class="brand"><span class="logo" data-icon="cap"></span><div>Ôn Nhanh<small>Góc học tập của bạn</small></div></div><div class="nav-label">KHÔNG GIAN HỌC TẬP</div><nav id="nav" aria-label="Điều hướng chính"></nav><div class="profile"><span class="avatar">B</span><div><b>Bạn học</b><small>Hồ sơ học tập</small></div></div></aside>
+<aside><div class="brand"><span class="logo" data-icon="cap"></span><div>Ôn Nhanh<small>Góc học tập của bạn</small></div></div><div class="nav-label">KHÔNG GIAN HỌC TẬP</div><nav id="nav" aria-label="Điều hướng chính"></nav><div class="profile"><span class="avatar">B</span><div><b>Bạn học</b><small>Hồ sơ học tập</small></div></div><button type="button" class="mobile-round-button mobile-menu-toggle" data-menu-open aria-label="Mở menu" aria-haspopup="dialog" aria-controls="mobile-menu" data-icon="menu"></button></aside>
+<dialog id="mobile-menu" class="mobile-menu-sheet" aria-labelledby="mobile-menu-title">
+  <div class="mobile-menu-heading"><h2 id="mobile-menu-title">Menu</h2><button type="button" class="mobile-round-button" data-menu-close aria-label="Đóng menu" data-icon="close"></button></div>
+  <nav aria-label="Điều hướng trên điện thoại"></nav>
+</dialog>
 <main><header class="top"><strong id="crumb">Tổng quan</strong><span class="date" id="date"></span></header><div class="wrap" id="view"></div></main>
 <script src="firebase-config.js" defer></script>
 <script src="app.js" defer></script>
