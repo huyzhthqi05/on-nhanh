@@ -8,6 +8,8 @@ const icons = {
   chart:'<path d="M3 3v18h18M8 16v-4m5 4V8m5 8V5"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
   spark:'<path d="M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10Z"/>',
+  menu:'<path d="M5 6h14M5 12h14M5 18h14"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
   arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
   math:'<path d="M5 7h6M8 4v6m6 7h6m-6 3h6M5 15l5 5m0-5-5 5m9-13h6"/>',
@@ -53,7 +55,7 @@ const accountingExam = {
 };
 
 const majors = [
-  {name:'Logistics & Quản lý chuỗi cung ứng', icon:'book', colors:['#efe7ff','#7444dc'], topics:[
+  {name:'Logistics & Quản lý chuỗi cung ứng', icon:'book', colors:['#e8edf1','#354b5d'], topics:[
     {id:'kinh-te-van-tai', title:'Kinh Tế Vận Tải', exams:[
       {title:"Nhu cầu và phương thức vận tải", quizQuestions:[
         ["Đặc điểm nào không mô tả bản chất của sản phẩm vận tải?", ["Vô hình", "Không dễ hỏng", "Tạo ra sự thay đổi vị trí", "Sản xuất và tiêu dùng diễn ra đồng thời"], 1, "Dịch vụ vận tải được tạo ra và sử dụng đồng thời. “Không dễ hỏng” là cách mô tả độ bền của hàng hóa hữu hình."],
@@ -650,7 +652,7 @@ const majors = [
           ["Câu gốc 26. Hiện tượng rò rỉ tiền mặt là gì?", "Công chúng giữ một phần tiền dưới dạng tiền mặt thay vì gửi vào ngân hàng.", "Việc giữ tiền ngoài hệ thống làm lượng tiền quay lại ngân hàng giảm, hạn chế khả năng tạo tiền gửi trong mô hình số nhân tiền."]
         ],
         essayQuestions:[
-          ["Câu gốc 27. Xét nền kinh tế đóng, đơn vị tỷ đồng, có T = tY, C = 100 + 0,8Yd, I = 250 và G = 300. Giả sử không có chuyển giao.\n1. Xác định thuế suất t để ngân sách Chính phủ cân bằng tại mức sản lượng cân bằng.\n2. Nếu t = 0,3, xác định mức sản lượng cân bằng tương ứng và vẽ đồ thị.", "1. Thuế suất t = 6/41 ≈ 14,63%, sản lượng cân bằng Y = 2.050 tỷ đồng.\n2. Với t = 0,3, sản lượng cân bằng Y ≈ 1.477,27 tỷ đồng.", "1. Yd = (1 − t)Y nên tổng chi tiêu dự kiến AE = 650 + 0,8(1 − t)Y. Điều kiện Y = AE cho (0,2 + 0,8t)Y = 650. Ngân sách cân bằng khi tY = G = 300. Thế vào được 0,2Y + 240 = 650, nên Y = 2.050 và t = 300 ÷ 2.050 = 6/41.\n2. Với t = 0,3, AE = 650 + 0,56Y. Cho Y = AE, ta được Y = 650 ÷ 0,44 ≈ 1.477,27. Đường AE cắt trục đứng tại 650 và cắt đường 45° tại E, nơi Y = AE ≈ 1.477,27.\n<svg viewBox=\"0 0 420 340\" width=\"100%\" role=\"img\" aria-label=\"Đồ thị: đường tổng chi tiêu AE cắt đường 45 độ tại Y bằng 1.477,27 tỷ đồng\"><path d=\"M55 280H385 M55 280V24\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M55 280L295 40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M55 202L295 67.6\" fill=\"none\" stroke=\"#5b35ac\" stroke-width=\"3\"/><path d=\"M55 102.73H232.27V280\" fill=\"none\" stroke=\"#64748b\" stroke-dasharray=\"5 4\"/><circle cx=\"232.27\" cy=\"102.73\" r=\"4\" fill=\"#5b35ac\"/><g fill=\"#263247\" font-size=\"13\" font-family=\"sans-serif\"><text x=\"12\" y=\"18\">AE (tỷ đồng)</text><text x=\"300\" y=\"39\">AE = Y</text><text x=\"301\" y=\"69\">AE = 650 + 0,56Y</text><text x=\"242\" y=\"124\">E</text><text x=\"16\" y=\"207\">650</text><text x=\"48\" y=\"300\">0</text><text x=\"232\" y=\"301\" text-anchor=\"middle\">1.477,27</text><text x=\"378\" y=\"320\" text-anchor=\"end\">Y (tỷ đồng)</text></g></svg>"]
+          ["Câu gốc 27. Xét nền kinh tế đóng, đơn vị tỷ đồng, có T = tY, C = 100 + 0,8Yd, I = 250 và G = 300. Giả sử không có chuyển giao.\n1. Xác định thuế suất t để ngân sách Chính phủ cân bằng tại mức sản lượng cân bằng.\n2. Nếu t = 0,3, xác định mức sản lượng cân bằng tương ứng và vẽ đồ thị.", "1. Thuế suất t = 6/41 ≈ 14,63%, sản lượng cân bằng Y = 2.050 tỷ đồng.\n2. Với t = 0,3, sản lượng cân bằng Y ≈ 1.477,27 tỷ đồng.", "1. Yd = (1 − t)Y nên tổng chi tiêu dự kiến AE = 650 + 0,8(1 − t)Y. Điều kiện Y = AE cho (0,2 + 0,8t)Y = 650. Ngân sách cân bằng khi tY = G = 300. Thế vào được 0,2Y + 240 = 650, nên Y = 2.050 và t = 300 ÷ 2.050 = 6/41.\n2. Với t = 0,3, AE = 650 + 0,56Y. Cho Y = AE, ta được Y = 650 ÷ 0,44 ≈ 1.477,27. Đường AE cắt trục đứng tại 650 và cắt đường 45° tại E, nơi Y = AE ≈ 1.477,27.\n<svg viewBox=\"0 0 420 340\" width=\"100%\" role=\"img\" aria-label=\"Đồ thị: đường tổng chi tiêu AE cắt đường 45 độ tại Y bằng 1.477,27 tỷ đồng\"><path d=\"M55 280H385 M55 280V24\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M55 280L295 40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M55 202L295 67.6\" fill=\"none\" stroke=\"#2b3d4d\" stroke-width=\"3\"/><path d=\"M55 102.73H232.27V280\" fill=\"none\" stroke=\"#64748b\" stroke-dasharray=\"5 4\"/><circle cx=\"232.27\" cy=\"102.73\" r=\"4\" fill=\"#2b3d4d\"/><g fill=\"#263247\" font-size=\"13\" font-family=\"sans-serif\"><text x=\"12\" y=\"18\">AE (tỷ đồng)</text><text x=\"300\" y=\"39\">AE = Y</text><text x=\"301\" y=\"69\">AE = 650 + 0,56Y</text><text x=\"242\" y=\"124\">E</text><text x=\"16\" y=\"207\">650</text><text x=\"48\" y=\"300\">0</text><text x=\"232\" y=\"301\" text-anchor=\"middle\">1.477,27</text><text x=\"378\" y=\"320\" text-anchor=\"end\">Y (tỷ đồng)</text></g></svg>"]
         ],
       },
       {title:"Tiền tệ, tài khóa và các chỉ tiêu vĩ mô",
@@ -685,7 +687,7 @@ const majors = [
           ["Câu gốc 26. Trong ngắn hạn, lãi suất ngân hàng thay đổi tác động đến tổng cung hay tổng cầu?", "Trong mô hình chuẩn của bài, lãi suất tác động chủ yếu đến tổng cầu.", "Lãi suất giảm thường làm chi phí vay giảm, từ đó kích thích đầu tư và tiêu dùng nhạy với lãi suất. Lãi suất tăng thường tác động theo chiều ngược lại."]
         ],
         essayQuestions:[
-          ["Câu gốc 27. Cầu tiền thực MD = 2.700 − 250i và cung tiền thực MSᵣ = 1.750. Lãi suất i tính bằng %, các đại lượng tiền tính bằng tỷ USD.\n1. Tính lãi suất cân bằng và vẽ đồ thị thị trường tiền tệ.\n2. Nếu MSᵣ = 1.850, tính lãi suất cân bằng mới và cho biết đầu tư thay đổi thế nào.\n3. Muốn duy trì i = 4,5%, ngân hàng trung ương cần đặt cung tiền thực ở mức nào? Minh họa trên đồ thị.", "1. Lãi suất ban đầu 3,8%.\n2. Lãi suất mới 3,4%. Đầu tư tăng nếu lãi suất là yếu tố thay đổi duy nhất và đầu tư phản ứng nghịch với lãi suất.\n3. Cần cung tiền thực 1.575 tỷ USD.", "1. Cân bằng khi MD = MSᵣ. Với 1.750 = 2.700 − 250i, suy ra i = 950 ÷ 250 = 3,8%.\n2. Khi cung tiền thực tăng lên 1.850, i = (2.700 − 1.850) ÷ 250 = 3,4%. Lãi suất giảm 0,4 điểm phần trăm. Không có hàm đầu tư để tính mức tăng cụ thể.\n3. Tại i = 4,5%, lượng cầu tiền là 2.700 − 250 × 4,5 = 1.575. Đặt cung tiền thực bằng mức này để cân bằng.\nĐồ thị phóng to vùng giao điểm. Các đường cung tiền thẳng đứng, lần lượt ứng với mức ban đầu MS₁, mức tăng MS₂ và mức mục tiêu MS₃.\n<svg viewBox=\"0 0 420 260\" width=\"100%\" role=\"img\" aria-label=\"Cầu tiền dốc xuống cắt ba đường cung tiền tại (1.575; 4,5%), (1.750; 3,8%) và (1.850; 3,4%).\"><path d=\"M55 200H380 M55 200V45\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M55 60L355 180\" fill=\"none\" stroke=\"#5b35ac\" stroke-width=\"3\"/><path d=\"M130 58V200 M235 58V200 M295 58V200\" fill=\"none\" stroke=\"#08795e\" stroke-width=\"2\"/><path d=\"M55 90H130 M55 132H235 M55 156H295\" fill=\"none\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/><g fill=\"#5b35ac\"><circle cx=\"130\" cy=\"90\" r=\"4\"/><circle cx=\"235\" cy=\"132\" r=\"4\"/><circle cx=\"295\" cy=\"156\" r=\"4\"/></g><g fill=\"#263247\" font-size=\"13\" font-family=\"sans-serif\"><text x=\"22\" y=\"32\">i (%)</text><text x=\"20\" y=\"94\">4,5</text><text x=\"20\" y=\"136\">3,8</text><text x=\"20\" y=\"160\">3,4</text><text x=\"130\" y=\"51\" text-anchor=\"middle\">MS₃</text><text x=\"235\" y=\"51\" text-anchor=\"middle\">MS₁</text><text x=\"295\" y=\"51\" text-anchor=\"middle\">MS₂</text><text x=\"363\" y=\"184\">MD</text><text x=\"130\" y=\"219\" text-anchor=\"middle\">1.575</text><text x=\"235\" y=\"219\" text-anchor=\"middle\">1.750</text><text x=\"295\" y=\"219\" text-anchor=\"middle\">1.850</text><text x=\"380\" y=\"244\" text-anchor=\"end\">Lượng tiền thực (tỷ USD)</text></g></svg>"],
+          ["Câu gốc 27. Cầu tiền thực MD = 2.700 − 250i và cung tiền thực MSᵣ = 1.750. Lãi suất i tính bằng %, các đại lượng tiền tính bằng tỷ USD.\n1. Tính lãi suất cân bằng và vẽ đồ thị thị trường tiền tệ.\n2. Nếu MSᵣ = 1.850, tính lãi suất cân bằng mới và cho biết đầu tư thay đổi thế nào.\n3. Muốn duy trì i = 4,5%, ngân hàng trung ương cần đặt cung tiền thực ở mức nào? Minh họa trên đồ thị.", "1. Lãi suất ban đầu 3,8%.\n2. Lãi suất mới 3,4%. Đầu tư tăng nếu lãi suất là yếu tố thay đổi duy nhất và đầu tư phản ứng nghịch với lãi suất.\n3. Cần cung tiền thực 1.575 tỷ USD.", "1. Cân bằng khi MD = MSᵣ. Với 1.750 = 2.700 − 250i, suy ra i = 950 ÷ 250 = 3,8%.\n2. Khi cung tiền thực tăng lên 1.850, i = (2.700 − 1.850) ÷ 250 = 3,4%. Lãi suất giảm 0,4 điểm phần trăm. Không có hàm đầu tư để tính mức tăng cụ thể.\n3. Tại i = 4,5%, lượng cầu tiền là 2.700 − 250 × 4,5 = 1.575. Đặt cung tiền thực bằng mức này để cân bằng.\nĐồ thị phóng to vùng giao điểm. Các đường cung tiền thẳng đứng, lần lượt ứng với mức ban đầu MS₁, mức tăng MS₂ và mức mục tiêu MS₃.\n<svg viewBox=\"0 0 420 260\" width=\"100%\" role=\"img\" aria-label=\"Cầu tiền dốc xuống cắt ba đường cung tiền tại (1.575; 4,5%), (1.750; 3,8%) và (1.850; 3,4%).\"><path d=\"M55 200H380 M55 200V45\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M55 60L355 180\" fill=\"none\" stroke=\"#2b3d4d\" stroke-width=\"3\"/><path d=\"M130 58V200 M235 58V200 M295 58V200\" fill=\"none\" stroke=\"#08795e\" stroke-width=\"2\"/><path d=\"M55 90H130 M55 132H235 M55 156H295\" fill=\"none\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/><g fill=\"#2b3d4d\"><circle cx=\"130\" cy=\"90\" r=\"4\"/><circle cx=\"235\" cy=\"132\" r=\"4\"/><circle cx=\"295\" cy=\"156\" r=\"4\"/></g><g fill=\"#263247\" font-size=\"13\" font-family=\"sans-serif\"><text x=\"22\" y=\"32\">i (%)</text><text x=\"20\" y=\"94\">4,5</text><text x=\"20\" y=\"136\">3,8</text><text x=\"20\" y=\"160\">3,4</text><text x=\"130\" y=\"51\" text-anchor=\"middle\">MS₃</text><text x=\"235\" y=\"51\" text-anchor=\"middle\">MS₁</text><text x=\"295\" y=\"51\" text-anchor=\"middle\">MS₂</text><text x=\"363\" y=\"184\">MD</text><text x=\"130\" y=\"219\" text-anchor=\"middle\">1.575</text><text x=\"235\" y=\"219\" text-anchor=\"middle\">1.750</text><text x=\"295\" y=\"219\" text-anchor=\"middle\">1.850</text><text x=\"380\" y=\"244\" text-anchor=\"end\">Lượng tiền thực (tỷ USD)</text></g></svg>"],
           ["Câu gốc 14. Cho C = 400 + 0,8Yd, I = 1.200 + 0,1Y − 200i, G = 800, T = 100 + 0,2Y, X = 530, IM = 50 + 0,14Y và MD = 400 + 0,1Y − 50i. Tiền cơ sở H = 300. Tỷ lệ tiền mặt ngoài ngân hàng trên tiền gửi là 80%, tỷ lệ dự trữ chung là 10%.\na) Lập phương trình IS và LM.\nb) Tìm lãi suất và sản lượng cân bằng.\nc) Nếu Chính phủ tăng chi tiêu hàng hóa và dịch vụ thêm 100, viết IS mới.\nd) Tìm cân bằng mới.\ne) Từ cân bằng mới, nếu ngân hàng trung ương mở rộng tiền tệ thì lãi suất và sản lượng thay đổi thế nào?", "a) IS: 0,4Y = 2.800 − 200i. LM: i = 0,002Y − 4.\nb) Y = 4.500, i = 5%.\nc) IS mới: 0,4Y = 2.900 − 200i.\nd) Y = 4.625, i = 5,25%.\ne) Sản lượng tăng và lãi suất giảm so với cân bằng ở ý d.", "a) Giả sử không có chuyển giao, i đo theo điểm phần trăm và cung, cầu tiền được biểu diễn cùng đơn vị ở mức giá cố định. Yd = Y − T = 0,8Y − 100 nên C = 320 + 0,64Y. Cân bằng hàng hóa Y = C + I + G + X − IM cho Y = 2.800 + 0,6Y − 200i. Số nhân tiền = (1 + 0,8) ÷ (0,8 + 0,1) = 2, nên MS = 2 × 300 = 600. Đặt 600 = 400 + 0,1Y − 50i để tìm LM.\nb) Thay LM vào IS, được 0,8Y = 3.600, suy ra Y = 4.500 và i = 5%.\nc) G tăng từ 800 lên 900, nên hằng số của IS tăng từ 2.800 lên 2.900.\nd) LM giữ nguyên. Thay vào IS mới được 0,8Y = 3.700, suy ra Y = 4.625 và i = 5,25%.\ne) Cung tiền tăng làm LM dịch xuống/phải trong khi IS giữ nguyên. Lãi suất cân bằng giảm, kích thích đầu tư và làm sản lượng tăng. Đề không cho mức tăng cung tiền nên chỉ xác định được chiều thay đổi."],
           ["Câu gốc 15. Cho C = 800 + 0,8Yd, I = 1.400 + 0,16Y, X = 600, IM = 70 + 0,2Y, G = 750, T = 150 + 0,2Y và sản lượng tiềm năng Y* = 8.500.\na) Tính sản lượng cân bằng, nhận xét ngân sách và cán cân thương mại.\nb) Nếu xuất khẩu tăng thêm 60, tính sản lượng cân bằng mới và nhận xét cán cân thương mại.\nc) Để đạt sản lượng tiềm năng, Chính phủ cần thay đổi G hoặc T thế nào nếu chỉ dùng từng công cụ riêng lẻ?\nd) Trở về dữ kiện ban đầu, đổi hàm đầu tư thành I = 1.400 + 0,16Y − 60i. Viết phương trình IS.\ne) Cho MD = 700 + 0,2Y − 40i, H = 300, tỷ lệ dự trữ thực tế 10% và tỷ lệ tiền mặt ngoài ngân hàng trên tiền gửi 20%. Viết phương trình LM.\nf) Từ IS và LM, tìm lãi suất và sản lượng cân bằng chung.", "a) Y = 8.400. Ngân sách thặng dư 1.080. Cán cân thương mại thâm hụt 1.150.\nb) Y mới = 8.550. Thâm hụt thương mại giảm còn 1.120.\nc) Từ dữ kiện ban đầu, tăng G thêm 40 hoặc giảm thuế tự định 50. Nếu giữ mức xuất khẩu tăng ở ý b, giảm G 20 hoặc tăng thuế tự định 25.\nd) IS: 0,4Y = 3.360 − 60i.\ne) LM: i = 0,005Y − 12,5.\nf) Y ≈ 5.871,43 và i ≈ 16,86%.", "a) Với Yd = Y − T, ta có C = 680 + 0,64Y. Tổng chi tiêu dự kiến AE = 3.360 + 0,6Y. Đặt Y = AE, được Y = 8.400. Ngân sách T − G = 150 + 0,2 × 8.400 − 750 = 1.080. Cán cân thương mại X − IM = 600 − (70 + 0,2 × 8.400) = −1.150.\nb) Tăng X từ 600 lên 660 làm Y tăng thêm 60 ÷ 0,4 = 150. Tại Y = 8.550, X − IM = 660 − (70 + 0,2 × 8.550) = −1.120. Thâm hụt thu hẹp 30 vì nhập khẩu tăng 30 trong khi xuất khẩu tăng 60.\nc) Giữ thuế suất 20% cố định và thay đổi thuế tự định nếu chỉ dùng T. Số nhân G = 1 ÷ 0,4 = 2,5. Số nhân thuế tự định = −0,8 ÷ 0,4 = −2. Từ 8.400, cần tăng Y thêm 100, tương ứng ΔG = 40 hoặc ΔT₀ = −50. Nếu nối tiếp ý b, cần giảm Y từ 8.550 về 8.500, tương ứng ΔG = −20 hoặc ΔT₀ = 25.\nd) Dùng X và G ban đầu, thêm −60i vào AE. Từ Y = 3.360 + 0,6Y − 60i suy ra IS.\ne) Số nhân tiền = (1 + 0,2) ÷ (0,2 + 0,1) = 4, nên MS = 4 × 300 = 1.200. Giả sử cung và cầu tiền cùng đơn vị ở mức giá cố định, đặt 1.200 = 700 + 0,2Y − 40i để tìm LM.\nf) Thay LM vào IS được 0,7Y = 4.110. Suy ra Y ≈ 5.871,43. Thay lại LM, với i đo theo điểm phần trăm, được i ≈ 16,86%."]
         ]
@@ -1369,7 +1371,7 @@ const countFor = (major,index) => major.topics.reduce((sum,subject,subjectIndex)
 const button = (label, action, style='primary') => '<button type="button" class="'+style+'" data-action="'+action+'">'+label+'</button>';
 const backButton = (destination, action) =>
   button('<span class="back-arrow" aria-hidden="true">←</span><span>Quay lại <span class="back-destination">'+destination+'</span></span>', action, 'back-button');
-const tile = (symbol, colors=['#efe7ff','#7444dc']) => '<span class="tile-icon" style="--bg:'+colors[0]+';--fg:'+colors[1]+'">'+icon(symbol)+'</span>';
+const tile = (symbol, colors=['#e8edf1','#354b5d']) => '<span class="tile-icon" style="--bg:'+colors[0]+';--fg:'+colors[1]+'">'+icon(symbol)+'</span>';
 const intro = (title, detail) => '<div class="intro"><h1 tabindex="-1">'+title+'</h1><p>'+detail+'</p></div>';
 const accountingPerspective = subject => subject.id==='nguyen-ly-ke-toan-1'
   ? '<p class="auth-notice">Khi làm bài, hãy đứng trên góc độ của doanh nghiệp được nêu trong đề và ghi nhận nghiệp vụ trên sổ kế toán của doanh nghiệp đó.</p>'
@@ -1411,6 +1413,34 @@ const stats = done => '<div class="stats'+(account?'':' guest-stats')+'">'+[
 ].slice(0,account?3:2).map(([symbol,label,value])=>'<div class="stat">'+tile(symbol)+'<div><small>'+label+'</small><b>'+value+'</b></div></div>').join('')+'</div>';
 const meter = value => '<div class="meter" role="progressbar" aria-label="Tỉ lệ đề đã nộp" aria-valuenow="'+value+'"><span style="width:'+value+'%"></span></div>';
 nav.innerHTML = pages.map(([id,label,symbol])=>button(icon(symbol)+label,id,'nav-button')).join('');
+const mobileMenu = document.querySelector('#mobile-menu');
+const mobileNav = mobileMenu.querySelector('nav');
+mobileNav.innerHTML = pages.map(([id,label,symbol])=>
+  button(icon(symbol)+'<span>'+label+'</span>'+icon('arrow'),id,'nav-button')).join('');
+
+function mobileOverview() {
+  const positions=[[50,9],[85,37],[74,81],[26,81],[15,37]];
+  return '<section class="mobile-overview"><h1 tabindex="-1">Học hôm nay, nhớ lâu hơn.</h1>'+
+    '<nav class="orbit-menu" aria-label="Điều hướng nhanh">'+
+    pages.map(([id,label,symbol],index)=>{
+      const [x,y]=positions[index];
+      return '<button type="button" class="orbit-item" data-action="'+id+'" style="--orbit-x:'+x+'%;--orbit-y:'+y+'%"'+
+        (id===page?' aria-current="page"':'')+'>'+icon(symbol)+'<span>'+label+'</span></button>';
+    }).join('')+
+    '<button type="button" class="orbit-center" data-menu-open aria-haspopup="dialog" aria-controls="mobile-menu">'+
+    icon('menu')+'<span>Menu</span></button></nav></section>';
+}
+
+document.addEventListener('click',event=>{
+  if (event.target.closest('[data-menu-open]')) mobileMenu.showModal();
+});
+mobileMenu.addEventListener('click',event=>{
+  if (event.target===mobileMenu || event.target.closest('[data-menu-close], button[data-action]')) mobileMenu.close();
+});
+matchMedia('(max-width: 700px)').addEventListener('change',event=>{
+  if (!event.matches && mobileMenu.open) mobileMenu.close();
+});
+
 
 function questionsFor(topic, format) {
   if (format==='quiz' && topic.quizQuestions) return topic.quizQuestions;
@@ -2606,7 +2636,7 @@ function render() {
     accountView='edit-profile';
   }
   document.querySelector('#crumb').textContent = pages.find(item=>item[0]===page)[1];
-  for (const item of nav.querySelectorAll('button')) {
+  for (const item of [...nav.querySelectorAll('button'), ...mobileNav.querySelectorAll('button')]) {
     if (item.dataset.action===page) item.setAttribute('aria-current','page');
     else item.removeAttribute('aria-current');
   }
@@ -2614,7 +2644,7 @@ function render() {
   document.querySelector('.avatar').textContent=account?.name.slice(0,1).toUpperCase() ?? 'B';
   const done = majors.reduce((sum, major, index)=>sum+countFor(major,index),0);
   if (page==='home') {
-    view.innerHTML = '<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1>Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn môn để làm trắc nghiệm hoặc xem lời giải.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+subjectSearch()+contactAnnouncement+
+    view.innerHTML = mobileOverview()+'<section class="hero"><img class="hero-art" src="hero.webp" alt=""><div class="hero-content"><span class="badge">'+icon('spark')+' GÓC ÔN TẬP</span><h1 tabindex="-1">Học hôm nay,<br><span>nhớ lâu hơn.</span></h1><p>Chọn môn để làm trắc nghiệm hoặc xem lời giải.</p>'+button('Chọn ngành học '+icon('arrow'),'majors')+'</div></section>'+subjectSearch()+contactAnnouncement+
       '<section class="panel contact-announcement" aria-labelledby="source-title"><div><h2 id="source-title">Lưu ý!</h2><p>Dữ liệu được tham khảo trên <a href="https://studocu.vn/" target="_blank" rel="noopener noreferrer">studocu.vn</a>.</p></div></section>'+
       subjectUpdates()+stats(done)+'<section><div class="section-head"><h2>Ngành học</h2></div>'+majorCards()+'</section>';
   } else if (page==='forum') {
@@ -2841,7 +2871,7 @@ document.addEventListener('click',event=>{
   if (started) window.addEventListener('beforeunload',warnBeforeUnload);
   render();
   window.scrollTo(0,0);
-  if (action!=='topic' || mode!=='quiz') view.querySelector('h1')?.focus({preventScroll:true});
+  if (action!=='topic' || mode!=='quiz') view.querySelector(page==='home' && !matchMedia('(max-width: 700px)').matches ? '.hero h1' : 'h1')?.focus({preventScroll:true});
 });
 
 view.addEventListener('input',event=>{
